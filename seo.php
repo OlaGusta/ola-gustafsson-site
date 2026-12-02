@@ -1348,6 +1348,25 @@ function seo_christmas_deadline_label(string $date, string $lang): string
   return $lang === 'en' ? $day . ' December' : $day . ' december';
 }
 
+// 100 dagar av sol: en sol om dagen från 12 maj 2025, utan uppehåll (dag 100 = 19 augusti 2025).
+const SEO_SUN_START = '2025-05-12';
+const SEO_SUN_COUNT = 100;
+
+function seo_sun_date_iso(int $day): string
+{
+  return (new DateTimeImmutable(SEO_SUN_START))->modify('+' . max(0, $day - 1) . ' days')->format('Y-m-d');
+}
+
+// "1 juli 2025" / "1 July 2025"; utan år: "1 juli".
+function seo_sun_date_label(int $day, string $lang, bool $withYear = true): string
+{
+  $date = new DateTimeImmutable(seo_sun_date_iso($day));
+  $months = $lang === 'en'
+    ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    : ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
+  return (int) $date->format('j') . ' ' . $months[(int) $date->format('n') - 1] . ($withYear ? ' ' . $date->format('Y') : '');
+}
+
 function seo_poster_config(array $payload, string $lang = 'sv'): array
 {
   $raw = isset($payload['project']['poster']) && is_array($payload['project']['poster']) ? $payload['project']['poster'] : [];

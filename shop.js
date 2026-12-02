@@ -244,6 +244,13 @@
       lines.push({ index, kind: 'frame', title: T(frame.titleSv, frame.titleEn), detail: `${T('till', 'for')} ${forTitle}, ${size.format}`, qty: Number(item.qty) || 1, unit: Number(size.framePrice), vat: 25, attached: true });
     };
 
+    // "100 dagar av sol – dag 51, 1 juli 2025" (en sol om dagen från 12 maj 2025, som shop_sun_title).
+    const sunTitle = (day) => {
+      const date = new Date(Date.UTC(2025, 4, 12 + day - 1));
+      const months = T('januari februari mars april maj juni juli augusti september oktober november december', 'January February March April May June July August September October November December').split(' ');
+      return `${T('100 dagar av sol – dag', '100 days of sun – day')} ${day}, ${date.getUTCDate()} ${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+    };
+
     // Samma prisregler som shop_lib.php, för visning innan ordern skickas.
     const resolveLines = () => {
       const lines = [];
@@ -304,8 +311,8 @@
             problems.push({ index, text: T('Solen finns inte.', 'The sun is not available.') });
             return;
           }
-          lines.push({ index, kind: 'sun', title: `${T('100 dagar av sol – dag', '100 days of sun – day')} ${day}`, detail: `Fine Art Print, ${printFormatDetail(item, size)}${size.image ? ` (${T('bild ca', 'image approx.')} ${size.image})` : ''}`, qty: Number(item.qty) || 1, unit: size.price, vat: 25, src: `images/sol/thumb/dag-${String(day).padStart(3, '0')}.jpg`, framePrice: Number(size.framePrice) || 0, frame: item.frame || '' });
-          pushFrameLine(lines, problems, index, item, size, `${T('100 dagar av sol – dag', '100 days of sun – day')} ${day}`);
+          lines.push({ index, kind: 'sun', title: sunTitle(day), detail: `Fine Art Print, ${printFormatDetail(item, size)}${size.image ? ` (${T('bild ca', 'image approx.')} ${size.image})` : ''}`, qty: Number(item.qty) || 1, unit: size.price, vat: 25, src: `images/sol/thumb/dag-${String(day).padStart(3, '0')}.jpg`, framePrice: Number(size.framePrice) || 0, frame: item.frame || '' });
+          pushFrameLine(lines, problems, index, item, size, sunTitle(day));
         }
       });
       return { lines, problems };

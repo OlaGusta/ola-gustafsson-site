@@ -125,13 +125,13 @@ $h = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES);
       <link href="<?= $h($fontStylesheetHref) ?>" rel="stylesheet" media="print" data-deferred-stylesheet="fonts" />
       <noscript><link href="<?= $h($fontStylesheetHref) ?>" rel="stylesheet" /></noscript>
     <?php endif; ?>
-    <link rel="stylesheet" href="styles.css?v=20261116-03" />
+    <link rel="stylesheet" href="styles.css?v=20261202-01" />
     <script src="overrides.js?v=<?= $h($overridesRevParam) ?>"></script>
     <script src="content.js?v=20260928-01" defer></script>
     <?= seo_currency_rates_script() ?>
     <script src="script.js?v=20261102-02" defer></script>
-    <script src="shop.js?v=20261116-03" defer></script>
-    <script src="sol.js?v=20261026-02" defer></script>
+    <script src="shop.js?v=20261202-01" defer></script>
+    <script src="sol.js?v=20261202-01" defer></script>
   </head>
   <body id="page-top" data-page="sun" data-day-label="<?= $h($dayLabel) ?>" data-remove-label="<?= $h($lang === 'en' ? 'Remove day' : 'Ta bort dag') ?>">
     <header class="site-header" id="top">
@@ -204,6 +204,17 @@ $h = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES);
             </aside>
           </div>
 
+          <div class="sun-date-search">
+            <label for="sun-date-input"><?= $h($lang === 'en' ? 'Find the sun from a day' : 'Hitta solen från en dag') ?></label>
+            <div class="sun-date-row">
+              <input type="date" id="sun-date-input" min="<?= $h(seo_sun_date_iso(1)) ?>" max="<?= $h(seo_sun_date_iso(SEO_SUN_COUNT)) ?>" value="" />
+              <button type="button" class="btn btn-ghost" id="sun-date-go"><?= $h($lang === 'en' ? 'Show' : 'Visa') ?></button>
+            </div>
+            <p class="field-hint" id="sun-date-status" aria-live="polite"><?= $h($lang === 'en'
+              ? 'I painted one sun a day from 12 May to 19 August 2025. Pick a birthday, a wedding day or the day you met.'
+              : 'Jag målade en sol om dagen från 12 maj till 19 augusti 2025. Välj en födelsedag, en bröllopsdag eller dagen ni träffades.') ?></p>
+          </div>
+
           <p class="sun-grid-hint"><?= $h($lang === 'en'
             ? 'Click a sun to see it larger. Mark the ones you want and they are added to the order form below.'
             : 'Klicka på en sol för att se den större. Markera de du vill ha så hamnar de i beställningen längst ner.') ?></p>
@@ -212,15 +223,16 @@ $h = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES);
             <?php for ($day = 1; $day <= $sunCount; $day++):
               $file = sprintf('dag-%03d.jpg', $day);
               $size = isset($sunManifest[(string) $day]) && is_array($sunManifest[(string) $day]) ? $sunManifest[(string) $day] : [330, 520];
+              $sunDate = seo_sun_date_label($day, $lang);
               $alt = $lang === 'en'
-                ? sprintf('100 days of sun, day %d. Watercolor, 18 × 26 cm.', $day)
-                : sprintf('100 dagar av sol, dag %d. Akvarell, 18 × 26 cm.', $day);
+                ? sprintf('100 days of sun, day %d, %s. Watercolor, 18 × 26 cm.', $day, $sunDate)
+                : sprintf('100 dagar av sol, dag %d, %s. Akvarell, 18 × 26 cm.', $day, $sunDate);
             ?>
-              <li class="sun-tile" id="dag-<?= $day ?>" data-day="<?= $day ?>">
+              <li class="sun-tile" id="dag-<?= $day ?>" data-day="<?= $day ?>" data-date="<?= $h(seo_sun_date_iso($day)) ?>" data-date-label="<?= $h($sunDate) ?>">
                 <button type="button" class="sun-tile-open" data-sun-open="<?= $day ?>" data-full="images/sol/<?= $file ?>" aria-label="<?= $h($dayLabel . ' ' . $day) ?>">
                   <img src="images/sol/thumb/<?= $file ?>" alt="<?= $h($alt) ?>" width="<?= (int) $size[0] ?>" height="<?= (int) $size[1] ?>" loading="<?= $day <= 12 ? 'eager' : 'lazy' ?>" decoding="async" />
                 </button>
-                <span class="sun-tile-day"><?= $h($dayLabel) ?> <?= $day ?></span>
+                <span class="sun-tile-day"><?= $h($dayLabel) ?> <?= $day ?><span class="sun-tile-date"><?= $h(seo_sun_date_label($day, $lang, false)) ?></span></span>
                 <label class="sun-tile-pick">
                   <input type="checkbox" data-sun-pick="<?= $day ?>" />
                   <span class="visually-hidden"><?= $h(sprintf($lang === 'en' ? 'Add day %d to order' : 'Lägg dag %d i beställningen', $day)) ?></span>

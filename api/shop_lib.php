@@ -251,6 +251,12 @@ function shop_print_format_detail(array $match, $frameValue, string $lang): stri
 
 // Gör om kundvagnens rader till kontrollerade orderrader med serverns priser.
 // Kastar InvalidArgumentException med ett meddelande kunden kan visa.
+// "100 dagar av sol – dag 51, 1 juli 2025".
+function shop_sun_title(int $day, string $lang): string
+{
+  return sprintf($lang === 'en' ? '100 days of sun – day %d, %s' : '100 dagar av sol – dag %d, %s', $day, seo_sun_date_label($day, $lang));
+}
+
 function shop_resolve_items(PDO $pdo, array $cartItems, string $lang, bool $allowReserved = false): array
 {
   $payload = shop_payload();
@@ -401,11 +407,11 @@ function shop_resolve_items(PDO $pdo, array $cartItems, string $lang, bool $allo
         throw new InvalidArgumentException(sprintf($lang === 'en' ? 'The edition of sun %d is sold out.' : 'Upplagan av sol %d är slut.', $day));
       }
       $lines[] = [
-        'kind' => 'sun', 'ref' => (string) $day, 'title' => sprintf($lang === 'en' ? '100 days of sun – day %d' : '100 dagar av sol – dag %d', $day),
+        'kind' => 'sun', 'ref' => (string) $day, 'title' => shop_sun_title($day, $lang),
         'detail' => 'Fine Art Print, ' . shop_print_format_detail($match, $raw['frame'] ?? '', $lang) . seo_print_image_note($match['image'], $lang),
         'qty' => $qty, 'unit' => (int) $match['price'], 'vat' => SHOP_VAT_RATE_PRINT, 'edition' => null, 'sort' => $sort++
       ];
-      $frameLine = shop_frame_line($cfg, $raw['frame'] ?? '', $match, sprintf($lang === 'en' ? '100 days of sun – day %d' : '100 dagar av sol – dag %d', $day), (string) $day, $qty, $lang, $sort);
+      $frameLine = shop_frame_line($cfg, $raw['frame'] ?? '', $match, shop_sun_title($day, $lang), (string) $day, $qty, $lang, $sort);
       if ($frameLine !== null) {
         $lines[] = $frameLine;
         $sort++;

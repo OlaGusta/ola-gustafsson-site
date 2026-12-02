@@ -287,7 +287,8 @@
     viewerImage.src = button.dataset.full || (thumb ? thumb.src : '');
     viewerImage.alt = thumb ? thumb.alt : '';
     if (viewerDay) {
-      viewerDay.textContent = `${dayLabel} ${day} / ${SUN_COUNT}`;
+      const dateLabel = tile.dataset.dateLabel || '';
+      viewerDay.textContent = `${dayLabel} ${day} / ${SUN_COUNT}${dateLabel ? ` · ${dateLabel}` : ''}`;
     }
     if (viewerPick) {
       viewerPick.checked = picks.has(day);
@@ -419,11 +420,51 @@
     true
   );
 
-  // Djuplänk: /100-dagar-av-sol#dag-37 öppnar dag 37 direkt (t.ex. från QR-kod på utställningen).
+  // Datum -> dag: en sol om dagen från första rutans datum (12 maj 2025).
+  const firstDate = grid.querySelector('[data-date]')?.dataset.date || '2025-05-12';
+  const dayForDate = (iso) => {
+    const match = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) return 0;
+    const [y0, m0, d0] = firstDate.split('-').map(Number);
+    const diff = Math.round((Date.UTC(+match[1], +match[2] - 1, +match[3]) - Date.UTC(y0, m0 - 1, d0)) / 86400000);
+    return diff >= 0 && diff < SUN_COUNT ? diff + 1 : 0;
+  };
+  const dateInput = document.getElementById('sun-date-input');
+  const dateStatus = document.getElementById('sun-date-status');
+  const showDate = (iso) => {
+    const day = dayForDate(iso);
+    if (!day) {
+      if (dateStatus) {
+        dateStatus.textContent = isEnglish
+          ? 'Choose a day between 12 May and 19 August 2025.'
+          : 'Välj en dag mellan 12 maj och 19 augusti 2025.';
+      }
+      return;
+    }
+    const tile = tileFor(day);
+    if (dateStatus && tile) {
+      dateStatus.textContent = isEnglish
+        ? `${tile.dataset.dateLabel} was day ${day}.`
+        : `${tile.dataset.dateLabel} var dag ${day}.`;
+    }
+    tile?.scrollIntoView({ block: 'center' });
+    show(day);
+  };
+  if (dateInput) {
+    dateInput.addEventListener('change', () => showDate(dateInput.value));
+    document.getElementById('sun-date-go')?.addEventListener('click', () => showDate(dateInput.value));
+  }
+
+  // Djuplänk: /100-dagar-av-sol#dag-37 öppnar dag 37 direkt (t.ex. från QR-kod på utställningen),
+  // /100-dagar-av-sol?datum=2025-07-01 öppnar solen från det datumet.
   const hashDay = Number((location.hash.match(/^#dag-(\d+)$/) || [])[1]);
+  const dateParam = new URLSearchParams(location.search).get('datum') || new URLSearchParams(location.search).get('date');
   if (hashDay >= 1 && hashDay <= SUN_COUNT) {
     tileFor(hashDay)?.scrollIntoView({ block: 'center' });
     show(hashDay);
+  } else if (dateParam && dayForDate(dateParam)) {
+    if (dateInput) dateInput.value = dateParam;
+    showDate(dateParam);
   }
 
   render();
