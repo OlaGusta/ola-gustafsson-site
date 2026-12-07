@@ -509,7 +509,8 @@ $structuredData[] = [
   'image' => $baseUrl . '/images/ola-portrait.jpg',
   'sameAs' => [
     'https://www.instagram.com/holagustafsson/',
-    'https://www.facebook.com/holagustafsson'
+    'https://www.facebook.com/holagustafsson',
+    'https://www.konst.se/olagustafsson'
   ]
 ];
 $structuredData[] = [

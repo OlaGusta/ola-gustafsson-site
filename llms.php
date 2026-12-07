@@ -120,6 +120,7 @@ foreach ($socialLinks as $social) {
     $out[] = '- ' . $label . ': ' . $url;
   }
 }
+$out[] = '- Konst.se: https://www.konst.se/olagustafsson (samma konstnär, urval av originalen)';
 $out[] = '- Språk: svenska. Engelsk version av varje sida med ?lang=en.';
 $out[] = '';
 $out[] = '## Sidor';
