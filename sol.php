@@ -211,8 +211,8 @@ $h = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES);
               <button type="button" class="btn btn-ghost" id="sun-date-go"><?= $h($lang === 'en' ? 'Show' : 'Visa') ?></button>
             </div>
             <p class="field-hint" id="sun-date-status" aria-live="polite"><?= $h($lang === 'en'
-              ? 'I painted one sun a day from 12 May to 19 August 2025. Pick a birthday, a wedding day or the day you met.'
-              : 'Jag målade en sol om dagen från 12 maj till 19 augusti 2025. Välj en födelsedag, en bröllopsdag eller dagen ni träffades.') ?></p>
+              ? 'I painted one sun a day from 12 May to 19 August 2025. Pick a date to see the sun from that day.'
+              : 'Jag målade en sol om dagen från 12 maj till 19 augusti 2025. Välj ett datum för att se solen från den dagen.') ?></p>
           </div>
 
           <p class="sun-grid-hint"><?= $h($lang === 'en'
