@@ -58,38 +58,28 @@ window.PORTFOLIO_OVERRIDES = {
             "periodDays": 7,
             "landscapeOnly": true,
             "excludeSrcs": [],
-            "seedNonce": "2026-10-26T10:23:32.532Z",
-            "lastForcedAt": "2026-10-26T10:23:32.532Z"
+            "seedNonce": "2026-12-07T09:32:16.829Z",
+            "lastForcedAt": "2026-12-07T09:32:16.829Z"
         },
         "slides": [
             {
-                "src": "images/f-r-flera-solar-sedan-2.webp",
-                "alt": "För flera solar sedan II",
+                "src": "images/abstrakt-landskap-1.webp",
+                "alt": "Abstrakt landskap i mörka toner med ett varmt, ljust sken i mitten över en låg horisont.",
                 "durationMs": 8000
             },
             {
-                "src": "images/tid-i-vila-3.webp",
-                "alt": "Tid i vila III",
+                "src": "images/abstrakt-landskap-3.webp",
+                "alt": "Abstrakt landskap i grått och brunt med en låg horisont och speglingar i vatten.",
                 "durationMs": 8000
             },
             {
-                "src": "images/storm-ver-mariaberget.webp",
-                "alt": "Storm över Mariaberget",
+                "src": "images/skymningslandskap.webp",
+                "alt": "Mörka trädsiluetter mot en ljus horisont i skymningen.",
                 "durationMs": 8000
             },
             {
-                "src": "images/tid-i-vila-2.webp",
-                "alt": "Tid i vila II",
-                "durationMs": 8000
-            },
-            {
-                "src": "images/det-l-nga-nuet.webp",
-                "alt": "Det långa nuet",
-                "durationMs": 8000
-            },
-            {
-                "src": "images/himmel-fine-art-print-50x-70.webp",
-                "alt": "Himmel, fine art print 50 × 70",
+                "src": "images/varvinterdag-2.webp",
+                "alt": "Snötäckt klippa med mörka skuggor mot en mörk himmel.",
                 "durationMs": 8000
             }
         ],
@@ -100,7 +90,7 @@ window.PORTFOLIO_OVERRIDES = {
         "imageAlt": "Akvarell i blå toner med stadsvy och långa skuggor.",
         "ctaPrimaryLabel": "Se målningar",
         "ctaSecondaryLabel": "100 dagar av sol",
-        "modeUpdatedAt": 1796213756867,
+        "modeUpdatedAt": 1796636101595,
         "ctaPrimaryHref": "gallery.html",
         "ctaSecondaryHref": "100-dagar-av-sol",
         "slideFocus": {
@@ -123,6 +113,22 @@ window.PORTFOLIO_OVERRIDES = {
             "images/himmel-fine-art-print-50x-70.webp": {
                 "x": 61,
                 "y": 12
+            },
+            "images/abstrakt-landskap-1.webp": {
+                "x": 64,
+                "y": 62
+            },
+            "images/abstrakt-landskap-3.webp": {
+                "x": 38,
+                "y": 58
+            },
+            "images/skymningslandskap.webp": {
+                "x": 52,
+                "y": 37
+            },
+            "images/varvinterdag-2.webp": {
+                "x": 72,
+                "y": 43
             }
         }
     },
@@ -486,8 +492,8 @@ window.PORTFOLIO_OVERRIDES = {
                 "categories": [
                     "nature"
                 ],
-                "featured": false,
-                "heroExclude": true,
+                "featured": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 1,
                 "addedAt": 1796634994414,
@@ -511,7 +517,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": false,
-                "heroExclude": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 2,
                 "addedAt": 1796634994415,
@@ -534,8 +540,8 @@ window.PORTFOLIO_OVERRIDES = {
                 "categories": [
                     "nature"
                 ],
-                "featured": false,
-                "heroExclude": true,
+                "featured": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 3,
                 "addedAt": 1796634994416,
@@ -558,8 +564,8 @@ window.PORTFOLIO_OVERRIDES = {
                 "categories": [
                     "nature"
                 ],
-                "featured": false,
-                "heroExclude": true,
+                "featured": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 4,
                 "addedAt": 1796634994417,
@@ -582,8 +588,8 @@ window.PORTFOLIO_OVERRIDES = {
                 "categories": [
                     "nature"
                 ],
-                "featured": false,
-                "heroExclude": true,
+                "featured": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 5,
                 "addedAt": 1796634994418,
@@ -606,8 +612,8 @@ window.PORTFOLIO_OVERRIDES = {
                 "categories": [
                     "nature"
                 ],
-                "featured": false,
-                "heroExclude": true,
+                "featured": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 6,
                 "addedAt": 1796634994419,
@@ -631,7 +637,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "hus"
                 ],
                 "featured": false,
-                "heroExclude": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 7,
                 "addedAt": 1796634994420,
@@ -655,7 +661,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": false,
-                "heroExclude": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 8,
                 "addedAt": 1796634994421,
@@ -678,8 +684,8 @@ window.PORTFOLIO_OVERRIDES = {
                 "categories": [
                     "nature"
                 ],
-                "featured": false,
-                "heroExclude": true,
+                "featured": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 9,
                 "addedAt": 1796634994422,
@@ -703,7 +709,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": false,
-                "heroExclude": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 10,
                 "addedAt": 1796634994423,
@@ -727,7 +733,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": false,
-                "heroExclude": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 11,
                 "addedAt": 1796634994424,
@@ -750,8 +756,8 @@ window.PORTFOLIO_OVERRIDES = {
                 "categories": [
                     "nature"
                 ],
-                "featured": false,
-                "heroExclude": true,
+                "featured": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 12,
                 "addedAt": 1796634994425,
@@ -775,7 +781,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "city"
                 ],
                 "featured": false,
-                "heroExclude": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 13,
                 "addedAt": 1796634994426,
@@ -799,7 +805,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": false,
-                "heroExclude": true,
+                "heroExclude": false,
                 "year": 2026,
                 "order": 14,
                 "addedAt": 1796634994427,
@@ -822,7 +828,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "categories": [
                     "city"
                 ],
-                "featured": true,
+                "featured": false,
                 "heroExclude": false,
                 "year": 2026,
                 "order": 15,
@@ -846,7 +852,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature",
                     "sea"
                 ],
-                "featured": true,
+                "featured": false,
                 "heroExclude": false,
                 "year": 2026,
                 "order": 16,
@@ -871,7 +877,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature",
                     "sea"
                 ],
-                "featured": true,
+                "featured": false,
                 "heroExclude": false,
                 "year": 2026,
                 "order": 17,
@@ -921,7 +927,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature",
                     "sea"
                 ],
-                "featured": true,
+                "featured": false,
                 "heroExclude": false,
                 "year": 2026,
                 "order": 19,
@@ -946,7 +952,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature",
                     "sea"
                 ],
-                "featured": true,
+                "featured": false,
                 "heroExclude": false,
                 "year": 2026,
                 "order": 20,
@@ -995,7 +1001,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature",
                     "sea"
                 ],
-                "featured": true,
+                "featured": false,
                 "heroExclude": false,
                 "year": 2026,
                 "order": 22,
@@ -1020,7 +1026,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature",
                     "sea"
                 ],
-                "featured": true,
+                "featured": false,
                 "heroExclude": false,
                 "year": 2026,
                 "order": 23,
@@ -1045,7 +1051,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature",
                     "sea"
                 ],
-                "featured": true,
+                "featured": false,
                 "heroExclude": false,
                 "year": 2026,
                 "order": 24,
@@ -1070,7 +1076,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature",
                     "sea"
                 ],
-                "featured": true,
+                "featured": false,
                 "heroExclude": false,
                 "year": 2026,
                 "order": 25,
@@ -1217,7 +1223,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature",
                     "sea"
                 ],
-                "featured": true,
+                "featured": false,
                 "heroExclude": false,
                 "year": 2026,
                 "order": 31,
