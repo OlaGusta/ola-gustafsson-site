@@ -81,6 +81,16 @@ window.PORTFOLIO_OVERRIDES = {
                 "src": "images/varvinterdag-2.webp",
                 "alt": "Snötäckt klippa med mörka skuggor mot en mörk himmel.",
                 "durationMs": 8000
+            },
+            {
+                "src": "images/utanfor-fonstret-dag.webp",
+                "alt": "Träd i gult och grönt mot blå himmel, i solljus.",
+                "durationMs": 8000
+            },
+            {
+                "src": "images/vinterdag-i-arstaviken.webp",
+                "alt": "Snöig skog med låg sol i orange mellan trädstammarna och blå skuggor.",
+                "durationMs": 8000
             }
         ],
         "overlayEnabled": false,
@@ -90,7 +100,7 @@ window.PORTFOLIO_OVERRIDES = {
         "imageAlt": "Akvarell i blå toner med stadsvy och långa skuggor.",
         "ctaPrimaryLabel": "Se målningar",
         "ctaSecondaryLabel": "100 dagar av sol",
-        "modeUpdatedAt": 1796636101595,
+        "modeUpdatedAt": 1796637105564,
         "ctaPrimaryHref": "gallery.html",
         "ctaSecondaryHref": "100-dagar-av-sol",
         "slideFocus": {
@@ -129,6 +139,14 @@ window.PORTFOLIO_OVERRIDES = {
             "images/varvinterdag-2.webp": {
                 "x": 72,
                 "y": 43
+            },
+            "images/vinterdag-i-arstaviken.webp": {
+                "x": 33,
+                "y": 27
+            },
+            "images/utanfor-fonstret-dag.webp": {
+                "x": 50,
+                "y": 45
             }
         }
     },
@@ -493,7 +511,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": true,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 1,
                 "addedAt": 1796634994414,
@@ -517,7 +535,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": false,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 2,
                 "addedAt": 1796634994415,
@@ -541,7 +559,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": true,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 3,
                 "addedAt": 1796634994416,
@@ -565,7 +583,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": true,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 4,
                 "addedAt": 1796634994417,
@@ -589,7 +607,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": true,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 5,
                 "addedAt": 1796634994418,
@@ -613,7 +631,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": true,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 6,
                 "addedAt": 1796634994419,
@@ -637,7 +655,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "hus"
                 ],
                 "featured": false,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 7,
                 "addedAt": 1796634994420,
@@ -661,7 +679,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": false,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 8,
                 "addedAt": 1796634994421,
@@ -685,7 +703,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": true,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 9,
                 "addedAt": 1796634994422,
@@ -709,7 +727,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": false,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 10,
                 "addedAt": 1796634994423,
@@ -733,7 +751,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": false,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 11,
                 "addedAt": 1796634994424,
@@ -757,7 +775,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "featured": true,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 12,
                 "addedAt": 1796634994425,
@@ -781,7 +799,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "city"
                 ],
                 "featured": false,
-                "heroExclude": false,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 13,
                 "addedAt": 1796634994426,
@@ -804,8 +822,8 @@ window.PORTFOLIO_OVERRIDES = {
                 "categories": [
                     "nature"
                 ],
-                "featured": false,
-                "heroExclude": false,
+                "featured": true,
+                "heroExclude": true,
                 "year": 2026,
                 "order": 14,
                 "addedAt": 1796634994427,
@@ -1324,7 +1342,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "categories": [
                     "nature"
                 ],
-                "featured": true,
+                "featured": false,
                 "heroExclude": false,
                 "year": 2026,
                 "order": 35,
@@ -2642,7 +2660,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "seoDescription": "Originalmålning i akvarell med Johanna framför ett berg i djupa blå toner. 56 x 76 cm, 2026, av Ola Gustafsson.",
                 "shareImage": "",
                 "category": "nature",
-                "featured": true,
+                "featured": false,
                 "year": 2026,
                 "order": 87,
                 "zoom": 1,
