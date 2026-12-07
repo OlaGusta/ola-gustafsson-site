@@ -100,7 +100,7 @@ window.PORTFOLIO_OVERRIDES = {
         "imageAlt": "Akvarell i blå toner med stadsvy och långa skuggor.",
         "ctaPrimaryLabel": "Se målningar",
         "ctaSecondaryLabel": "100 dagar av sol",
-        "modeUpdatedAt": 1793626555979,
+        "modeUpdatedAt": 1796213756867,
         "ctaPrimaryHref": "gallery.html",
         "ctaSecondaryHref": "100-dagar-av-sol",
         "slideFocus": {
@@ -916,7 +916,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "collectorNote": "Förstudie till ett helark 56 x 76 cm",
                 "slug": "reflected-sun",
                 "priceLabel": "5 400 kr",
-                "availability": "reserved",
+                "availability": "sold",
                 "addedAt": 1782996313000
             },
             {
@@ -2845,7 +2845,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "heroExclude": false,
                 "collectorNote": "Johanna i köket är ett akvarelloriginal från 2025 med figurmotiv där närvaro, blick och relationen mellan människa och plats står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
                 "priceLabel": "1 200 kr",
-                "availability": "reserved",
+                "availability": "sold",
                 "addedAt": 1777841583000
             },
             {
@@ -2937,6 +2937,342 @@ window.PORTFOLIO_OVERRIDES = {
                 "heroExclude": false,
                 "collectorNote": "Varm sommarkväll på Borrby Strand är ett akvarelloriginal från 2025 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
                 "addedAt": 1777841583000
+            },
+            {
+                "src": "images/abstrakt-landskap-1.webp",
+                "title": "Abstrakt landskap 1",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Abstrakt landskap i mörka toner med ett varmt, ljust sken i mitten över en låg horisont.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 102,
+                "addedAt": 1796634994414,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "abstrakt-landskap-1"
+            },
+            {
+                "src": "images/abstrakt-landskap-2.webp",
+                "title": "Abstrakt landskap 2",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Abstrakt landskap med rosa och vitt ljus över en mörk horisont med trädsiluetter.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 103,
+                "addedAt": 1796634994415,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "abstrakt-landskap-2"
+            },
+            {
+                "src": "images/abstrakt-landskap-3.webp",
+                "title": "Abstrakt landskap 3",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Abstrakt landskap i grått och brunt med en låg horisont och speglingar i vatten.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 104,
+                "addedAt": 1796634994416,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "abstrakt-landskap-3"
+            },
+            {
+                "src": "images/abstrakt-landskap-4.webp",
+                "title": "Abstrakt landskap 4",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Abstrakt landskap med mörk horisont, en blå lodrät rand och ljus till höger.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 105,
+                "addedAt": 1796634994417,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "abstrakt-landskap-4"
+            },
+            {
+                "src": "images/abstrakt-landskap-5.webp",
+                "title": "Abstrakt landskap 5",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Abstrakt landskap i varma gula och bruna toner över en låg horisont.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 106,
+                "addedAt": 1796634994418,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "abstrakt-landskap-5"
+            },
+            {
+                "src": "images/abstrakt-landskap-6.webp",
+                "title": "Abstrakt landskap 6",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Abstrakt landskap med ljus som faller snett över en mörk horisont med blå inslag.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 107,
+                "addedAt": 1796634994419,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "abstrakt-landskap-6"
+            },
+            {
+                "src": "images/broken-buildings.webp",
+                "title": "Broken buildings",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Raserade byggnader i mörka toner mot en blågrå himmel, med ljus mark i förgrunden.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "hus",
+                "categories": [
+                    "hus"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 108,
+                "addedAt": 1796634994420,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "broken-buildings"
+            },
+            {
+                "src": "images/skymningslandskap.webp",
+                "title": "Skymningslandskap",
+                "format": "19 x 14 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Mörka trädsiluetter mot en ljus horisont i skymningen.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 109,
+                "addedAt": 1796634994421,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "skymningslandskap"
+            },
+            {
+                "src": "images/utanfor-fonstret-dag.webp",
+                "title": "Utanför fönstret – dag",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Träd i gult och grönt mot blå himmel, i solljus.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 110,
+                "addedAt": 1796634994422,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "utanfor-fonstret-dag"
+            },
+            {
+                "src": "images/utanfor-fonstret-kvall.webp",
+                "title": "Utanför fönstret – kväll",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Mörka träd och buskar mot en varm, blek kvällshimmel.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 111,
+                "addedAt": 1796634994423,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "utanfor-fonstret-kvall"
+            },
+            {
+                "src": "images/varvinterdag-1.webp",
+                "title": "Vårvinterdag 1",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Snötäckt klippa i mörka penseldrag mot grå himmel, med en fågel i luften.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 112,
+                "addedAt": 1796634994424,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "varvinterdag-1"
+            },
+            {
+                "src": "images/varvinterdag-2.webp",
+                "title": "Vårvinterdag 2",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Snötäckt klippa med mörka skuggor mot en mörk himmel.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 113,
+                "addedAt": 1796634994425,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "varvinterdag-2"
+            },
+            {
+                "src": "images/vinter-i-skarmarbrink.webp",
+                "title": "Vinter i Skärmarbrink",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Snöig gata med gatlyktor och träd, och två gående i gult ljus.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "city",
+                "categories": [
+                    "city"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 114,
+                "addedAt": 1796634994426,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "vinter-i-skarmarbrink"
+            },
+            {
+                "src": "images/vinterdag-i-arstaviken.webp",
+                "title": "Vinterdag i Årstaviken",
+                "format": "28 x 19 cm",
+                "medium": "Akvarell på papper",
+                "alt": "Snöig skog med låg sol i orange mellan trädstammarna och blå skuggor.",
+                "seoTitle": "",
+                "seoDescription": "",
+                "shareImage": "",
+                "category": "nature",
+                "categories": [
+                    "nature"
+                ],
+                "featured": false,
+                "heroExclude": true,
+                "year": 2026,
+                "order": 115,
+                "addedAt": 1796634994427,
+                "zoom": 1,
+                "objectPosition": "center center",
+                "priceLabel": "1 200 kr",
+                "availability": "available",
+                "slug": "vinterdag-i-arstaviken"
             }
         ],
         "eyebrow": "Senaste målningar",
@@ -4305,6 +4641,146 @@ window.PORTFOLIO_OVERRIDES = {
                         "format": "38 x 56 cm",
                         "priceLabel": "5 400 SEK",
                         "alt": "City scene from small streets in Bologna in warm yellow-orange tones and blue-violet shadows"
+                    },
+                    "images/abstrakt-landskap-1.webp": {
+                        "title": "Abstract Landscape 1",
+                        "alt": "Abstract landscape in dark tones with a warm, bright glow in the middle above a low horizon.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/abstrakt-landskap-2.webp": {
+                        "title": "Abstract Landscape 2",
+                        "alt": "Abstract landscape with pink and white light above a dark horizon with tree silhouettes.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/abstrakt-landskap-3.webp": {
+                        "title": "Abstract Landscape 3",
+                        "alt": "Abstract landscape in grey and brown with a low horizon and reflections in water.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/abstrakt-landskap-4.webp": {
+                        "title": "Abstract Landscape 4",
+                        "alt": "Abstract landscape with a dark horizon, a blue vertical stripe and light on the right.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/abstrakt-landskap-5.webp": {
+                        "title": "Abstract Landscape 5",
+                        "alt": "Abstract landscape in warm yellow and brown tones above a low horizon.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/abstrakt-landskap-6.webp": {
+                        "title": "Abstract Landscape 6",
+                        "alt": "Abstract landscape with light falling diagonally over a dark horizon with touches of blue.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/broken-buildings.webp": {
+                        "title": "Broken Buildings",
+                        "alt": "Ruined buildings in dark tones against a blue-grey sky, with pale ground in the foreground.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/skymningslandskap.webp": {
+                        "title": "Dusk Landscape",
+                        "alt": "Dark tree silhouettes against a pale horizon at dusk.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "19 x 14 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/utanfor-fonstret-dag.webp": {
+                        "title": "Outside the Window – Day",
+                        "alt": "Trees in yellow and green against a blue sky, in sunlight.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/utanfor-fonstret-kvall.webp": {
+                        "title": "Outside the Window – Evening",
+                        "alt": "Dark trees and bushes against a warm, pale evening sky.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/varvinterdag-1.webp": {
+                        "title": "Late Winter Day 1",
+                        "alt": "Snow-covered rock in dark brushstrokes against a grey sky, with a bird in the air.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/varvinterdag-2.webp": {
+                        "title": "Late Winter Day 2",
+                        "alt": "Snow-covered rock with dark shadows against a dark sky.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/vinter-i-skarmarbrink.webp": {
+                        "title": "Winter in Skärmarbrink",
+                        "alt": "Snowy street with street lamps and trees, and two people walking in yellow light.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
+                    },
+                    "images/vinterdag-i-arstaviken.webp": {
+                        "title": "Winter Day at Årstaviken",
+                        "alt": "Snowy forest with a low orange sun between the trunks and blue shadows.",
+                        "_manual": {
+                            "title": true,
+                            "alt": true
+                        },
+                        "format": "28 x 19 cm",
+                        "priceLabel": "1 200 SEK"
                     }
                 },
                 "pageHeading": "Watercolor Paintings",
