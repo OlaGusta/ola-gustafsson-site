@@ -475,7 +475,9 @@ $description = $seoDescription !== '' ? $seoDescription : $generatedDescription;
 $visibleDescription = $generatedDescription;
 
 if ($seoTitle !== '') {
-  $pageTitle = $seoTitle;
+  // Namnet ska alltid finnas i verkstiteln; egna SEO-titlar i Studio lämnas orörda.
+  $seoTitle = trim(preg_replace('/\s+/u', ' ', $seoTitle));
+  $pageTitle = stripos($seoTitle, 'Ola Gustafsson') === false ? "{$seoTitle} | Ola Gustafsson" : $seoTitle;
 } else {
   $pageTitleSource = $title !== '' ? $title : '';
   $fallbackTitleSuffix = $printOnly
