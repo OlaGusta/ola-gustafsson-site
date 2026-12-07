@@ -89,7 +89,7 @@ $pageTitle = sprintf($t('Kvitto %s – Ola Gustafsson', 'Receipt %s – Ola Gust
     <?php if ($fontStylesheetHref !== ''): ?>
       <link href="<?= $h($fontStylesheetHref) ?>" rel="stylesheet" />
     <?php endif; ?>
-    <link rel="stylesheet" href="styles.css?v=20261202-01" />
+    <link rel="stylesheet" href="styles.css?v=20261207-01" />
   </head>
   <body class="receipt-body">
     <main class="receipt">

@@ -8314,3 +8314,44 @@ body:not([data-page='studio']) .contact-social-links {
 .sun-date-search .field-hint {
   margin: 0;
 }
+
+/* Studio: storleksvarning för hero-slides */
+.hero-slide-quality {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--studio-muted, var(--color-soft-ink));
+}
+.hero-slide-quality:empty {
+  display: none;
+}
+.hero-slide-quality[data-level="soft"] {
+  color: #8a5a00;
+}
+.hero-slide-quality[data-level="small"] {
+  color: #a3261b;
+  font-weight: 600;
+}
+.hero-slide-thumb.has-size-warning,
+.hero-slide-thumb.has-size-note {
+  position: relative;
+}
+.hero-slide-thumb.has-size-warning::after,
+.hero-slide-thumb.has-size-note::after {
+  content: "!";
+  position: absolute;
+  top: 0.35rem;
+  left: 0.35rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: #c58a00;
+}
+.hero-slide-thumb.has-size-warning::after {
+  background: #b3261e;
+}

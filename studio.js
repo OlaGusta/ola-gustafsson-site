@@ -6198,6 +6198,49 @@ const setHeroSlideFocus = (src, focus) => {
 
 const heroFocusObjectPosition = (focus) => (focus ? `${focus.x}% ${focus.y}%` : '50% 50%');
 
+// Bildspelet fyller hela skärmbredden. Bedömer om en slides bildfil räcker:
+// största fil på servern = originalet, men högst 2 880 px (xl-versionen).
+// Svar: { level: 'ok' | 'soft' | 'small', text } eller null om storleken inte gick att läsa.
+const heroImageSizeCache = new Map();
+const loadHeroImageSize = (src) => {
+  if (!heroImageSizeCache.has(src)) {
+    heroImageSizeCache.set(src, new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => resolve({ width: image.naturalWidth, height: image.naturalHeight });
+      image.onerror = () => resolve(null);
+      image.src = addRevToSrc(src);
+    }));
+  }
+  return heroImageSizeCache.get(src);
+};
+const assessHeroImageSize = (size) => {
+  if (!size || !(size.width > 0) || !(size.height > 0)) {
+    return null;
+  }
+  const width = Math.min(size.width, 2880);
+  const portrait = size.height > size.width;
+  // Andel av bildens höjd som syns i en 16:9-ruta på dator.
+  const visibleShare = Math.min(1, (size.width * 9) / 16 / size.height);
+  const parts = [];
+  let level = 'ok';
+  if (width < 1800) {
+    level = 'small';
+    parts.push(`För liten för bildspelet: ${size.width} px bred. Den förstoras över hela skärmen och blir luddig. Ladda upp en större bildfil av verket, helst minst 2 400 px bred.`);
+  } else if (width < 2400) {
+    level = 'soft';
+    parts.push(`Räcker på vanliga skärmar men blir något mjuk på stora skärmar med hög upplösning (${size.width} px bred). Ladda gärna upp en större bildfil, minst 2 400 px bred.`);
+  } else {
+    parts.push(`Skarp även på stora skärmar (${size.width} px bred).`);
+  }
+  if (portrait) {
+    if (level === 'ok') {
+      level = 'soft';
+    }
+    parts.push(`Stående bild: bara ungefär ${Math.round(visibleShare * 100)} % av höjden syns på dator, och den delen förstoras. Liggande verk passar bättre i bildspelet.`);
+  }
+  return { level, text: parts.join(' ') };
+};
+
 const renderHeroSlidesEditor = () => {
   if (!el.heroSlidesEditor) {
     return;
@@ -6272,7 +6315,8 @@ const renderHeroSlidesEditor = () => {
                     <img src="${selectedImageUrl}" alt="Förhandsvisning slide ${selectedIndex + 1}" draggable="false" />
                     <span class="hero-focus-marker" data-focus-marker aria-hidden="true"></span>
                   </div>
-                  <figcaption>Klicka i bilden där fokus ska ligga.</figcaption>`
+                  <figcaption>Klicka i bilden där fokus ska ligga.</figcaption>
+                  <p class="hero-slide-quality" data-hero-quality aria-live="polite"></p>`
                 : '<div class="artwork-editor-placeholder">Ingen bild</div>'
             }
           </figure>
@@ -6335,6 +6379,29 @@ const renderHeroSlidesEditor = () => {
       }
       uiState.selectedHeroSlideIndex = index;
       renderHeroSlidesEditor();
+    });
+  });
+
+  // Storleksvarning: under förhandsvisningen och som markering på miniatyrerna.
+  slides.forEach((slide, index) => {
+    const src = typeof slide.src === 'string' ? slide.src.trim() : '';
+    if (!src) return;
+    loadHeroImageSize(src).then((size) => {
+      const verdict = assessHeroImageSize(size);
+      if (!verdict) return;
+      const thumb = el.heroSlidesEditor.querySelector(`.hero-slide-thumb[data-index="${index}"]`);
+      if (thumb) {
+        thumb.classList.toggle('has-size-warning', verdict.level === 'small');
+        thumb.classList.toggle('has-size-note', verdict.level === 'soft');
+        if (verdict.level !== 'ok') thumb.title = verdict.text;
+      }
+      if (index === selectedIndex) {
+        const note = el.heroSlidesEditor.querySelector('[data-hero-quality]');
+        if (note) {
+          note.textContent = verdict.text;
+          note.dataset.level = verdict.level;
+        }
+      }
     });
   });
 
