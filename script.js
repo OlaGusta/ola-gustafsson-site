@@ -5649,6 +5649,97 @@ const prevLightbox = () => {
   updateLightboxView();
 };
 
+// Svep med fingret i storbildsvisningar: vänster = nästa, höger = föregående.
+// Bilden följer fingret och glider ut/in; lodräta rörelser lämnas åt sidrullningen.
+const attachSwipeNavigation = (surface, image, { onPrev, onNext }) => {
+  if (!surface || !image || typeof onPrev !== 'function' || typeof onNext !== 'function') {
+    return;
+  }
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let startX = 0;
+  let startY = 0;
+  let dx = 0;
+  let tracking = false;
+  let decided = false;
+  let horizontal = false;
+  const reset = (animate) => {
+    image.style.transition = animate && !reduceMotion ? 'transform 180ms ease-out, opacity 180ms ease-out' : 'none';
+    image.style.transform = '';
+    image.style.opacity = '';
+  };
+  surface.addEventListener('touchstart', (event) => {
+    if (event.touches.length !== 1) {
+      tracking = false;
+      return;
+    }
+    tracking = true;
+    decided = false;
+    horizontal = false;
+    dx = 0;
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+    image.style.transition = 'none';
+  }, { passive: true });
+  surface.addEventListener('touchmove', (event) => {
+    if (!tracking) {
+      return;
+    }
+    if (event.touches.length !== 1) {
+      tracking = false;
+      reset(true);
+      return;
+    }
+    dx = event.touches[0].clientX - startX;
+    const dy = event.touches[0].clientY - startY;
+    if (!decided && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+      decided = true;
+      horizontal = Math.abs(dx) > Math.abs(dy) * 1.2;
+    }
+    if (horizontal) {
+      event.preventDefault();
+      if (!reduceMotion) {
+        image.style.transform = `translateX(${dx}px)`;
+        image.style.opacity = String(1 - Math.min(Math.abs(dx) / 600, 0.4));
+      }
+    }
+  }, { passive: false });
+  const finish = () => {
+    if (!tracking) {
+      return;
+    }
+    tracking = false;
+    if (!horizontal || Math.abs(dx) < 50) {
+      reset(true);
+      return;
+    }
+    const direction = dx < 0 ? 1 : -1;
+    const go = direction === 1 ? onNext : onPrev;
+    if (reduceMotion) {
+      reset(false);
+      go();
+      return;
+    }
+    const distance = Math.max(surface.clientWidth, 320);
+    image.style.transition = 'transform 160ms ease-in, opacity 160ms ease-in';
+    image.style.transform = `translateX(${-direction * distance}px)`;
+    image.style.opacity = '0';
+    window.setTimeout(() => {
+      go();
+      image.style.transition = 'none';
+      image.style.transform = `translateX(${direction * distance * 0.35}px)`;
+      image.style.opacity = '0';
+      // Två bildrutor senare: glid in till mitten.
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => reset(true)));
+    }, 160);
+  };
+  surface.addEventListener('touchend', finish);
+  surface.addEventListener('touchcancel', () => {
+    tracking = false;
+    reset(true);
+  });
+};
+window.olaAttachSwipeNavigation = attachSwipeNavigation;
+
 const initLightbox = () => {
   const wrap = document.getElementById('lightbox');
   const image = document.getElementById('lightbox-image');
@@ -5673,6 +5764,7 @@ const initLightbox = () => {
   close.addEventListener('click', closeLightbox);
   prev.addEventListener('click', prevLightbox);
   next.addEventListener('click', nextLightbox);
+  attachSwipeNavigation(media || image.parentElement, image, { onPrev: prevLightbox, onNext: nextLightbox });
 
   wrap.addEventListener('click', (event) => {
     if (event.target === wrap) {

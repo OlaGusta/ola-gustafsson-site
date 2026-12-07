@@ -8355,3 +8355,14 @@ body:not([data-page='studio']) .contact-social-links {
 .hero-slide-thumb.has-size-warning::after {
   background: #b3261e;
 }
+
+/* Svep i storbildsvisningen (galleriet och solsidan): sidled går till skriptet,
+   lodrätt och nyp-zoom till webbläsaren. */
+.lightbox-media,
+#sun-viewer figure {
+  touch-action: pan-y pinch-zoom;
+}
+#lightbox-image,
+#sun-viewer-image {
+  will-change: transform;
+}

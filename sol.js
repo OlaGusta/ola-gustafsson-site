@@ -321,6 +321,13 @@
     }
   });
 
+  if (viewer && viewerImage && typeof window.olaAttachSwipeNavigation === 'function') {
+    window.olaAttachSwipeNavigation(viewerImage.parentElement || viewer, viewerImage, {
+      onPrev: () => show(((currentDay - 2 + SUN_COUNT) % SUN_COUNT) + 1),
+      onNext: () => show((currentDay % SUN_COUNT) + 1)
+    });
+  }
+
   if (viewer) {
     viewer.addEventListener('click', (event) => {
       if (event.target === viewer || event.target.closest('[data-sun-close]')) {
