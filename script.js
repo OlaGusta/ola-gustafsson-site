@@ -1871,6 +1871,23 @@ const getHeroCandidateSrc = (src) => {
 
 const getWebCandidateSrc = (src) => getImageVariantCandidateSrc(src, 'web');
 
+let serverHeroSourcesCache = null;
+const getServerHeroSources = () => {
+  if (serverHeroSourcesCache === null) {
+    serverHeroSourcesCache = {};
+    const node = document.getElementById('hero-sources');
+    if (node) {
+      try {
+        const parsed = JSON.parse(node.textContent || '{}');
+        if (parsed && typeof parsed === 'object') serverHeroSourcesCache = parsed;
+      } catch (error) {
+        serverHeroSourcesCache = {};
+      }
+    }
+  }
+  return serverHeroSourcesCache;
+};
+
 const getHeroResponsiveSources = (src) => {
   if (typeof src !== 'string') {
     return [];
@@ -1885,6 +1902,13 @@ const getHeroResponsiveSources = (src) => {
     !trimmed.startsWith('images/')
   ) {
     return [];
+  }
+
+  // Verkliga bredder från servern (index.php, #hero-sources) när de finns:
+  // stående bilder och xl-versionen får då rätt storlek i srcset.
+  const serverSources = getServerHeroSources()[trimmed.replace(/^\/+/, '')];
+  if (Array.isArray(serverSources) && serverSources.length > 0) {
+    return serverSources.filter((entry) => entry && entry.src && Number(entry.width) > 0);
   }
 
   const seen = new Set();
@@ -3155,8 +3179,8 @@ const renderHeroImage = () => {
   const heroExcludedSrcs = getHeroExcludedSrcSet(content.hero);
   const configuredSlides = Array.isArray(content.hero.slides)
     ? content.hero.slides
+        // Handvalda slides visas alltid; undantagen gäller bara automatiska bildspel.
         .filter((item) => item && normalizeSrcValue(item.src) !== '')
-        .filter((item) => !heroExcludedSrcs.has(normalizeComparableSrcKey(item.src)))
         .map((item) => ({
         src: normalizeSrcValue(item.src),
         alt: item.alt || '',

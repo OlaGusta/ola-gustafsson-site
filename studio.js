@@ -7688,11 +7688,11 @@ const renderArtworksEditor = ({ keepPosition = false } = {}) => {
         const src = canPublishToServer()
           ? await uploadOptimizedImageFile(file, {
               filenameHint: slugFromName(file.name),
-              maxWidth: 2200,
-              maxHeight: 2200,
+              maxWidth: 3600,
+              maxHeight: 3600,
               quality: 0.82,
               minQuality: 0.6,
-              maxBytes: 1200 * 1024
+              maxBytes: 3000 * 1024
             })
           : await optimizeImageFile(file, {
               maxWidth: 1700,
@@ -8217,7 +8217,10 @@ const optimizeStateImagesForStorage = async () => {
   return changed;
 };
 
-const publishPayloadToServer = async (payload) => {
+// Hash för det serverläge Studio senast hämtade eller sparade. Skickas med vid
+// sparning; har sajten ändrats under tiden (av Claude, ett skript eller en annan
+// flik) svarar servern 409 i stället för att skriva över ändringarna.
+const publishPayloadToServer = async (payload, options = {}) => {
   if (isSecureAuthStudio() && !authState.csrfToken) {
     throw new Error('Saknar säkerhetstoken. Ladda om sidan och logga in igen.');
   }
@@ -8229,7 +8232,7 @@ const publishPayloadToServer = async (payload) => {
       ...(authState.csrfToken ? { 'X-CSRF-Token': authState.csrfToken } : {})
     },
     credentials: 'same-origin',
-    body: JSON.stringify({ payload })
+    body: JSON.stringify({ payload, baseHash: uiState.serverPayloadHash || '', force: options.force === true })
   });
 
   let responseBody = null;
@@ -8244,9 +8247,16 @@ const publishPayloadToServer = async (payload) => {
       responseBody && typeof responseBody.message === 'string' && responseBody.message.trim() !== ''
         ? responseBody.message.trim()
         : `HTTP ${response.status}`;
-    throw new Error(message);
+    const error = new Error(message);
+    if (responseBody && responseBody.error === 'stale') {
+      error.code = 'stale';
+    }
+    throw error;
   }
 
+  if (typeof responseBody.payloadHash === 'string') {
+    uiState.serverPayloadHash = responseBody.payloadHash;
+  }
   return responseBody;
 };
 
@@ -8669,7 +8679,22 @@ const saveToStorage = async () => {
         payload = getPayload();
       }
 
-      await publishPayloadToServer(payload);
+      try {
+        await publishPayloadToServer(payload);
+      } catch (publishError) {
+        if (!publishError || publishError.code !== 'stale') {
+          throw publishError;
+        }
+        const overwrite = window.confirm(
+          'Sajten har ändrats sedan du öppnade Studio, till exempel av Claude eller i en annan flik.\n\n'
+          + 'OK: spara ändå. Då skrivs de ändringarna över.\n'
+          + 'Avbryt: spara inte. Klicka sedan "Hämta från server" (eller ladda om sidan) och gör om dina ändringar.'
+        );
+        if (!overwrite) {
+          throw new Error('Inte sparat, eftersom sajten ändrats sedan Studio laddades. Hämta från servern och gör om ändringarna.');
+        }
+        await publishPayloadToServer(payload, { force: true });
+      }
       const localDraftSaved = await saveDraftToLocalStorage(false);
       flashSaveButtons();
       const compressionSuffix = optimizedCount > 0 ? ` efter komprimering av ${optimizedCount} bild(er)` : '';
@@ -9722,6 +9747,7 @@ const autoLoadPublishedState = async () => {
     if (!payload.gallery || typeof payload.gallery !== 'object') {
       return;
     }
+    uiState.serverPayloadHash = typeof body.payloadHash === 'string' ? body.payloadHash : '';
     const parsedContent = deepMerge({}, payload);
     const parsedTranslations =
       parsedContent.translations && typeof parsedContent.translations === 'object' ? parsedContent.translations : {};
@@ -9763,6 +9789,7 @@ const restoreFromServer = async () => {
     }
 
     const payload = body.payload && typeof body.payload === 'object' ? body.payload : {};
+    uiState.serverPayloadHash = typeof body.payloadHash === 'string' ? body.payloadHash : '';
     const parsedContent = deepMerge({}, payload);
     const parsedTranslations =
       parsedContent.translations && typeof parsedContent.translations === 'object' ? parsedContent.translations : {};
@@ -9801,11 +9828,11 @@ const handleGalleryUpload = async (files) => {
     const src = shouldUploadToServer
       ? await uploadOptimizedImageFile(file, {
           filenameHint: slugFromName(file.name),
-          maxWidth: 2200,
-          maxHeight: 2200,
+          maxWidth: 3600,
+          maxHeight: 3600,
           quality: 0.82,
           minQuality: 0.6,
-          maxBytes: 1200 * 1024
+          maxBytes: 3000 * 1024
         })
       : await optimizeImageFile(file, {
           maxWidth: 1700,
@@ -10133,11 +10160,11 @@ const bindEvents = () => {
       try {
         const src = await uploadOptimizedImageFile(file, {
           filenameHint: slugFromName(file.name),
-          maxWidth: 2200,
-          maxHeight: 2200,
+          maxWidth: 3600,
+          maxHeight: 3600,
           quality: 0.82,
           minQuality: 0.6,
-          maxBytes: 1200 * 1024
+          maxBytes: 3000 * 1024
         });
         if (!setImageFieldValue(target, src)) {
           throw new Error(`Kunde inte hitta fältet ${target}.`);
@@ -10256,11 +10283,11 @@ const bindEvents = () => {
     try {
       const src = await uploadOptimizedImageFile(file, {
         filenameHint: slugFromName(file.name),
-        maxWidth: 2600,
-        maxHeight: 2600,
+        maxWidth: 3600,
+        maxHeight: 3600,
         quality: 0.84,
         minQuality: 0.62,
-        maxBytes: 1500 * 1024
+        maxBytes: 3000 * 1024
       });
       el.heroImage.value = src;
       state.content.hero.image = src;

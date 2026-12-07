@@ -113,6 +113,10 @@ function upload_write_gd_image($image, string $targetPath, string $mimeType, int
 
 function upload_render_webp_variant(string $sourcePath, string $targetPath, string $mimeType, int $maxEdge, int $quality): bool
 {
+  $viaImagick = upload_imagick_variant($sourcePath, $targetPath, 'webp', $maxEdge, $quality);
+  if ($viaImagick !== null) {
+    return $viaImagick;
+  }
   if (!function_exists('imagewebp')) {
     return false;
   }
@@ -177,8 +181,60 @@ function upload_render_webp_variant(string $sourcePath, string $targetPath, stri
   return true;
 }
 
+// Förminskning med Imagick (Lanczos) och lätt skärpning, som skärper upp mjukheten
+// som förminskningen ger. Samma värden som scripts/images/regenerate-variants.sh.
+// Returnerar null om Imagick saknas, så att GD-vägen tar över.
+const UPLOAD_SHARPEN_RADIUS = 0;
+const UPLOAD_SHARPEN_SIGMA = 0.6;
+const UPLOAD_SHARPEN_AMOUNT = 0.6;
+const UPLOAD_SHARPEN_THRESHOLD = 0.02;
+
+function upload_imagick_variant(string $sourcePath, string $targetPath, string $format, int $maxEdge, int $quality): ?bool
+{
+  if (!class_exists('Imagick')) {
+    return null;
+  }
+  try {
+    $image = new Imagick($sourcePath);
+    $image->autoOrient();
+    $width = $image->getImageWidth();
+    $height = $image->getImageHeight();
+    if ($width <= 0 || $height <= 0) {
+      return null;
+    }
+    if (max($width, $height) > $maxEdge) {
+      $scale = $maxEdge / max($width, $height);
+      $image->resizeImage(max(1, (int) round($width * $scale)), max(1, (int) round($height * $scale)), Imagick::FILTER_LANCZOS, 1);
+      $image->unsharpMaskImage(UPLOAD_SHARPEN_RADIUS, UPLOAD_SHARPEN_SIGMA, UPLOAD_SHARPEN_AMOUNT, UPLOAD_SHARPEN_THRESHOLD);
+    }
+    $image->stripImage();
+    $image->setImageFormat($format);
+    $image->setImageCompressionQuality(max(45, min(92, $quality)));
+    if ($format === 'webp') {
+      $image->setOption('webp:method', '6');
+    }
+    $written = $image->writeImage($targetPath);
+    $image->clear();
+    if ($written) {
+      @chmod($targetPath, 0644);
+    }
+    return $written === true;
+  } catch (Throwable $error) {
+    return null;
+  }
+}
+
+function upload_imagick_format(string $mimeType): string
+{
+  return ['image/jpeg' => 'jpeg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif', 'image/avif' => 'avif'][$mimeType] ?? 'jpeg';
+}
+
 function upload_resize_variant(string $sourcePath, string $targetPath, string $mimeType, int $maxEdge, int $quality): bool
 {
+  $viaImagick = upload_imagick_variant($sourcePath, $targetPath, upload_imagick_format($mimeType), $maxEdge, $quality);
+  if ($viaImagick !== null) {
+    return $viaImagick;
+  }
   $imageInfo = @getimagesize($sourcePath);
   if (!is_array($imageInfo) || empty($imageInfo[0]) || empty($imageInfo[1])) {
     return upload_copy_variant($sourcePath, $targetPath);
@@ -250,13 +306,20 @@ function upload_resize_variant(string $sourcePath, string $targetPath, string $m
 function upload_generate_image_variants(string $sourcePath, string $filename, string $imagesDir, string $mimeType): void
 {
   $variants = [
-    'hero' => ['maxEdge' => 1280, 'quality' => 76],
-    'web' => ['maxEdge' => 1800, 'quality' => 82],
-    'thumbs' => ['maxEdge' => 900, 'quality' => 72]
+    // Kvaliteten är något lägre än före skärpningen (dec 2026) så att filerna blir lika stora.
+    'hero' => ['maxEdge' => 1280, 'quality' => 68],
+    'web' => ['maxEdge' => 1800, 'quality' => 76],
+    'thumbs' => ['maxEdge' => 900, 'quality' => 64]
   ];
+  // Stor version för bildspelet på skärmar med hög upplösning, bara när originalet
+  // är större än 2 200 px (annars räcker originalet självt).
+  $sourceInfo = @getimagesize($sourcePath);
+  if (is_array($sourceInfo) && max((int) $sourceInfo[0], (int) $sourceInfo[1]) > 2200) {
+    $variants['xl'] = ['maxEdge' => 2880, 'quality' => 70];
+  }
 
   foreach ($variants as $variant => $config) {
-    $variantDir = $variant === 'hero' ? $imagesDir . '/web' : $imagesDir . '/' . $variant;
+    $variantDir = ($variant === 'hero' || $variant === 'xl') ? $imagesDir . '/web' : $imagesDir . '/' . $variant;
     if (!is_dir($variantDir)) {
       @mkdir($variantDir, 0755, true);
     }
@@ -265,14 +328,14 @@ function upload_generate_image_variants(string $sourcePath, string $filename, st
     }
 
     $targetFilename = $filename;
-    if ($variant === 'hero') {
+    if ($variant === 'hero' || $variant === 'xl') {
       $pathInfo = pathinfo($filename);
       $name = isset($pathInfo['filename']) ? trim((string) $pathInfo['filename']) : '';
       $extension = isset($pathInfo['extension']) ? trim((string) $pathInfo['extension']) : '';
       if ($name === '' || $extension === '') {
         continue;
       }
-      $targetFilename = $name . '-hero.' . $extension;
+      $targetFilename = $name . '-' . $variant . '.' . $extension;
     }
 
     $targetPath = $variantDir . '/' . $targetFilename;

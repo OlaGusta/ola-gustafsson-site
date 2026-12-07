@@ -83,6 +83,21 @@ $payloadHash = hash('sha256', $jsonForDb);
 $pdo = api_get_pdo();
 api_ensure_schema($pdo);
 
+// Krock: Studio skickar hashen för läget det laddade. Har sajten ändrats sedan dess
+// (Claude, publish-prices.sh, en annan flik) skrivs ingenting utan att Studio frågat.
+$baseHash = isset($request['baseHash']) && is_string($request['baseHash']) ? trim($request['baseHash']) : '';
+$force = !empty($request['force']);
+if ($baseHash !== '' && !$force) {
+  $currentHash = (string) ($pdo->query('SELECT payload_hash FROM portfolio_state WHERE id = 1')->fetchColumn() ?: '');
+  if ($currentHash !== '' && !hash_equals($currentHash, $baseHash)) {
+    api_respond_json(409, [
+      'ok' => false,
+      'error' => 'stale',
+      'message' => 'Sajten har ändrats sedan Studio laddades. Hämta från servern först, eller spara ändå för att skriva över.'
+    ]);
+  }
+}
+
 $statement = $pdo->prepare(
   <<<SQL
 INSERT INTO portfolio_state (id, payload_json, payload_hash)

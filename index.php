@@ -55,6 +55,20 @@ if ($heroResponsiveSources !== []) {
   }
   $heroImageSrcSet = implode(', ', $srcsetParts);
 }
+// Bildspelets filer med verkliga bredder, så att script.js kan välja rätt storlek även
+// för stående bilder och för den stora xl-versionen.
+$heroSourceMap = [];
+foreach (array_merge([['src' => $heroImageValue]], (array) (seo_array_get_path($payload, ['hero', 'slides']) ?? [])) as $heroSlide) {
+  $heroSlideSrc = is_array($heroSlide) && is_string($heroSlide['src'] ?? null) ? ltrim(trim($heroSlide['src']), '/') : '';
+  if ($heroSlideSrc === '' || isset($heroSourceMap[$heroSlideSrc])) {
+    continue;
+  }
+  $heroSlideSources = array_map(static fn (array $source): array => ['src' => $source['src'], 'width' => (int) $source['width']], seo_responsive_image_sources($heroSlideSrc));
+  if ($heroSlideSources !== []) {
+    $heroSourceMap[$heroSlideSrc] = $heroSlideSources;
+  }
+}
+$heroSourceMapJson = json_encode((object) $heroSourceMap, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
 $heroImageDimensions = seo_image_dimensions($heroImageSrc);
 $heroImageWidth = isset($heroImageDimensions['width']) ? (int) $heroImageDimensions['width'] : 0;
 $heroImageHeight = isset($heroImageDimensions['height']) ? (int) $heroImageDimensions['height'] : 0;
@@ -481,7 +495,8 @@ if (!is_string($structuredJson)) {
 	    <link rel="stylesheet" href="styles.css?v=20261202-01" />
 	    <script src="content.js?v=20260928-01" defer></script>
 		    <?= seo_currency_rates_script() ?>
-		    <script src="script.js?v=20261102-02" defer></script>
+		    <script type="application/json" id="hero-sources"><?= is_string($heroSourceMapJson) ? $heroSourceMapJson : '{}' ?></script>
+		    <script src="script.js?v=20261207-02" defer></script>
     <script src="shop.js?v=20261202-01" defer></script>
 	  </head>
   <body id="page-top" data-page="home">

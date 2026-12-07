@@ -281,7 +281,7 @@ function seo_named_image_variant_src(string $src, string $variant): string
     return $trimmed;
   }
 
-  if ($variantName === 'hero') {
+  if ($variantName === 'hero' || $variantName === 'xl') {
     $pathInfo = pathinfo($fileName);
     $name = isset($pathInfo['filename']) ? trim((string) $pathInfo['filename']) : '';
     $extension = isset($pathInfo['extension']) ? trim((string) $pathInfo['extension']) : '';
@@ -289,7 +289,7 @@ function seo_named_image_variant_src(string $src, string $variant): string
       return $trimmed;
     }
 
-    return 'images/web/' . $name . '-hero.' . $extension;
+    return 'images/web/' . $name . '-' . $variantName . '.' . $extension;
   }
 
   return 'images/' . trim($variantName, '/') . '/' . $fileName;
@@ -340,29 +340,13 @@ function seo_hero_first_slide(array $payload, string $lang): array
     return [];
   }
 
-  $excluded = [];
-  foreach ((array) ($hero['autoSlides']['excludeSrcs'] ?? []) as $src) {
-    if (is_string($src) && trim($src) !== '') {
-      $excluded[seo_hero_src_key($src)] = true;
-    }
-  }
-  $isTruthy = static fn ($value): bool => $value === true || $value === 1
-    || (is_string($value) && in_array(strtolower(trim($value)), ['true', '1', 'yes'], true));
-  foreach ((array) (seo_array_get_path($payload, ['gallery', 'artworks']) ?? []) as $artwork) {
-    if (!is_array($artwork) || !is_string($artwork['src'] ?? null)) {
-      continue;
-    }
-    if ($isTruthy($artwork['heroExclude'] ?? null) || $isTruthy($artwork['excludeFromHero'] ?? null) || $isTruthy($artwork['excludeFromHeroAuto'] ?? null)) {
-      $excluded[seo_hero_src_key($artwork['src'])] = true;
-    }
-  }
-
   // Bilder och ordning från de svenska slidesen; på andra språk bara alt-texten
   // (språkpaketets slide med samma src, annars verkets översatta titel), som i script.js.
   $slides = seo_array_get_path($payload, ['hero', 'slides']);
   foreach (is_array($slides) ? $slides : [] as $slide) {
     $src = is_array($slide) && is_string($slide['src'] ?? null) ? trim($slide['src']) : '';
-    if ($src === '' || isset($excluded[seo_hero_src_key($src)])) {
+    // Handvalda slides visas alltid; "undantagen från hero" gäller bara automatiska bildspel.
+    if ($src === '') {
       continue;
     }
     $alt = '';
@@ -420,8 +404,18 @@ function seo_responsive_image_sources(string $imageValue): array
   $thumb = seo_image_variant_src($variantBase, true);
   $hero = seo_named_image_variant_src($variantBase, 'hero');
   $web = seo_image_variant_src($variantBase, false);
+  // Störst: xl-versionen (upp till 2 880 px) om den finns, annars originalet när det
+  // är måttligt stort (högst 2 400 px), så att skärmar med hög upplösning får skarpa bilder.
+  $xl = seo_named_image_variant_src($variantBase, 'xl');
+  $largest = seo_local_variant_exists($xl) ? $xl : '';
+  if ($largest === '') {
+    $masterSize = seo_image_dimensions($variantBase);
+    if (max((int) ($masterSize['width'] ?? 0), (int) ($masterSize['height'] ?? 0)) <= 2400) {
+      $largest = $variantBase;
+    }
+  }
 
-  foreach ([$thumb, $hero, $web] as $candidate) {
+  foreach ([$thumb, $hero, $web, $largest] as $candidate) {
     $candidate = seo_normalize_image_value($candidate);
     if ($candidate === '' || isset($sources[$candidate])) {
       continue;
