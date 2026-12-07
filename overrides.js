@@ -164,7 +164,7 @@ window.PORTFOLIO_OVERRIDES = {
         "faqHeading": "Vanliga frågor",
         "faqItems": [
             "Hur köper jag en målning? Öppna verket i galleriet och tryck Köp originalet. I kassan fyller du i leveransadress och väljer Swish eller bankkonto, och får sedan en ordersida med betalningsuppgifter och ordernummer. Verket reserveras för dig direkt när du beställer. Vill du hellre fråga något först finns ett formulär längst ned på verkets sida.",
-            "Vad kostar en originalmålning? Priset står vid varje verk. Just nu kostar originalen mellan 1 200 och 9 500 kr beroende på format. De säljs oinramade och är signerade.",
+            "Vad kostar en originalmålning? Priset står vid varje verk. Just nu kostar originalen mellan 800 och 9 500 kr beroende på format. De säljs oinramade och är signerade.",
             "Vad betyder Reserverad, Såld och Ej till salu? Reserverad betyder att någon har tingat verket. Verk som är sålda eller inte till salu går inte att köpa, men du kan fråga om liknande verk eller kommande målningar.",
             "Vad är en Fine Art Print? Ett tryck av en målning på konstpapperet Hahnemühle Photo Rag. Varje tryck är signerat och numrerat av mig, och upplagan är högst 20 exemplar per bild. Trycket levereras monterat på en syrafri skiva. Verk som finns som print är märkta med Fine Art Print på verkets sida.",
             "Vilka format och priser har printarna? Formaten anges som ramens yttermått: 30 × 40 cm för 1 800 kr, 40 × 60 cm för 2 900 kr och 50 × 70 cm för 3 800 kr. Priserna inkluderar moms. Bilden är mindre än formatet: skivan den sitter på har ramens mått och ger en vit kant runt bilden. Vilka format som finns för ett visst verk står på verkets sida.",
@@ -661,7 +661,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "addedAt": 1796634994421,
                 "zoom": 1,
                 "objectPosition": "center center",
-                "priceLabel": "1 200 kr",
+                "priceLabel": "800 kr",
                 "availability": "available",
                 "slug": "skymningslandskap"
             },
@@ -4720,7 +4720,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "alt": true
                         },
                         "format": "19 x 14 cm",
-                        "priceLabel": "1 200 SEK"
+                        "priceLabel": "800 SEK"
                     },
                     "images/utanfor-fonstret-dag.webp": {
                         "title": "Outside the Window – Day",
@@ -4837,7 +4837,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "faqHeading": "Frequently asked questions",
                 "faqItems": [
                     "How do I buy a painting? Open the work in the gallery and press Buy the original. At checkout you enter a delivery address and choose Swish or bank transfer, and then get an order page with payment details and an order number. The work is reserved for you as soon as you order. If you would rather ask something first, there is a form at the bottom of the work's page.",
-                    "What does an original painting cost? The price is shown with each work. Originals currently cost between 1,200 and 9,500 SEK depending on size. They are sold unframed and are signed.",
+                    "What does an original painting cost? The price is shown with each work. Originals currently cost between 800 and 9,500 SEK depending on size. They are sold unframed and are signed.",
                     "What do Reserved, Sold and Not for sale mean? Reserved means someone has asked me to hold the work. Works that are sold or not for sale cannot be bought, but you are welcome to ask about similar works or upcoming paintings.",
                     "What is a fine art print? A print of a painting on Hahnemühle Photo Rag fine art paper. Each print is signed and numbered by me, in an edition of at most 20 per image. The print comes mounted on an acid-free board. Works available as prints are marked Fine Art Print on their page.",
                     "Which sizes and prices do the prints come in? Sizes are given as the outer frame size: 30 × 40 cm for 1,800 SEK, 40 × 60 cm for 2,900 SEK and 50 × 70 cm for 3,800 SEK. Prices include VAT. The image is smaller than the stated size: the board it is mounted on has the frame size and gives a white border around the image. The sizes available for a given work are listed on its page.",
@@ -5601,9 +5601,9 @@ window.PORTFOLIO_OVERRIDES = {
                         "updatedAt": "2026-10-13T13:39:41.000Z"
                     },
                     "array:about.faqItems[1]": {
-                        "sourceHash": "db2e20ee",
-                        "translatedValue": "What does an original painting cost? The price is shown with each work. Originals currently cost between 1,200 and 9,500 SEK depending on size. They are sold unframed and are signed.",
-                        "updatedAt": "2026-10-04T07:40:14.514Z"
+                        "sourceHash": "7a0bafdf",
+                        "translatedValue": "What does an original painting cost? The price is shown with each work. Originals currently cost between 800 and 9,500 SEK depending on size. They are sold unframed and are signed.",
+                        "updatedAt": "2026-12-07T09:25:51.000Z"
                     },
                     "array:about.faqItems[2]": {
                         "sourceHash": "124c8169",
