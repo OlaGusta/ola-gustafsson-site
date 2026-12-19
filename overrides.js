@@ -193,7 +193,7 @@ window.PORTFOLIO_OVERRIDES = {
             "[Nordiska Akvarellsällskapets triennal 2025] (https://akvarellen.org/akvarellen/)  - jurybedömd utställning i Fredrikshavn, Danmark",
             "[Konstnärspresentation publicerad av NAS / Nordiska Akvarellsällskapet, 2026](https://nasmembers.org/index.php/2026/05/09/ola-gustafsson/)",
             "[NAS Internetutställning 2026](https://akvarellen.org/internetudstilling-2026/) – två juryantagna akvareller: State of mind och Utsikt från bryggareberget",
-            "ECWS, European Confederation of Watercolour Societies - utställning i Gdańsk, Polen, 10 september – 1 oktober 2026",
+            "ECWS, European Confederation of Watercolour Societies - utställning i Gdańsk, Polen, 10 september – 1 oktober 2026, en juryantagen akvarell: [Johanna och berget](https://olagustafsson.com/verk/johanna-och-berget)",
             "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) - en juryantagen akvarell, Reflected sun, som tilldelades Excellence Award",
             "[Ljusets återkomst](https://olagustafsson.com/ljusets-aterkomst) - Duoutställning med Jenny Övrebö i Husby konsthall 3–25 oktober 2026",
             "IFAM 2026 (Autumn) Malaysia International Online Juried Art Competition, Landscape - [Det långa nuet](https://olagustafsson.com/verk/det-langa-nuet) tilldelad Top 70 Paintings Award (1 230 verk från 65 länder)"
@@ -4919,7 +4919,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "[Nordic Watercolour Society’s Triennial 2025] (https://akvarellen.org/akvarellen/) - jury-assessed exhibition in Frederikshavn, Denmark",
                     "[Artist presentation published by NAS / Nordic Watercolour Society, 2026](https://nasmembers.org/index.php/2026/05/09/ola-gustafsson/)",
                     "[NAS Online Exhibition 2026](https://akvarellen.org/internetudstilling-2026/) – two jury-selected watercolours: State of mind and View from Bryggareberget",
-                    "ECWS, European Confederation of Watercolour Societies – exhibition in Gdańsk, Poland, 10 September – 1 October 2026",
+                    "ECWS, European Confederation of Watercolour Societies – exhibition in Gdańsk, Poland, 10 September – 1 October 2026, one jury-selected watercolour: [Johanna and the Mountain](https://olagustafsson.com/verk/johanna-och-berget?lang=en)",
                     "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) – one jury-selected watercolour, Reflected sun, which received an Excellence Award",
                     "[The Return of Light (Ljusets återkomst)](https://olagustafsson.com/ljusets-aterkomst?lang=en) – two-person exhibition with Jenny Övrebö at Husby konsthall, 3–25 October 2026",
                     "IFAM 2026 (Autumn) Malaysia International Online Juried Art Competition, Landscape – [The Long Now](https://olagustafsson.com/verk/det-langa-nuet?lang=en) received a Top 70 Paintings Award (1,230 works from 65 countries)"
@@ -5962,9 +5962,9 @@ window.PORTFOLIO_OVERRIDES = {
                         "updatedAt": "2026-12-19T13:57:53.656Z"
                     },
                     "array:about.recognitionItems[4]": {
-                        "sourceHash": "484be765",
-                        "translatedValue": "ECWS, European Confederation of Watercolour Societies – exhibition in Gdańsk, Poland, 10 September – 1 October 2026",
-                        "updatedAt": "2026-12-19T13:57:53.656Z"
+                        "sourceHash": "cdc70c60",
+                        "translatedValue": "ECWS, European Confederation of Watercolour Societies – exhibition in Gdańsk, Poland, 10 September – 1 October 2026, one jury-selected watercolour: [Johanna and the Mountain](https://olagustafsson.com/verk/johanna-och-berget?lang=en)",
+                        "updatedAt": "2026-12-19T14:01:04.473Z"
                     },
                     "array:about.recognitionItems[5]": {
                         "sourceHash": "6a653581",
