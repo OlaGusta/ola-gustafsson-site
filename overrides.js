@@ -2735,7 +2735,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Juryantagen till ECWS-utställningen (European Confederation of Watercolour Societies) i Gdańsk, Polen, 10 september – 1 oktober 2026. Johanna och berget är ett akvarelloriginal från 2026 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "Juryantagen till ECWS-utställningen (European Confederation of Watercolour Societies) i Gdańsk, Polen, 10 september – 1 oktober 2026.",
                 "availability": "nfs",
                 "addedAt": 1777841583000
             },
@@ -4164,7 +4164,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "alt": "Figure in front of a mountain in deep blue tones.",
                         "seoTitle": "Johanna and the Mountain | Figure in landscape in watercolor",
                         "seoDescription": "Original watercolor painting with Johanna in front of a mountain in deep blue tones. 56 x 76 cm, 2026, by Ola Gustafsson.",
-                        "collectorNote": "Selected by jury for the ECWS exhibition (European Confederation of Watercolour Societies) in Gdańsk, Poland, 10 September – 1 October 2026. Johanna and the Mountain is an original watercolour from 2026, a nature motif where light, tonal values and the shift between form and dissolution are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "Selected by jury for the ECWS exhibition (European Confederation of Watercolour Societies) in Gdańsk, Poland, 10 September – 1 October 2026.",
                         "_manual": {
                             "collectorNote": true
                         }
@@ -5983,9 +5983,9 @@ window.PORTFOLIO_OVERRIDES = {
                         "updatedAt": "2026-12-19T13:57:53.656Z"
                     },
                     "artwork:images/johanna-och-berget.jpg::collectorNote": {
-                        "sourceHash": "cc5d3f82",
-                        "translatedValue": "Selected by jury for the ECWS exhibition (European Confederation of Watercolour Societies) in Gdańsk, Poland, 10 September – 1 October 2026. Johanna and the Mountain is an original watercolour from 2026, a nature motif where light, tonal values and the shift between form and dissolution are central. Please get in touch for current availability, price or additional images of the work.",
-                        "updatedAt": "2026-12-19T14:02:12.972Z"
+                        "sourceHash": "4e592a30",
+                        "translatedValue": "Selected by jury for the ECWS exhibition (European Confederation of Watercolour Societies) in Gdańsk, Poland, 10 September – 1 October 2026.",
+                        "updatedAt": "2026-12-19T14:04:15.301Z"
                     },
                     "artwork:images/img-2707.webp::collectorNote": {
                         "sourceHash": "962e2e80",
