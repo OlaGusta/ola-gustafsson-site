@@ -308,7 +308,7 @@ const LEGACY_CACHE_CLEANUP_KEY = 'olaLegacyCleanupDoneV1';
 const CONTACT_FORM_MIN_DELAY_MS = 3000;
 const TURNSTILE_SCRIPT_ID = 'cf-turnstile-script';
 const HERO_ROTATION_TIMEZONE = 'Europe/Stockholm';
-const FAVICON_THEME_REV = '20260317-14';
+const FAVICON_THEME_REV = '20261219-01';
 const FAVICON_THEME_ASSETS = {
   light: {
     png: `/favicon-light-32x32.png?v=${FAVICON_THEME_REV}`,

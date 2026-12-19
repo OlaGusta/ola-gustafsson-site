@@ -157,11 +157,11 @@ $h = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES);
     <meta name="twitter:image" content="<?= $h($ogImage) ?>" />
 
     <meta name="theme-color" content="#f3efe6" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-light-32x32.png?v=20260317-14" media="(prefers-color-scheme: light)" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-dark-32x32.png?v=20260317-14" media="(prefers-color-scheme: dark)" />
-    <link id="favicon-ico" rel="icon" href="/favicon-light.ico?v=20260317-14" sizes="any" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260317-14" />
-    <link rel="manifest" href="/site.webmanifest?v=20260317-14" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-light-32x32.png?v=20261219-01" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-dark-32x32.png?v=20261219-01" media="(prefers-color-scheme: dark)" />
+    <link id="favicon-ico" rel="icon" href="/favicon-light.ico?v=20261219-01" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261219-01" />
+    <link rel="manifest" href="/site.webmanifest?v=20261219-01" />
 
     <script type="application/ld+json"><?= $structuredJson ?></script>
 
@@ -171,7 +171,7 @@ $h = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES);
       <link href="<?= $h($fontStylesheetHref) ?>" rel="stylesheet" media="print" data-deferred-stylesheet="fonts" />
       <noscript><link href="<?= $h($fontStylesheetHref) ?>" rel="stylesheet" /></noscript>
     <?php endif; ?>
-    <link rel="stylesheet" href="styles.css?v=20261207-02" />
+    <link rel="stylesheet" href="styles.css?v=20261219-01" />
     <script src="overrides.js?v=<?= $h($overridesRevParam) ?>"></script>
     <script src="content.js?v=20260928-01" defer></script>
     <?= seo_currency_rates_script() ?>

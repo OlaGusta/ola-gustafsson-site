@@ -26,15 +26,15 @@ function page_chrome_open(string $lang, string $title, array $options = []): voi
     <meta name="robots" content="<?= $h($robots) ?>" />
     <?php if ($canonical !== ''): ?><link rel="canonical" href="<?= $h($canonical) ?>" /><?php endif; ?>
     <meta name="theme-color" content="#f3efe6" />
-    <link id="favicon-png" rel="icon" type="image/png" sizes="32x32" href="/favicon-light-32x32.png?v=20260317-14" />
-    <link id="favicon-ico" rel="icon" href="/favicon-light.ico?v=20260317-14" sizes="any" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260317-14" />
+    <link id="favicon-png" rel="icon" type="image/png" sizes="32x32" href="/favicon-light-32x32.png?v=20261219-01" />
+    <link id="favicon-ico" rel="icon" href="/favicon-light.ico?v=20261219-01" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261219-01" />
     <?php if ($fontStylesheetHref !== ''): ?>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
       <link href="<?= $h($fontStylesheetHref) ?>" rel="stylesheet" />
     <?php endif; ?>
-    <link rel="stylesheet" href="styles.css?v=20261207-02" />
+    <link rel="stylesheet" href="styles.css?v=20261219-01" />
     <script src="overrides.js?v=<?= $h((string) $overridesRev) ?>"></script>
     <script src="content.js?v=20260928-01" defer></script>
     <?= seo_currency_rates_script() ?>

@@ -252,11 +252,9 @@ code {
   height: 1.72rem;
   display: block;
   flex: 0 0 auto;
-  border-radius: 50%;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
   background-color: var(--color-primary);
-  -webkit-mask-image: url("/brand-logo-blue.png?v=20260222-01");
-  mask-image: url("/brand-logo-blue.png?v=20260222-01");
+  -webkit-mask-image: url("/og/og-symbol-liten.svg?v=20261219-01");
+  mask-image: url("/og/og-symbol-liten.svg?v=20261219-01");
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -1042,8 +1040,8 @@ code {
   content: "";
   position: absolute;
   inset: 0;
-  -webkit-mask-image: url("/brand-logo-blue.png?v=20260222-01");
-  mask-image: url("/brand-logo-blue.png?v=20260222-01");
+  -webkit-mask-image: url("/og/og-symbol-petrol.svg?v=20261219-01");
+  mask-image: url("/og/og-symbol-petrol.svg?v=20261219-01");
   -webkit-mask-repeat: repeat;
   mask-repeat: repeat;
 }
@@ -1470,8 +1468,8 @@ body[data-page='studio'] main {
   height: 42px;
   display: block;
   background-color: var(--studio-gold);
-  -webkit-mask-image: url("/brand-logo-blue.png?v=20260222-01");
-  mask-image: url("/brand-logo-blue.png?v=20260222-01");
+  -webkit-mask-image: url("/og/og-symbol-petrol.svg?v=20261219-01");
+  mask-image: url("/og/og-symbol-petrol.svg?v=20261219-01");
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -4188,11 +4186,9 @@ body[data-page='studio'] main {
   width: 30px;
   height: 30px;
   display: block;
-  border-radius: 50%;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
   background-color: var(--color-primary);
-  -webkit-mask-image: url("/brand-logo-blue.png?v=20260222-01");
-  mask-image: url("/brand-logo-blue.png?v=20260222-01");
+  -webkit-mask-image: url("/og/og-symbol-liten.svg?v=20261219-01");
+  mask-image: url("/og/og-symbol-liten.svg?v=20261219-01");
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
