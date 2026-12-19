@@ -184,8 +184,7 @@ window.PORTFOLIO_OVERRIDES = {
         "inspirationBody": "Jag inspireras bland annat av [Ylva Carlgren](https://www.ylvacarlgren.com/), [Marc Folly](https://marc-folly.com/), [Richard Thorn](https://www.richardthornart.co.uk/), [Lars A Persson](https://larsapersson.com/), [Lena Amstrand](https://lenaamstrand.se/), [Nicolas Lopez](https://www.instagram.com/nicolas.lopez.art/?hl=en), [Andy Evansen](https://www.evansenartstudio.com/), [Axel Thorenfeldt](https://www.axelthorenfeldt.com/), [Patric Lee](https://patrickleefineart.com/), [Herman Pekel](https://www.hermanpekel.net/), [David Lidbetter](https://dlidbetter.com/) och [Mitchell Albala](https://mitchalbala.com/). Gemensamt är målare som rör sig mellan kontroll och upplösning, struktur och flöde, den balans jag själv jagar.",
         "ambitionsHeading": "Just <i>nu</i>",
         "ambitions": [
-            "Ljusets återkomst i Husby konsthall har stängt. [Se bilder och text från utställningen](https://olagustafsson.com/ljusets-aterkomst).",
-            "Utställning 17 Oktober - 1 November med Le Venezie Watercolour 2026 i Treviso, Italien.",
+            "[Det långa nuet](https://olagustafsson.com/verk/det-langa-nuet) har fått Top 70 Paintings Award i IFAM:s hösttävling 2026, kategori Landscape.",
             "Utställning  med ECWS i Gdansk, Polen.",
             "Fler motiv i serie: samma plats, olika ljus, olika utfall."
         ],
@@ -195,8 +194,9 @@ window.PORTFOLIO_OVERRIDES = {
             "[Nordiska Akvarellsällskapets triennal 2025] (https://akvarellen.org/akvarellen/)  - jurybedömd utställning i Fredrikshavn, Danmark",
             "[Konstnärspresentation publicerad av NAS / Nordiska Akvarellsällskapet, 2026](https://nasmembers.org/index.php/2026/05/09/ola-gustafsson/)",
             "[NAS Internetutställning 2026](https://akvarellen.org/internetudstilling-2026/) – två juryantagna akvareller: State of mind och Utsikt från bryggareberget",
-            "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) - en juryantagen akvarell: Reflected sun",
-            "[Ljusets återkomst](https://olagustafsson.com/ljusets-aterkomst) - Duoutställning med Jenny Övrebö i Husby konsthall 3–25 oktober 2026"
+            "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) - en juryantagen akvarell, Reflected sun, som tilldelades Excellence Award",
+            "[Ljusets återkomst](https://olagustafsson.com/ljusets-aterkomst) - Duoutställning med Jenny Övrebö i Husby konsthall 3–25 oktober 2026",
+            "IFAM 2026 (Autumn) Malaysia International Online Juried Art Competition, Landscape - [Det långa nuet](https://olagustafsson.com/verk/det-langa-nuet) tilldelad Top 70 Paintings Award (1 230 verk från 65 länder)"
         ],
         "faqHeading": "Vanliga frågor",
         "faqItems": [
@@ -4910,8 +4910,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "sideNote": "",
                 "ambitionsHeading": "Right now",
                 "ambitions": [
-                    "The Return of Light at Husby konsthall has closed. [See images and text from the exhibition](https://olagustafsson.com/ljusets-aterkomst?lang=en).",
-                    "Exhibition 17 October – 1 November with Le Venezie Watercolour 2026 in Treviso, Italy.",
+                    "[The Long Now](https://olagustafsson.com/verk/det-langa-nuet?lang=en) has received a Top 70 Paintings Award in IFAM’s 2026 autumn competition, category Landscape.",
                     "Exhibition with ECWS in Gdańsk, Poland.",
                     "More subjects in a series: the same place, different light, different outcomes."
                 ],
@@ -4921,8 +4920,9 @@ window.PORTFOLIO_OVERRIDES = {
                     "[Nordic Watercolour Society’s Triennial 2025] (https://akvarellen.org/akvarellen/) - jury-assessed exhibition in Frederikshavn, Denmark",
                     "[Artist presentation published by NAS / Nordic Watercolour Society, 2026](https://nasmembers.org/index.php/2026/05/09/ola-gustafsson/)",
                     "[NAS Online Exhibition 2026](https://akvarellen.org/internetudstilling-2026/) – two jury-selected watercolours: State of mind and View from Bryggareberget",
-                    "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) – one jury-selected watercolour: Reflected sun",
-                    "[The Return of Light (Ljusets återkomst)](https://olagustafsson.com/ljusets-aterkomst?lang=en) – two-person exhibition with Jenny Övrebö at Husby konsthall, 3–25 October 2026"
+                    "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) – one jury-selected watercolour, Reflected sun, which received an Excellence Award",
+                    "[The Return of Light (Ljusets återkomst)](https://olagustafsson.com/ljusets-aterkomst?lang=en) – two-person exhibition with Jenny Övrebö at Husby konsthall, 3–25 October 2026",
+                    "IFAM 2026 (Autumn) Malaysia International Online Juried Art Competition, Landscape – [The Long Now](https://olagustafsson.com/verk/det-langa-nuet?lang=en) received a Top 70 Paintings Award (1,230 works from 65 countries)"
                 ],
                 "portraitImage": "images/ola-portrait.jpg",
                 "portraitAlt": "Portrait of Ola Gustafsson",
@@ -5546,11 +5546,6 @@ window.PORTFOLIO_OVERRIDES = {
                         "translatedValue": "I’m inspired, among others, by [Ylva Carlgren](https://www.ylvacarlgren.com/), [Marc Folly](https://marc-folly.com/), [Richard Thorn](https://www.richardthornart.co.uk/), [Lars A Persson](https://larsapersson.com/), [Lena Amstrand](https://lenaamstrand.se/), [Nicolas Lopez](https://www.instagram.com/nicolas.lopez.art/?hl=en), [Andy Evansen](https://www.evansenartstudio.com/), [Axel Thorenfeldt](https://www.axelthorenfeldt.com/), [Patric Lee](https://patrickleefineart.com/), [Herman Pekel](https://www.hermanpekel.net/), [David Lidbetter](https://dlidbetter.com/) and [Mitchell Albala](https://mitchalbala.com/). What they have in common is painters who move between control and dissolution, structure and flow—the balance I myself pursue.",
                         "updatedAt": "2026-03-21T09:01:25.820Z"
                     },
-                    "array:about.recognitionItems[2]": {
-                        "sourceHash": "9ec2646d",
-                        "translatedValue": "[Artist presentation published by NAS / Nordic Watercolour Society, 2026](https://nasmembers.org/index.php/2026/05/09/ola-gustafsson/)",
-                        "updatedAt": "2026-08-01T12:18:35.855Z"
-                    },
                     "artwork:images/img-2128-2.jpg::title": {
                         "sourceHash": "24325191",
                         "translatedValue": "May Day in Gammelström",
@@ -5666,16 +5661,6 @@ window.PORTFOLIO_OVERRIDES = {
                         "translatedValue": "Jury-assessed exhibitions & <i>selection</i>",
                         "updatedAt": "2026-08-01T12:18:35.855Z"
                     },
-                    "array:about.recognitionItems[1]": {
-                        "sourceHash": "de1cbaef",
-                        "translatedValue": "[Nordic Watercolour Society’s Triennial 2025] (https://akvarellen.org/akvarellen/) - jury-assessed exhibition in Frederikshavn, Denmark",
-                        "updatedAt": "2026-08-01T12:18:35.855Z"
-                    },
-                    "array:about.recognitionItems[3]": {
-                        "sourceHash": "6a936992",
-                        "translatedValue": "[NAS Online Exhibition 2026](https://akvarellen.org/internetudstilling-2026/) – two jury-selected watercolours: State of mind and View from Bryggareberget",
-                        "updatedAt": "2026-08-01T12:18:35.855Z"
-                    },
                     "artwork:images/img-2729.webp::title": {
                         "sourceHash": "c1255527",
                         "translatedValue": "The Soul of Saltö",
@@ -5750,16 +5735,6 @@ window.PORTFOLIO_OVERRIDES = {
                         "sourceHash": "96c241a7",
                         "translatedValue": "Can I buy the suns from 100 days of sun? Yes, as fine art prints. All one hundred suns can be ordered individually, in different sizes, on the 100 days of sun page. The originals are not for sale.",
                         "updatedAt": "2026-10-04T07:40:14.514Z"
-                    },
-                    "array:about.ambitions[1]": {
-                        "sourceHash": "af3f134a",
-                        "translatedValue": "Exhibition 17 October – 1 November with Le Venezie Watercolour 2026 in Treviso, Italy.",
-                        "updatedAt": "2026-10-31T21:48:44.433Z"
-                    },
-                    "array:about.recognitionItems[5]": {
-                        "sourceHash": "29b380ce",
-                        "translatedValue": "[The Return of Light (Ljusets återkomst)](https://olagustafsson.com/ljusets-aterkomst?lang=en) – two-person exhibition with Jenny Övrebö at Husby konsthall, 3–25 October 2026",
-                        "updatedAt": "2026-11-02T13:39:31.403Z"
                     },
                     "artwork:images/f-r-flera-solar-sedan-1.webp::format": {
                         "sourceHash": "bc41b38d",
@@ -5852,9 +5827,9 @@ window.PORTFOLIO_OVERRIDES = {
                         "updatedAt": "2026-10-31T21:48:48.197Z"
                     },
                     "artwork:images/det-l-nga-nuet.webp::alt": {
-                        "sourceHash": "d91e237b",
-                        "translatedValue": "The Long Now",
-                        "updatedAt": "2026-11-02T13:39:31.403Z"
+                        "sourceHash": "4ef190ef",
+                        "translatedValue": "Watercolor of a swimmer seen from above in a swirl of sunlight in green water. The light sparkles in white specks and fades into almost black water below.",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
                     },
                     "artwork:images/storm-ver-mariaberget.webp::title": {
                         "sourceHash": "f35ece84",
@@ -5950,6 +5925,61 @@ window.PORTFOLIO_OVERRIDES = {
                         "sourceHash": "6f50df5e",
                         "translatedValue": "Do you sell gift cards? Yes. Choose an amount on the Gift card page and pay by Swish or bank transfer. When the payment has arrived you get the gift card by email, with a code the recipient enters at checkout. It is valid for two years and can be used for originals, fine art prints and posters. Any unused amount stays on the card.",
                         "updatedAt": "2026-11-16T13:50:24.000Z"
+                    },
+                    "array:about.ambitions[0]": {
+                        "sourceHash": "6f905e8",
+                        "translatedValue": "[The Long Now](https://olagustafsson.com/verk/det-langa-nuet?lang=en) has received a Top 70 Paintings Award in IFAM’s 2026 autumn competition, category Landscape.",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
+                    },
+                    "array:about.ambitions[1]": {
+                        "sourceHash": "7f08ec64",
+                        "translatedValue": "Exhibition with ECWS in Gdańsk, Poland.",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
+                    },
+                    "array:about.ambitions[2]": {
+                        "sourceHash": "9de6dcdf",
+                        "translatedValue": "More subjects in a series: the same place, different light, different outcomes.",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
+                    },
+                    "array:about.recognitionItems[0]": {
+                        "sourceHash": "a6d3e201",
+                        "translatedValue": "[Fabriano in Aquarello] (https://www.internationalwatercolormuseum.com/fabrianoinacquarello) 2025 - juried international exhibition",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
+                    },
+                    "array:about.recognitionItems[1]": {
+                        "sourceHash": "de1cbaef",
+                        "translatedValue": "[Nordic Watercolour Society’s Triennial 2025] (https://akvarellen.org/akvarellen/) - jury-assessed exhibition in Frederikshavn, Denmark",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
+                    },
+                    "array:about.recognitionItems[2]": {
+                        "sourceHash": "9ec2646d",
+                        "translatedValue": "[Artist presentation published by NAS / Nordic Watercolour Society, 2026](https://nasmembers.org/index.php/2026/05/09/ola-gustafsson/)",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
+                    },
+                    "array:about.recognitionItems[3]": {
+                        "sourceHash": "6a936992",
+                        "translatedValue": "[NAS Online Exhibition 2026](https://akvarellen.org/internetudstilling-2026/) – two jury-selected watercolours: State of mind and View from Bryggareberget",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
+                    },
+                    "array:about.recognitionItems[4]": {
+                        "sourceHash": "6a653581",
+                        "translatedValue": "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) – one jury-selected watercolour, Reflected sun, which received an Excellence Award",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
+                    },
+                    "array:about.recognitionItems[5]": {
+                        "sourceHash": "29b380ce",
+                        "translatedValue": "[The Return of Light (Ljusets återkomst)](https://olagustafsson.com/ljusets-aterkomst?lang=en) – two-person exhibition with Jenny Övrebö at Husby konsthall, 3–25 October 2026",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
+                    },
+                    "array:about.recognitionItems[6]": {
+                        "sourceHash": "49e0acf5",
+                        "translatedValue": "IFAM 2026 (Autumn) Malaysia International Online Juried Art Competition, Landscape – [The Long Now](https://olagustafsson.com/verk/det-langa-nuet?lang=en) received a Top 70 Paintings Award (1,230 works from 65 countries)",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
+                    },
+                    "artwork:images/det-l-nga-nuet.webp::collectorNote": {
+                        "sourceHash": "1ab0adf3",
+                        "translatedValue": "Awarded Top 70 Paintings in the 2026 (Autumn) Malaysia International Online Juried Art Competition, IFAM, category Landscape (1,230 works from 65 countries). Jury: Ihor Yurchenko, Tere Lojero, Liang Yan and Anita Rosvall. I painted this motif twice: first as a half sheet (Reflected sun), then as a full sheet.",
+                        "updatedAt": "2026-12-19T13:56:45.720Z"
                     }
                 }
             },
