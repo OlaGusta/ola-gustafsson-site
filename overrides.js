@@ -194,7 +194,7 @@ window.PORTFOLIO_OVERRIDES = {
             "[Konstnärspresentation publicerad av NAS / Nordiska Akvarellsällskapet, 2026](https://nasmembers.org/index.php/2026/05/09/ola-gustafsson/)",
             "[NAS Internetutställning 2026](https://akvarellen.org/internetudstilling-2026/) – två juryantagna akvareller: State of mind och Utsikt från bryggareberget",
             "ECWS, European Confederation of Watercolour Societies - utställning i Gdańsk, Polen, 10 september – 1 oktober 2026, en juryantagen akvarell: [Johanna och berget](https://olagustafsson.com/verk/johanna-och-berget)",
-            "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) - en juryantagen akvarell, Reflected sun, som tilldelades Excellence Award",
+            "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) - en juryantagen akvarell, [Reflected sun](https://olagustafsson.com/verk/reflected-sun), som tilldelades Excellence Award",
             "[Ljusets återkomst](https://olagustafsson.com/ljusets-aterkomst) - Duoutställning med Jenny Övrebö i Husby konsthall 3–25 oktober 2026",
             "IFAM 2026 (Autumn) Malaysia International Online Juried Art Competition, Landscape - [Det långa nuet](https://olagustafsson.com/verk/det-langa-nuet) tilldelad Top 70 Paintings Award (1 230 verk från 65 länder)"
         ],
@@ -1338,7 +1338,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "order": 34,
                 "zoom": 1,
                 "objectPosition": "center center",
-                "collectorNote": "Förstudie till ett helark 56 x 76 cm",
+                "collectorNote": "Juryantagen till Le Venezie Watercolour Festival 2026 i Treviso, Italien, 17 oktober – 1 november, och tilldelad Excellence Award. Förstudie till helarket Det långa nuet, 56 x 76 cm.",
                 "slug": "reflected-sun",
                 "priceLabel": "5 400 kr",
                 "availability": "sold",
@@ -4550,9 +4550,10 @@ window.PORTFOLIO_OVERRIDES = {
                         "title": "Reflected sun",
                         "format": "38 x 56 cm",
                         "alt": "Watercolor preliminary study of a small swimmer seen from above in dark green-blue water, surrounded by reflected light, white markings, and circular ripples.",
-                        "collectorNote": "Preliminary study for a full sheet, 56 x 76 cm.",
+                        "collectorNote": "Selected by jury for Le Venezie Watercolour Festival 2026 in Treviso, Italy, 17 October – 1 November, and awarded an Excellence Award. Preliminary study for the full sheet The Long Now, 56 x 76 cm.",
                         "_manual": {
-                            "title": true
+                            "title": true,
+                            "collectorNote": true
                         },
                         "priceLabel": "5 400 SEK"
                     },
@@ -4920,7 +4921,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "[Artist presentation published by NAS / Nordic Watercolour Society, 2026](https://nasmembers.org/index.php/2026/05/09/ola-gustafsson/)",
                     "[NAS Online Exhibition 2026](https://akvarellen.org/internetudstilling-2026/) – two jury-selected watercolours: State of mind and View from Bryggareberget",
                     "ECWS, European Confederation of Watercolour Societies – exhibition in Gdańsk, Poland, 10 September – 1 October 2026, one jury-selected watercolour: [Johanna and the Mountain](https://olagustafsson.com/verk/johanna-och-berget?lang=en)",
-                    "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) – one jury-selected watercolour, Reflected sun, which received an Excellence Award",
+                    "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) – one jury-selected watercolour, [Reflected sun](https://olagustafsson.com/verk/reflected-sun?lang=en), which received an Excellence Award",
                     "[The Return of Light (Ljusets återkomst)](https://olagustafsson.com/ljusets-aterkomst?lang=en) – two-person exhibition with Jenny Övrebö at Husby konsthall, 3–25 October 2026",
                     "IFAM 2026 (Autumn) Malaysia International Online Juried Art Competition, Landscape – [The Long Now](https://olagustafsson.com/verk/det-langa-nuet?lang=en) received a Top 70 Paintings Award (1,230 works from 65 countries)"
                 ],
@@ -5967,9 +5968,9 @@ window.PORTFOLIO_OVERRIDES = {
                         "updatedAt": "2026-12-19T14:01:04.473Z"
                     },
                     "array:about.recognitionItems[5]": {
-                        "sourceHash": "6a653581",
-                        "translatedValue": "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) – one jury-selected watercolour, Reflected sun, which received an Excellence Award",
-                        "updatedAt": "2026-12-19T13:57:53.656Z"
+                        "sourceHash": "8b12ad66",
+                        "translatedValue": "[Le Venezie Watercolour Festival 2026](https://www.venicewatercolor.com/) – one jury-selected watercolour, [Reflected sun](https://olagustafsson.com/verk/reflected-sun?lang=en), which received an Excellence Award",
+                        "updatedAt": "2026-12-19T14:03:59.023Z"
                     },
                     "array:about.recognitionItems[6]": {
                         "sourceHash": "29b380ce",
@@ -5985,6 +5986,11 @@ window.PORTFOLIO_OVERRIDES = {
                         "sourceHash": "cc5d3f82",
                         "translatedValue": "Selected by jury for the ECWS exhibition (European Confederation of Watercolour Societies) in Gdańsk, Poland, 10 September – 1 October 2026. Johanna and the Mountain is an original watercolour from 2026, a nature motif where light, tonal values and the shift between form and dissolution are central. Please get in touch for current availability, price or additional images of the work.",
                         "updatedAt": "2026-12-19T14:02:12.972Z"
+                    },
+                    "artwork:images/img-2707.webp::collectorNote": {
+                        "sourceHash": "962e2e80",
+                        "translatedValue": "Selected by jury for Le Venezie Watercolour Festival 2026 in Treviso, Italy, 17 October – 1 November, and awarded an Excellence Award. Preliminary study for the full sheet The Long Now, 56 x 76 cm.",
+                        "updatedAt": "2026-12-19T14:03:59.023Z"
                     }
                 }
             },
