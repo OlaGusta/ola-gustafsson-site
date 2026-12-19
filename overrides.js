@@ -1439,7 +1439,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "zoom": 1,
                 "objectPosition": "center center",
                 "slug": "innan-dagen-2",
-                "collectorNote": "Innan dagen 2 är ett akvarelloriginal från 2026 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "9 500 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1466,7 +1466,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "objectPosition": "center center",
                 "slug": "innan-dagen-1",
                 "previewSrc": "",
-                "collectorNote": "Innan dagen 1 är ett akvarelloriginal från 2026 från Heestrand på västkusten, med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "Från Heestrand på västkusten.",
                 "priceLabel": "9 500 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1491,7 +1491,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "zoom": 1,
                 "objectPosition": "center center",
                 "slug": "stenen-i-sollenkroka",
-                "collectorNote": "Stenen i Sollenkroka är ett akvarelloriginal från 2026 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1517,7 +1517,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "zoom": 1,
                 "objectPosition": "center center",
                 "slug": "tidig-februarimorgon-i-heestrand",
-                "collectorNote": "Tidig februarimorgon i Heestrand är ett akvarelloriginal från 2026 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. ",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1542,7 +1542,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "zoom": 1,
                 "objectPosition": "center center",
                 "slug": "bortom-klippan",
-                "collectorNote": "Bortom klippan är ett akvarelloriginal från 2026 från en resa till Heestrand på västkusten,  där ljus, vatten och horisont står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "Från en resa till Heestrand på västkusten.",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1567,7 +1567,7 @@ window.PORTFOLIO_OVERRIDES = {
                 "objectPosition": "center center",
                 "slug": "februarisol",
                 "heroExclude": false,
-                "collectorNote": "Februarisol är ett akvarelloriginal från 2023 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "availability": "available",
                 "priceLabel": "5 400 kr",
                 "addedAt": 1777841583000
@@ -1593,7 +1593,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "city"
                 ],
                 "heroExclude": true,
-                "collectorNote": "Marinmuseet i juli, Karlskrona är ett akvarelloriginal från 2023 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "availability": "sold",
                 "priceLabel": "5 400 kr",
                 "addedAt": 1777841583000
@@ -1619,7 +1619,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "portrait"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Johanna i skymningen är ett akvarelloriginal från 2024 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1644,7 +1644,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Vinterskymning är ett akvarelloriginal från 2025 med himmelmotiv där moln, ljus och atmosfär står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "3 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1669,7 +1669,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Sommarskymning i skogstjärnen är ett akvarelloriginal från 2022 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "availability": "available",
                 "priceLabel": "5 400 kr",
                 "addedAt": 1777841583000
@@ -1695,7 +1695,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "djur"
                 ],
                 "heroExclude": true,
-                "collectorNote": "Strandfåglar är ett akvarelloriginal från 2023 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1721,7 +1721,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "djur"
                 ],
                 "heroExclude": false,
-                "collectorNote": "På promenad med sotis är ett akvarelloriginal från 2024 med stadsmotiv där ljus, arkitektur och rörelse står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1746,7 +1746,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "djur"
                 ],
                 "heroExclude": true,
-                "collectorNote": "Humla är ett akvarelloriginal från 2023 med djurmotiv där blick, rörelse och närvaro står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "2 200 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1771,7 +1771,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "djur"
                 ],
                 "heroExclude": true,
-                "collectorNote": "Sashastudie är ett akvarelloriginal från 2022 med djurmotiv där blick, rörelse och närvaro står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "1 200 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1796,7 +1796,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "djur"
                 ],
                 "heroExclude": true,
-                "collectorNote": "Sashastudie2 är ett akvarelloriginal från 2022 med djurmotiv där blick, rörelse och närvaro står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "1 200 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1822,7 +1822,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Januarihimmel är ett akvarelloriginal från 2024 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1848,7 +1848,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Vårvinterhus är ett akvarelloriginal från 2023 med plats- och byggnadsmotiv där ljus, fasader och landskapets omgivning står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1873,7 +1873,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Bergsväg är ett akvarelloriginal från 2023 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1898,7 +1898,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Vid stranden är ett akvarelloriginal från 2023 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "4 800 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1923,7 +1923,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Under berget är ett akvarelloriginal från 2024 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1948,7 +1948,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Den sista skymningen är ett akvarelloriginal från 2026 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -1973,7 +1973,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Moln är ett akvarelloriginal från 2025 med himmelmotiv där moln, ljus och atmosfär står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "2 200 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2025,7 +2025,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "hus"
                 ],
                 "heroExclude": true,
-                "collectorNote": "Getostbonden är ett akvarelloriginal från 2023 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "3 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2050,7 +2050,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Vinterskymning 2 är ett akvarelloriginal från 2025 med himmelmotiv där moln, ljus och atmosfär står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "3 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2077,7 +2077,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Danviken, Stockholm är ett akvarelloriginal från 2025 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "3 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2103,7 +2103,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Prästgården i Blomskog är ett akvarelloriginal från 2023 med plats- och byggnadsmotiv där ljus, fasader och landskapets omgivning står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2128,7 +2128,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Höstskymning i Humlan 2 är ett akvarelloriginal från 2024 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2153,7 +2153,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Höstskymning i Humlan är ett akvarelloriginal från 2024 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2178,7 +2178,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "På väg till Karlskrona är ett akvarelloriginal från 2022 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "3 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2203,7 +2203,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "djur"
                 ],
                 "heroExclude": true,
-                "collectorNote": "Lilla katten drömmer 2 är ett akvarelloriginal från 2022 med djurmotiv där blick, rörelse och närvaro står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "1 200 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2228,7 +2228,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "djur"
                 ],
                 "heroExclude": true,
-                "collectorNote": "Lilla katten drömmer är ett akvarelloriginal från 2022 med djurmotiv där blick, rörelse och närvaro står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "1 200 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2254,7 +2254,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Skymningslador är ett akvarelloriginal från 2023 med plats- och byggnadsmotiv där ljus, fasader och landskapets omgivning står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "availability": "available",
                 "priceLabel": "5 400 kr",
                 "addedAt": 1777841583000
@@ -2279,7 +2279,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Vintermoln är ett akvarelloriginal från 2025 med himmelmotiv där moln, ljus och atmosfär står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "3 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2304,7 +2304,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Skymningsmoln är ett akvarelloriginal från 2025 med himmelmotiv där moln, ljus och atmosfär står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "3 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2330,7 +2330,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "city"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Dimma över stadsgården är ett akvarelloriginal från 2024 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "reserved",
                 "addedAt": 1777841583000
@@ -2356,7 +2356,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "portrait"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Johanna på Ven är ett akvarelloriginal från 2024 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "3 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2381,7 +2381,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "djur"
                 ],
                 "heroExclude": true,
-                "collectorNote": "Ugglan är ett akvarelloriginal från 2022 med djurmotiv där blick, rörelse och närvaro står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2406,7 +2406,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "State of Mind är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2431,7 +2431,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "State of mind 2 är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2456,7 +2456,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Vår i Humlan är ett akvarelloriginal från 2024 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2482,7 +2482,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "hus"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Blöt Januari i Aspudden är ett akvarelloriginal från 2026 med plats- och byggnadsmotiv där ljus, fasader och landskapets omgivning står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2508,7 +2508,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Trollskog är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "4 500 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2534,7 +2534,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Mörk skog är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "4 500 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2559,7 +2559,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "hus"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Decemberskymning på Tjurkö är ett akvarelloriginal från 2026 med plats- och byggnadsmotiv där ljus, fasader och landskapets omgivning står i centrum. ",
+                "collectorNote": "",
                 "priceLabel": "2 900 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2584,7 +2584,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "city"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Stadshotellet i Karlskrona är ett akvarelloriginal från 2026 med stadsmotiv där ljus, arkitektur och rörelse står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "3 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2610,7 +2610,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Himmel över Skagen är ett akvarelloriginal från 2025 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2635,7 +2635,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "city"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Skymning i Gamla stan är ett akvarelloriginal från 2026 med stadsmotiv där ljus, arkitektur och rörelse står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2660,7 +2660,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Kustvy i Heestrand är ett akvarelloriginal från 2026 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "3 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2686,7 +2686,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Vinterstudie av Heestrand är ett akvarelloriginal från 2026 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "3 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2711,7 +2711,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "hus"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Vykort till Budapest är ett akvarelloriginal från 2026 med plats- och byggnadsmotiv där ljus, fasader och landskapets omgivning står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "availability": "nfs",
                 "addedAt": 1777841583000
             },
@@ -2759,7 +2759,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "city"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Utsikt från bryggareberget är ett akvarelloriginal från 2026 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "9 500 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2781,7 +2781,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Skymningstallar är ett akvarelloriginal från 2024 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2802,7 +2802,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Hammarbybacken, februari är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "availability": "available",
                 "format": "56 x 26 cm",
                 "priceLabel": "4 200 kr",
@@ -2825,7 +2825,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Vinter i Humlan är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2847,7 +2847,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Pappa i Sandemar är ett akvarelloriginal från 2024 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2869,7 +2869,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Sommarkväll på Saltö är ett akvarelloriginal från 2024 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2912,7 +2912,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Glittret 2 är ett akvarelloriginal från 2025 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "availability": "nfs",
                 "addedAt": 1777841583000
             },
@@ -2933,7 +2933,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Utklippan, Karlskrona är ett akvarelloriginal från 2024 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2956,7 +2956,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Mot skymningen är ett akvarelloriginal från 2024 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -2979,7 +2979,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Molnet är ett akvarelloriginal från 2024 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3024,7 +3024,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "hus"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Kall februaridag i Nacka är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3046,7 +3046,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "city"
                 ],
                 "heroExclude": true,
-                "collectorNote": "Sommarnatt i Stockholm är ett akvarelloriginal från 2025 med stadsmotiv där ljus, arkitektur och rörelse står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3068,7 +3068,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Två Karlskronaekor är ett akvarelloriginal från 2025 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3090,7 +3090,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Två klippor är ett akvarelloriginal från 2025 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3112,7 +3112,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Une barque sur l'océan är ett akvarelloriginal från 2025 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3134,7 +3134,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Vår utanför mitt fönster är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3156,7 +3156,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Lusthuset vid Sickla är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3178,7 +3178,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Giardino di Boboli är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3200,7 +3200,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "På stranden i Pietrasanta är ett akvarelloriginal från 2025 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3223,7 +3223,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Eftermiddag på Notholmen är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "3 100 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3246,7 +3246,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Morgon över viken är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "3 100 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3268,7 +3268,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "portrait"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Johanna i köket är ett akvarelloriginal från 2025 med figurmotiv där närvaro, blick och relationen mellan människa och plats står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "priceLabel": "1 200 kr",
                 "availability": "sold",
                 "addedAt": 1777841583000
@@ -3290,7 +3290,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "nature"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Dolt i skuggan är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. För samlare passar verket som en lågmäld del av serien kring plats, ljus och närvaro.",
+                "collectorNote": "",
                 "availability": "nfs",
                 "addedAt": 1777841583000
             },
@@ -3314,7 +3314,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "himlar"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Vägen hem är ett akvarelloriginal från 2025 med naturmotiv där ljus, valör och skiftet mellan form och upplösning står i centrum. Hör gärna av dig för frågor om format, inramning eller tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "available",
                 "addedAt": 1777841583000
@@ -3336,7 +3336,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "city"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Slussen, eftermiddag i September är ett akvarelloriginal från 2025 med stadsmotiv där ljus, arkitektur och rörelse står i centrum. Skriv gärna om du vill se fler detaljer, reservera verket eller veta mer om tillgänglighet.",
+                "collectorNote": "",
                 "priceLabel": "5 400 kr",
                 "availability": "reserved",
                 "addedAt": 1777841583000
@@ -3360,7 +3360,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "sea"
                 ],
                 "heroExclude": false,
-                "collectorNote": "Varm sommarkväll på Borrby Strand är ett akvarelloriginal från 2025 med kust- och vattenmotiv där ljus, vatten och horisont står i centrum. Kontakta mig gärna för aktuell tillgänglighet, pris eller fler bilder av verket.",
+                "collectorNote": "",
                 "addedAt": 1777841583000
             }
         ],
@@ -3467,7 +3467,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "format": "56 x 38 cm",
                         "seoTitle": "The Way Home | Forest path in watercolor",
                         "seoDescription": "Watercolor of a forest path and a clearing in a dense green landscape. 56 x 38 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "The Way Home is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3485,7 +3485,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "seoDescription": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "Summer Night in Stockholm is an original watercolour from 2025, a city motif where light, architecture and movement are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/ola-16.jpg": {
@@ -3495,7 +3495,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "A Cold February Day in Nacka | Winter motif in watercolor",
                         "seoDescription": "Watercolor with a winter road, snow, and a small gazebo in cold February light. 56 x 38 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "A Cold February Day in Nacka is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3521,7 +3521,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "The Cloud | Cloud study in watercolor",
                         "seoDescription": "Original watercolor painting with a solitary cloud formation against a bright, open sky. 38 x 56 cm, 2024, by Ola Gustafsson.",
-                        "collectorNote": "The Cloud is an original watercolour from 2024, a nature motif where light, tonal values and the shift between form and dissolution are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3534,7 +3534,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Towards Dusk | Dusk landscape in watercolor",
                         "seoDescription": "Watercolor of a landscape transitioning toward dusk, built with soft tonal shifts and subdued light. 38 x 56 cm, 2024. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Towards Dusk is an original watercolour from 2024, a nature motif where light, tonal values and the shift between form and dissolution are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3547,7 +3547,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Utklippan, Karlskrona | Sea and Cliffs in Watercolor",
                         "seoDescription": "Watercolor of Utklippan off Karlskrona with dark rocks, sea, and grey light. 56 x 38 cm, 2024. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Utklippan, Karlskrona is an original watercolor from 2024 with a coastal and seascape motif where light, water, and the horizon take center stage. For collectors, the work suits as a quiet part of the series about place, light, and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3564,7 +3564,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "The Sparkle 2 | Boat on sparkling water in watercolor",
                         "seoDescription": "Watercolor with a small boat backlit on sparkling water in pale blue tones. 38 x 56 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Sparcles 2 is an original watercolour from 2025, a coastal motif where light, water and the horizon are central. Please get in touch for current availability, price or additional images of the work."
+                        "collectorNote": ""
                     },
                     "images/ola-22.jpg": {
                         "title": "Sparcles 1",
@@ -3587,7 +3587,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Summer Evening on Saltö | Coastal Watercolor Scene",
                         "seoDescription": "Original watercolor painting from Saltö with a summer evening, sea, and calm coastal light. 56 x 38 cm, 2024, by Ola Gustafsson.",
-                        "collectorNote": "Summer Evening on Saltö is an original watercolor from 2024 with a coastal and seascape motif where light, water and the horizon take center stage. Feel free to get in touch with questions about size, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3600,7 +3600,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Dad in Sandemar | Figure in landscape in watercolor",
                         "seoDescription": "Watercolor with a figure on a path through a summer-green landscape in Sandemar. 38 x 56 cm, 2024. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Dad in Sandemar is an original watercolour from 2024, a nature motif where light, tonal values and the shift between form and dissolution are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3613,7 +3613,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Winter in Humlan | Winter landscape in watercolour",
                         "seoDescription": "Original watercolor painting from Humlan with snow, bare trees and calm winter light. 56 x 38 cm, 2025, by Ola Gustafsson.",
-                        "collectorNote": "Winter in Humlan is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true,
                             "seoDescription": true,
@@ -3627,7 +3627,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Hammarbybacken, February | Snow Landscape in Watercolour",
                         "seoDescription": "Watercolour with a winter path, bare trees and long blue shadows at Hammarbybacken in February. 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Hammarbybacken, February is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3641,7 +3641,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Twilight Pines | Pines in Evening Light in Watercolour",
                         "seoDescription": "Watercolour with pine trunks in evening light and a small house in shadow. 38 x 56 cm, 2024. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Twilight Pines is an original watercolour from 2024, a nature motif where light, tonal values and the shift between form and dissolution are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3661,7 +3661,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "priceLabel": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "Warm summer evening at Borrby Beach is an original watercolour from 2025, a coastal motif where light, water and the horizon are central. Please get in touch for current availability, price or additional images of the work."
+                        "collectorNote": ""
                     },
                     "images/ola-08.jpg": {
                         "title": "At the Beach",
@@ -3675,7 +3675,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "On the beach in Pietrasanta | Beach motif in watercolor",
                         "seoDescription": "Watercolor from Pietrasanta with bright sand, sea, and high summer air. 56 x 38 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "At the Beach is an original watercolour from 2025, a coastal motif where light, water and the horizon are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/ola-02.jpg": {
@@ -3690,7 +3690,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "seoDescription": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "Slussen, afternoon in September is an original watercolor from 2025 with a city motif where light, architecture, and movement take center stage. Feel free to write if you’d like to see more details, reserve the piece, or learn more about availability.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/ola-04.jpg": {
@@ -3700,7 +3700,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "format": "56 x 38 cm",
                         "seoTitle": "Hidden in the Shadow | Backlit landscape in watercolor",
                         "seoDescription": "Original watercolor painting with trees in shade opening onto a sunlit field. 56 x 38 cm, 2025, by Ola Gustafsson.",
-                        "collectorNote": "Hidden in the Shadow is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         }
@@ -3716,7 +3716,7 @@ window.PORTFOLIO_OVERRIDES = {
                         },
                         "seoTitle": "Johanna in the Kitchen | Interior Portrait in Watercolor",
                         "seoDescription": "Watercolor of Johanna in the kitchen, painted in warm orange and violet tones. 15 x 15 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Johanna in the Kitchen is an original watercolour from 2025, a figurative motif where presence, gaze and the relationship between person and place are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "priceLabel": "1 200 SEK"
                     },
                     "images/ola-06.jpg": {
@@ -3726,7 +3726,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "seoTitle": "Morning Over the Bay | Coastal Landscape in Watercolor",
                         "seoDescription": "Original watercolor painting with morning light over a bay and coastline in blue and golden transitions. 38 x 24,5 cm, 2025, by Ola Gustafsson.",
                         "format": "38 x 24.5 cm",
-                        "collectorNote": "Morning Over the Bay is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3739,7 +3739,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "seoTitle": "Afternoon on Notholmen | Archipelago motif in watercolor",
                         "seoDescription": "Original watercolor painting from Notholmen with beach, water, and low afternoon sun in simplified forms. 38 x 24.5 cm, 2025, by Ola Gustafsson.",
                         "medium": "Watercolor on paper",
-                        "collectorNote": "Afternoon on Notholmen is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3752,7 +3752,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "alt": "The Boboli Gardens in Florence, Italy",
                         "seoTitle": "Giardino di Boboli | Garden motif in watercolor",
                         "seoDescription": "Watercolor from the Boboli Gardens in Florence, with greenery, rhythm, and southern light. 56 x 38 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Giardino di Boboli is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3765,7 +3765,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "alt": "Gazebo at Sickla in soft daylight and spring greenery.",
                         "seoTitle": "The Gazebo at Sickla | Garden motif in watercolor",
                         "seoDescription": "Original watercolor painting featuring a gazebo at Sickla, spring greenery and soft daylight. 56 x 38 cm, 2025, by Ola Gustafsson.",
-                        "collectorNote": "The pavilion at Sickla is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3778,7 +3778,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "alt": "Branches and spring greenery seen through a window.",
                         "seoTitle": "Spring outside my window | Spring greenery in watercolor",
                         "seoDescription": "Original watercolor painting with branches and spring greenery seen through a window. 56 x 38 cm, 2025, by Ola Gustafsson.",
-                        "collectorNote": "Spring outside my window is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3791,7 +3791,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "alt": "Small boat on the open sea in blue and green tones.",
                         "seoTitle": "Une barque sur l'océan | Seascape watercolor",
                         "seoDescription": "Watercolor of a small boat on the open sea in blue and green tones. 38 x 56 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "A boat on the ocean is an original watercolour from 2025, a coastal motif where light, water and the horizon are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3804,7 +3804,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "alt": "Two sea cliffs rising from blue-green water.",
                         "seoTitle": "Two Cliffs | Sea cliffs in watercolor",
                         "seoDescription": "Original watercolor painting of two cliffs rising from blue-green water. 38 x 56 cm, 2025, by Ola Gustafsson.",
-                        "collectorNote": "Two Cliffs is an original watercolour from 2025, a coastal motif where light, water and the horizon are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3817,7 +3817,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "alt": "Karlskrona skiff on calm blue-green water with reflection.",
                         "seoTitle": "Two Karlskrona Skiffs | Boat motif in watercolor",
                         "seoDescription": "Watercolor with two Karlskrona skiffs in still water, painted in light blue-green tones. 56 x 38 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Two Karlskrona Skiffs is an original watercolour from 2025, a coastal motif where light, water and the horizon are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3830,7 +3830,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "seoTitle": "The City Hotel in Karlskrona | Cityscape in watercolor",
                         "seoDescription": "Original watercolor painting of the City Hotel in Karlskrona, with light facades and a calm street atmosphere. 38 x 28 cm, 2026, by Ola Gustafsson.",
                         "medium": "Watercolor on paper",
-                        "collectorNote": "The City Hotel in Karlskrona is an original watercolour from 2026, a city motif where light, architecture and movement are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3843,7 +3843,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Sky over Skagen | Sky and sea in watercolor",
                         "seoDescription": "Original watercolor painting with large clouds over Skagen and a dark sea beneath an opening sky. 56 x 38 cm, 2025, by Ola Gustafsson.",
-                        "collectorNote": "Sky Over Skagen is an original watercolour from 2025, a coastal motif where light, water and the horizon are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3856,7 +3856,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Dark Forest | Forest motif in watercolor",
                         "seoDescription": "Watercolor with a dark forest mass and a small silhouette figure in dense branches. 40 x 40 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Dark Forest is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3869,7 +3869,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Enchanted Forest | Forest interior in watercolor",
                         "seoDescription": "Original watercolor painting of dense forest with intricate branches and subtle shades. 40 x 40 cm, 2025, by Ola Gustafsson.",
-                        "collectorNote": "Enchanted Forest is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3882,7 +3882,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Spring in Humlan | Spring greenery in watercolour",
                         "seoDescription": "Original watercolor painting from Humlan with a slope, spring greenery, and high-contrast evening light. 56 x 38 cm, 2024, by Ola Gustafsson.",
-                        "collectorNote": "Spring in Humlan is an original watercolour from 2024, a nature motif where light, tonal values and the shift between form and dissolution are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true,
                             "seoDescription": true,
@@ -3897,7 +3897,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "State of Mind 2 | Mountains and storm light in watercolor",
                         "seoDescription": "Watercolor with storm gusts over the mountains in Pietrasanta and an open, dramatic sky. 56 x 38 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "State of mind 2 is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3910,7 +3910,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "State of Mind | Stormy sky over Pietrasanta",
                         "seoDescription": "Original watercolor painting with dark storm skies over the mountains in Pietrasanta. 56 x 38 cm, 2025, by Ola Gustafsson.",
-                        "collectorNote": "State of Mind is an original watercolour from 2025, a nature motif where light, tonal values and the shift between form and dissolution are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3923,7 +3923,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Clouds | Sky Study in Watercolour",
                         "seoDescription": "Original watercolour painting with clouds against a clear blue sky in light, open tones. A4, 2025, by Ola Gustafsson.",
-                        "collectorNote": "Clouds is an original watercolour from 2025, a sky motif where clouds, light and atmosphere are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3936,7 +3936,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Wet January in Aspudden | Cityscape in watercolour",
                         "seoDescription": "Watercolour of Aspudden in a rainy January mood with dark houses and warm window light. 38 x 56 cm, 2026. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Wet January in Aspudden is an original watercolour from 2026, a place and building motif where light, facades and the surrounding landscape are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3949,7 +3949,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "The Little Cat Dreams | Cat motif in watercolor",
                         "seoDescription": "Original watercolor painting with a white cat in a dark blue silhouette against a light background. 10 x 10 cm, 2022, by Ola Gustafsson.",
-                        "collectorNote": "The Little Cat Dreams is an original watercolour from 2022, a animal motif where gaze, movement and presence are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3962,7 +3962,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "The Little Cat Dreams 2 | Sleeping cat in watercolor",
                         "seoDescription": "Watercolor of a small cat resting with closed eyes. 10 x 10 cm, 2022. Original painting by Ola Gustafsson.",
-                        "collectorNote": "The Little Cat Dreams 2 is an original watercolour from 2022, a animal motif where gaze, movement and presence are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3975,7 +3975,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "The Vicarage in Blomskog | House in rainy twilight",
                         "seoDescription": "Original watercolor painting of a solitary house in rainy twilight under a dark sky. 56 x 38 cm, 2023, by Ola Gustafsson.",
-                        "collectorNote": "The Vicarage in Blomskog is an original watercolour from 2023, a place and building motif where light, facades and the surrounding landscape are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -3988,7 +3988,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Winter Dusk | Twilight Light Over Water in Watercolour",
                         "seoDescription": "Watercolour with an orange winter sun over frozen water and a low horizon. 38 x 28 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Winter Twilight 2 is an original watercolour from 2025, a sky motif where clouds, light and atmosphere are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4001,7 +4001,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Danviken, Stockholm | Stockholm cityscape in watercolor",
                         "seoDescription": "Original watercolor painting of Danviken at dusk with dark clouds and a lit tower. 38 x 28 cm, 2025, by Ola Gustafsson.",
-                        "collectorNote": "Danviken, Stockholm is an original watercolour from 2025, a coastal motif where light, water and the horizon are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4014,7 +4014,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "The Goat Cheese Farmer | Farmyard Motif in Winter Light in Watercolour",
                         "seoDescription": "Watercolour with a farmyard scene, a bicycle and people in calm winter light. 38 x 28 cm, 2023. Original painting by Ola Gustafsson.",
-                        "collectorNote": "The Goat Cheese Farmer is an original watercolour from 2023, a nature motif where light, tonal values and the shift between form and dissolution are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4032,7 +4032,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "seoDescription": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "The Owl is an original watercolour from 2022, a animal motif where gaze, movement and presence are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/img-1589.jpg": {
@@ -4042,7 +4042,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Mist over Stadsgården | Stockholm view in watercolor",
                         "seoDescription": "Watercolor with a misty view over Stadsgården, water, and diffused city lights. 56 x 38 cm, 2024. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Mist over Stadsgården is an original watercolor from 2024 with a coastal and water motif where light, water, and the horizon take center stage. Feel free to contact me for current availability, price, or more images of the artwork.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4055,7 +4055,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Johanna on Ven | Figure in a landscape in watercolor",
                         "seoDescription": "Original watercolor painting of Johanna walking along a country road on Ven, between fields and trees. 38 x 28 cm, 2024, by Ola Gustafsson.",
-                        "collectorNote": "Johanna on Ven is an original watercolour from 2024, a nature motif where light, tonal values and the shift between form and dissolution are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4068,7 +4068,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Twilight Clouds | Evening sky in watercolor",
                         "seoDescription": "Watercolor with dark clouds and warm evening light over a low horizon. 38 x 28 cm, 2025. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Twilight Clouds is an original watercolour from 2025, a sky motif where clouds, light and atmosphere are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4081,7 +4081,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "On the Way to Karlskrona | Road motif in evening light in watercolor",
                         "seoDescription": "Original watercolor painting with a road, power lines and blue evening light on the way to Karlskrona. 38 x 28 cm, 2022, by Ola Gustafsson.",
-                        "collectorNote": "On the Way to Karlskrona is an original watercolour from 2022, a nature motif where light, tonal values and the shift between form and dissolution are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4094,7 +4094,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Autumn Dusk in Humlan | Autumn trees in evening light in watercolor",
                         "seoDescription": "Watercolor from Humlan with autumn trees in glowing evening light and dark trunks. 56 x 38 cm, 2024. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Autumn Dusk in Humlan is an original watercolour from 2024, a nature motif where light, tonal values and the shift between form and dissolution are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true,
                             "seoDescription": true,
@@ -4109,7 +4109,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Autumn Dusk in Humlan 2 | Autumn trees in mist in watercolor",
                         "seoDescription": "Original watercolor painting with dark tree trunks, golden autumn light and a light mist in Humlan. 56 x 38 cm, 2024, by Ola Gustafsson.",
-                        "collectorNote": "Autumn Dusk in Humlan 2 is an original watercolour from 2024, a nature motif where light, tonal values and the shift between form and dissolution are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true,
                             "seoDescription": true
@@ -4123,7 +4123,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Winter Clouds | Winter sky in watercolor",
                         "seoDescription": "Original watercolor painting with soft winter clouds over a bright, snow-covered horizon. 38 x 28 cm, 2025, by Ola Gustafsson.",
-                        "collectorNote": "Winter Clouds is an original watercolour from 2025, a sky motif where clouds, light and atmosphere are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4135,7 +4135,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "medium": "Watercolor on paper",
                         "seoTitle": "Twilight Barns | Barns at twilight in watercolor",
                         "seoDescription": "Watercolor with barns at twilight under a dramatic blue and orange sky. 2023. Original painting by Ola Gustafsson.",
-                        "collectorNote": "Twilight Barns is an original watercolour from 2023, a place and building motif where light, facades and the surrounding landscape are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4154,7 +4154,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "seoDescription": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "View from Bryggareberget is an original watercolour from 2026, a coastal motif where light, water and the horizon are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "priceLabel": "9 500 SEK"
                     },
                     "images/johanna-och-berget.jpg": {
@@ -4176,7 +4176,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "alt": "Small house under a red sky painted like a framed postcard.",
                         "seoTitle": "Postcard to Budapest | House motif under a red sky in watercolor",
                         "seoDescription": "Original watercolor painting with a small house under a red evening sky, painted like a framed postcard. 19 x 28 cm, 2026, by Ola Gustafsson.",
-                        "collectorNote": "Postcard to Budapest is an original watercolour from 2026, a place and building motif where light, facades and the surrounding landscape are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         }
@@ -4193,7 +4193,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "seoDescription": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "Winter Study of Heestrand is an original watercolour from 2026, a nature motif where light, tonal values and the shift between form and dissolution are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "priceLabel": "3 400 SEK"
                     },
                     "images/kustvy-i-heestrand-2.jpg": {
@@ -4203,7 +4203,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "alt": "Snow-covered coast with islands and calm blue water.",
                         "seoTitle": "Coastal View in Heestrand | Winter Coast in Watercolor",
                         "seoDescription": "Original watercolor painting with a snow-covered coast, islands, and calm blue water in Heestrand. 38 x 28 cm, 2026, by Ola Gustafsson.",
-                        "collectorNote": "Coastal View in Heestrand is an original watercolour from 2026, a coastal motif where light, water and the horizon are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4221,7 +4221,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "seoDescription": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "Dusk in Gamla stan is an original watercolour from 2026, a city motif where light, architecture and movement are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/decemberskymning-p-tjurk-2.jpg": {
@@ -4230,7 +4230,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "alt": "Red house and road in low winter sun with bare trees.",
                         "seoTitle": "December Twilight on Tjurkö | House in winter light in watercolor",
                         "seoDescription": "Original watercolor painting with a red house, road, and low December light on Tjurkö. 2026, by Ola Gustafsson.",
-                        "collectorNote": "December Twilight on Tjurkö is an original watercolor from 2026 featuring place and architectural motifs, with light, facades, and the surrounding landscape at the center.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4249,7 +4249,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "seoDescription": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "The Last Twilight is an original watercolour from 2026, a nature motif where light, tonal values and the shift between form and dissolution are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/humla.jpg": {
@@ -4265,7 +4265,7 @@ window.PORTFOLIO_OVERRIDES = {
                         },
                         "seoTitle": "Bumblebee | Insect Watercolor Painting",
                         "seoDescription": "Watercolor painting of a bumblebee against a light background, painted with lightness and precision. 19 x 28 cm, 2023, by Ola Gustafsson.",
-                        "collectorNote": "Bumblebee is an original watercolour from 2023, a animal motif where gaze, movement and presence are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "priceLabel": "2 200 SEK"
                     },
                     "images/sashastudie.jpg": {
@@ -4281,7 +4281,7 @@ window.PORTFOLIO_OVERRIDES = {
                         },
                         "seoTitle": "Sasha Study | Dog Portrait Study Watercolor",
                         "seoDescription": "Original watercolor portrait study of Sasha in quiet, concentrated tones. 15 x 15 cm, 2022, by Ola Gustafsson.",
-                        "collectorNote": "Sasha Study is an original watercolour from 2022, a animal motif where gaze, movement and presence are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "priceLabel": "1 200 SEK"
                     },
                     "images/sashastudie2.jpg": {
@@ -4297,7 +4297,7 @@ window.PORTFOLIO_OVERRIDES = {
                         },
                         "seoTitle": "Sasha Study 2 | Dog Study Watercolor",
                         "seoDescription": "Small watercolor study of Sasha in soft tones. 20 x 15 cm, 2022, by Ola Gustafsson.",
-                        "collectorNote": "Sasha Study 2 is an original watercolour from 2022, a animal motif where gaze, movement and presence are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "priceLabel": "1 200 SEK"
                     },
                     "images/januarihimmel.jpg": {
@@ -4313,7 +4313,7 @@ window.PORTFOLIO_OVERRIDES = {
                         },
                         "seoTitle": "January Sky | Winter Sky in Blue Tones",
                         "seoDescription": "Original watercolor painting of a January sky above a pale horizon in cold blue tones. 38 x 56 cm, 2024, by Ola Gustafsson.",
-                        "collectorNote": "January Sky is an original watercolour from 2024, a nature motif where light, tonal values and the shift between form and dissolution are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/va-rvinterhus.jpg": {
@@ -4329,7 +4329,7 @@ window.PORTFOLIO_OVERRIDES = {
                         },
                         "seoTitle": "Early Spring Winter House | House in Late Winter Light",
                         "seoDescription": "Watercolor painting of a house in late winter light with snow and bare trees, poised between winter and spring. 56 x 38 cm, 2023, by Ola Gustafsson.",
-                        "collectorNote": "Early Spring Winter House is an original watercolour from 2023, a place and building motif where light, facades and the surrounding landscape are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/under-berget.jpg": {
@@ -4345,7 +4345,7 @@ window.PORTFOLIO_OVERRIDES = {
                         },
                         "seoTitle": "Under the Mountain | Seascape Watercolor",
                         "seoDescription": "Original watercolor painting with coastline, sea and a dark mountain slope in blue tones. 56 x 38 cm, 2024, by Ola Gustafsson.",
-                        "collectorNote": "Beneath the Mountain is an original watercolour from 2024, a coastal motif where light, water and the horizon are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/vid-stranden.jpg": {
@@ -4361,7 +4361,7 @@ window.PORTFOLIO_OVERRIDES = {
                         },
                         "seoTitle": "By the Shore | Shoreline Watercolor",
                         "seoDescription": "Original watercolor painting of shoreline and open water in soft coastal light. 56 x 32 cm, 2023, by Ola Gustafsson.",
-                        "collectorNote": "By the Shore is an original watercolour from 2023, a coastal motif where light, water and the horizon are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "priceLabel": "4 800 SEK"
                     },
                     "images/bergsva-g.jpg": {
@@ -4377,7 +4377,7 @@ window.PORTFOLIO_OVERRIDES = {
                         },
                         "seoTitle": "Mountain Road | Road Between Mountains Watercolor",
                         "seoDescription": "Original watercolor painting of a road winding between mountain slopes and trees in soft light. 56 x 38 cm, 2023, by Ola Gustafsson.",
-                        "collectorNote": "Mountain Road is an original watercolour from 2023, a nature motif where light, tonal values and the shift between form and dissolution are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/pa-promenad-med-sotis.webp": {
@@ -4386,7 +4386,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "alt": "Cat in the shade of a tree next to a residential building in Skärmarbrink.",
                         "seoDescription": "Original watercolour painting with atmospheric light on a black cat in the shade of a tree next to a house wall. 38 x 56 cm, 2024, by Ola Gustafsson.",
                         "seoTitle": "Cat Walk | Urban Motifs in Watercolour",
-                        "collectorNote": "On a walk with Sotis is an original watercolour from 2024, a city motif where light, architecture and movement are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4403,7 +4403,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "seoTitle": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "Shorebirds is an original watercolour from 2023, a coastal motif where light, water and the horizon are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/sommarskymning-i-skogen.webp": {
@@ -4416,7 +4416,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "seoTitle": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "Summer Dusk at the Forest Tarn is an original watercolour from 2022, a nature motif where light, tonal values and the shift between form and dissolution are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "format": "38 x 56 cm",
                         "priceLabel": "5 400 SEK"
                     },
@@ -4431,7 +4431,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "seoTitle": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "Winter Dusk is an original watercolour from 2025, a sky motif where clouds, light and atmosphere are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "priceLabel": "3 400 SEK"
                     },
                     "images/johanna-i-skymningen.webp": {
@@ -4445,7 +4445,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "seoDescription": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "Johanna at Dusk is an original watercolour from 2024, a nature motif where light, tonal values and the shift between form and dissolution are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/marinmuseet-i-juli-karlskrona.webp": {
@@ -4460,7 +4460,7 @@ window.PORTFOLIO_OVERRIDES = {
                             "collectorNote": true
                         },
                         "format": "56 x 38 cm",
-                        "collectorNote": "The Naval Museum in July, Karlskrona is an original watercolour from 2023, a coastal motif where light, water and the horizon are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/februarisol.webp": {
@@ -4473,14 +4473,14 @@ window.PORTFOLIO_OVERRIDES = {
                             "format": true,
                             "collectorNote": true
                         },
-                        "collectorNote": "February Sun is an original watercolour from 2023, a nature motif where light, tonal values and the shift between form and dissolution are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "",
                         "priceLabel": "5 400 SEK"
                     },
                     "images/img-1620.webp": {
                         "title": "The Stone in Sollenkroka",
                         "format": "38 x 56 cm",
                         "alt": "Coastal cliffs in the early spring sun in Sollenkroka",
-                        "collectorNote": "The Stone in Sollenkroka is an original watercolour from 2026, a nature motif where light, tonal values and the shift between form and dissolution are central. Please get in touch for current availability, price or additional images of the work.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4490,7 +4490,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "title": "Early February Morning in Heestrand",
                         "alt": "Deep blue morning painting of an icy sea view in February.",
                         "format": "56 x 38 cm",
-                        "collectorNote": "Early February Morning in Heestrand is an original watercolour from 2026, a coastal motif where light, water and the horizon are central. For collectors, the work sits quietly within the ongoing series around place, light and presence.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4500,7 +4500,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "title": "Beyond the Cliff",
                         "alt": "Deep blue morning painting from Heestrand with an icy sea view in February.",
                         "format": "56 x 38 cm",
-                        "collectorNote": "Beyond the Cliff is an original watercolour from 2026, a coastal motif where light, water and the horizon are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "From a trip to Heestrand on the Swedish west coast.",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4509,7 +4509,7 @@ window.PORTFOLIO_OVERRIDES = {
                     "images/img-1703.webp": {
                         "title": "Before the Day 2",
                         "alt": "Second image of a deep blue-grey morning scene with a beach landscape in the cold February.",
-                        "collectorNote": "Before the Day 2 is an original watercolour from 2026, a coastal motif where light, water and the horizon are central. You are welcome to ask about format, framing or availability.",
+                        "collectorNote": "",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -4520,7 +4520,7 @@ window.PORTFOLIO_OVERRIDES = {
                         "title": "Before the Day 1",
                         "format": "56 x 76 cm",
                         "alt": "Deep blue-gray morning image with a beach landscape in the cold February.",
-                        "collectorNote": "Before the Day 1 is an original watercolour from 2026, a coastal motif where light, water and the horizon are central. Feel free to ask for more details, to reserve the work or to check availability.",
+                        "collectorNote": "From Heestrand on the Swedish west coast.",
                         "_manual": {
                             "collectorNote": true
                         },
@@ -5623,9 +5623,9 @@ window.PORTFOLIO_OVERRIDES = {
                         "updatedAt": "2026-07-02T12:54:41.845Z"
                     },
                     "artwork:images/img-1589.jpg::collectorNote": {
-                        "sourceHash": "c9392450",
-                        "translatedValue": "Mist over Stadsgården is an original watercolor from 2024 with a coastal and water motif where light, water, and the horizon take center stage. Feel free to contact me for current availability, price, or more images of the artwork.",
-                        "updatedAt": "2026-10-31T21:48:58.788Z"
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
                     },
                     "artwork:images/decemberskymning-p-tjurk-2.jpg::format": {
                         "sourceHash": "8a26b4dd",
@@ -5633,24 +5633,24 @@ window.PORTFOLIO_OVERRIDES = {
                         "updatedAt": "2026-10-31T21:49:00.924Z"
                     },
                     "artwork:images/decemberskymning-p-tjurk-2.jpg::collectorNote": {
-                        "sourceHash": "9c41a89e",
-                        "translatedValue": "December Twilight on Tjurkö is an original watercolor from 2026 featuring place and architectural motifs, with light, facades, and the surrounding landscape at the center.",
-                        "updatedAt": "2026-10-31T21:49:00.924Z"
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
                     },
                     "artwork:images/ola-23.jpg::collectorNote": {
-                        "sourceHash": "beb01161",
-                        "translatedValue": "Summer Evening on Saltö is an original watercolor from 2024 with a coastal and seascape motif where light, water and the horizon take center stage. Feel free to get in touch with questions about size, framing or availability.",
-                        "updatedAt": "2026-10-31T21:49:03.246Z"
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
                     },
                     "artwork:images/ola-20.jpg::collectorNote": {
-                        "sourceHash": "2650711c",
-                        "translatedValue": "Utklippan, Karlskrona is an original watercolor from 2024 with a coastal and seascape motif where light, water, and the horizon take center stage. For collectors, the work suits as a quiet part of the series about place, light, and presence.",
-                        "updatedAt": "2026-10-31T21:49:07.289Z"
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
                     },
                     "artwork:images/ola-02.jpg::collectorNote": {
-                        "sourceHash": "df075347",
-                        "translatedValue": "Slussen, afternoon in September is an original watercolor from 2025 with a city motif where light, architecture, and movement take center stage. Feel free to write if you’d like to see more details, reserve the piece, or learn more about availability.",
-                        "updatedAt": "2026-10-31T21:49:11.349Z"
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
                     },
                     "artwork:images/img-2702.webp::format": {
                         "sourceHash": "1adb9c25",
@@ -5991,6 +5991,361 @@ window.PORTFOLIO_OVERRIDES = {
                         "sourceHash": "962e2e80",
                         "translatedValue": "Selected by jury for Le Venezie Watercolour Festival 2026 in Treviso, Italy, 17 October – 1 November, and awarded an Excellence Award. Preliminary study for the full sheet The Long Now, 56 x 76 cm.",
                         "updatedAt": "2026-12-19T14:03:59.023Z"
+                    },
+                    "artwork:images/img-1703.webp::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-1808-3.webp::collectorNote": {
+                        "sourceHash": "d36fb682",
+                        "translatedValue": "From Heestrand on the Swedish west coast.",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-1620.webp::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-1529.webp::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-1530.webp::collectorNote": {
+                        "sourceHash": "9a24dd2f",
+                        "translatedValue": "From a trip to Heestrand on the Swedish west coast.",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/februarisol.webp::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/marinmuseet-i-juli-karlskrona.webp::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/johanna-i-skymningen.webp::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/vinterskymning.webp::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/sommarskymning-i-skogen.webp::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/strandfa-glar.webp::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/pa-promenad-med-sotis.webp::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/humla.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/sashastudie.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/sashastudie2.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/januarihimmel.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/va-rvinterhus.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/bergsva-g.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/vid-stranden.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/under-berget.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-1310-2.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-2789-jpg.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-2463.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-2822.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-2444.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-3843-jpg.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-2051-jpg.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-2033.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-4667.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-2516-jpg.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-2515-jpg.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-7804.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-2802-jpg.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-2812-jpg.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-8290.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/apc-0018-hdr.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-9924.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-9904.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/34f609a7-8a7c-4710-b083-574927e4d7ec.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-0889.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-0344-2.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-0346-2.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/stadshotellet-i-karlskrona-2.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/img-0874-2.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/skymning-i-gamla-stan-2.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/kustvy-i-heestrand-2.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/vinterstudie-av-heestrand.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/vykort-till-budapest.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/utsikt-fr-n-bryggareberget.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-27.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-26.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-25.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-24.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-21.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-19.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-18.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-16.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-15.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-14.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-13.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-12.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-11.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-10.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-09.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-08.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-07.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-06.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-05.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-04.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-03.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
+                    },
+                    "artwork:images/ola-01.jpg::collectorNote": {
+                        "sourceHash": "811c9dc5",
+                        "translatedValue": "",
+                        "updatedAt": "2026-12-19T14:06:37.837Z"
                     }
                 }
             },
