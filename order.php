@@ -223,6 +223,7 @@ if ($order && in_array($status, ['paid', 'shipped', 'completed'], true)) {
                     <p class="field-hint"><?= $h($t('Leveransadress saknas. Mejla den till ola@olagustafsson.com, eller säg till om du hellre hämtar verket i Stockholm.', 'No delivery address yet. Email it to ola@olagustafsson.com, or let me know if you would rather collect the work in Stockholm.')) ?></p>
                   <?php endif; ?>
                   <p class="field-hint"><?= $h((string) $order['customer_email']) ?><?php if (!empty($order['customer_phone'])): ?><br /><?= $h((string) $order['customer_phone']) ?><?php endif; ?></p>
+                  <p class="field-hint"><?= $h($t('Mejl om beställningen skickas till adressen ovan. Hittar du dem inte, titta i skräpposten.', 'Emails about the order are sent to the address above. If you cannot find them, check your spam folder.')) ?></p>
                 </section>
                 <p class="field-hint order-fineprint"><?= $h(seo_withdrawal_note($lang)) ?> <?= $h($t('Frågor: ola@olagustafsson.com.', 'Questions: ola@olagustafsson.com.')) ?></p>
               </aside>

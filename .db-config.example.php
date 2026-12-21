@@ -39,6 +39,8 @@ return [
     'bootstrapAccessKey' => '',
     'mailerFrom' => '',
     'mailerReplyTo' => '',
+    // Return-Path for site mail. Empty = contactRecipient/admin address when it is on the From domain.
+    'mailerEnvelope' => '',
     'contactRecipient' => '',
     // Public contact form is only enabled when BOTH Turnstile values are set.
     'turnstileSiteKey' => '',

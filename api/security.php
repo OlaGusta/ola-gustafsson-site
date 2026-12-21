@@ -69,6 +69,8 @@ function api_security_config(): array
     'resetBaseUrl' => $resetBaseUrl,
     'mailerFrom' => (isset($security['mailerFrom']) && is_string($security['mailerFrom'])) ? trim($security['mailerFrom']) : '',
     'mailerReplyTo' => (isset($security['mailerReplyTo']) && is_string($security['mailerReplyTo'])) ? trim($security['mailerReplyTo']) : '',
+    // Returadress (kuvertavsändare). Tom = kontaktadressen, om den ligger på samma domän som From.
+    'mailerEnvelope' => (isset($security['mailerEnvelope']) && is_string($security['mailerEnvelope'])) ? trim($security['mailerEnvelope']) : '',
     // Visningsnamn i From-raden ("Ola Gustafsson" <noreply@…>). Tom sträng = bara adressen.
     'mailerFromName' => (isset($security['mailerFromName']) && is_string($security['mailerFromName'])) ? trim($security['mailerFromName']) : 'Ola Gustafsson',
     'contactRecipient' => (isset($security['contactRecipient']) && is_string($security['contactRecipient']))
@@ -829,6 +831,33 @@ function api_security_mail_from_header(string $from): string
   return $encoded . ' <' . $from . '>';
 }
 
+// Returadress (Return-Path) för sajtens mejl. Utan den sätter servern sitt eget konto
+// (magicspa@miro.oderland.com): då räknas SPF mot serverns domän i stället för sajtens,
+// och mejlen delar rykte med allt annat som skickats från kontot. Adressen måste ha en
+// brevlåda (studsar går dit) och ligga på From-adressens domän, annars används ingen.
+function api_security_mail_envelope(string $from): string
+{
+  $atPos = strrpos($from, '@');
+  $fromDomain = $atPos === false ? '' : strtolower(substr($from, $atPos + 1));
+  if ($fromDomain === '') {
+    return '';
+  }
+
+  $candidates = [(string) (api_security_config()['mailerEnvelope'] ?? ''), api_security_contact_recipient()];
+  foreach ($candidates as $candidate) {
+    $candidate = strtolower(trim($candidate));
+    // Strikt teckenuppsättning: värdet skickas som argument till sendmail.
+    if (preg_match('/^[a-z0-9._+-]{1,64}@((?:[a-z0-9-]+\.)+[a-z]{2,})$/', $candidate, $match) !== 1) {
+      continue;
+    }
+    if ($fromDomain === $match[1] || str_ends_with($fromDomain, '.' . $match[1])) {
+      return $candidate;
+    }
+  }
+
+  return '';
+}
+
 function api_security_send_mail(string $to, string $subject, string $body, string $replyTo = ''): bool
 {
   $to = trim($to);
@@ -856,7 +885,13 @@ function api_security_send_mail(string $to, string $subject, string $body, strin
   $encodedSubject = preg_match('/[^\x20-\x7e]/', $subject) === 1 && function_exists('mb_encode_mimeheader')
     ? mb_encode_mimeheader($subject, 'UTF-8', 'B', "\r\n")
     : $subject;
-  return @mail($to, $encodedSubject, $body, implode("\r\n", $headers));
+  $headerText = implode("\r\n", $headers);
+  $envelope = api_security_mail_envelope($from);
+  if ($envelope !== '' && @mail($to, $encodedSubject, $body, $headerText, '-f' . $envelope)) {
+    return true;
+  }
+  // Utan returadress, eller om servern inte tog emot den: skicka som förut.
+  return @mail($to, $encodedSubject, $body, $headerText);
 }
 
 function api_security_contact_recipient(): string
