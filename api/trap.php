@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 require __DIR__ . '/intrusion_lib.php';
 
+intrusion_enforce_ban();
+
 $uri = isset($_SERVER['REQUEST_URI']) && is_string($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/';
 $path = parse_url($uri, PHP_URL_PATH);
 $path = is_string($path) ? $path : '/';

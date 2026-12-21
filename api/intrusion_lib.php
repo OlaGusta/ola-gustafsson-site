@@ -8,17 +8,30 @@ declare(strict_types=1);
 //   api/*.php         – misslyckade inloggningar, spärrar, formulärrobotar
 //   seo.php           – injektionsmönster i adressen till en riktig sida
 //
-// Regel: loggningen får aldrig störa en vanlig sidvisning. Alla fel sväljs,
-// ingenting här avslutar skriptet och databasen rörs bara när något ska loggas.
+// Regel: loggningen får aldrig störa en vanlig sidvisning. Alla fel sväljs och
+// databasen rörs bara när något ska loggas. Skriptet avslutas bara i två fall:
+// adressen är spärrad (intrusion_enforce_ban) eller adressen till en riktig
+// sida innehåller ett injektionsmönster (intrusion_inspect_request). Båda ger 403.
+//
+// Spärr: fem försök inom ett dygn i kategorierna i intrusion_ban_categories()
+// spärrar adressen ett dygn, vid återfall en vecka. Spärren ligger som en fil
+// i cache/security (en stat per sidvisning, ingen databas) och som en rad i
+// security_ip_bans (för Studio). Statiska filer går inte via PHP och spärras inte.
 //
 // Tabeller:
 //   security_event_counts  exakt antal per dag och kategori
 //   security_ip_counts     exakt antal per dag och IP-adress
 //   security_events        detaljrader (högst 40 per IP och dag)
+//   security_ip_bans       spärrade adresser
 // Stage och live delar databas, därför kolumnen site.
 
 const INTRUSION_RETENTION_DAYS = 90;
 const INTRUSION_DETAIL_ROWS_PER_IP_PER_DAY = 40;
+const INTRUSION_BAN_THRESHOLD = 5;
+const INTRUSION_BAN_WINDOW_SECONDS = 86400;
+const INTRUSION_BAN_SECONDS = 86400;
+const INTRUSION_BAN_REPEAT_SECONDS = 604800;
+const INTRUSION_FILE_CHECK_INTERVAL_SECONDS = 86400;
 
 /** Kategorier som räknas som försök, med etikett för Studio. */
 function intrusion_categories(): array
@@ -237,6 +250,303 @@ function intrusion_today(): string
   return (new DateTimeImmutable('now', new DateTimeZone('Europe/Stockholm')))->format('Y-m-d');
 }
 
+/** Kategorier som bara en angripare ger upphov till. Formulär och inloggning har egna spärrar. */
+function intrusion_ban_categories(): array
+{
+  return ['wordpress', 'config', 'admin', 'shell', 'injection'];
+}
+
+function intrusion_client_ip(): string
+{
+  $ip = isset($_SERVER['REMOTE_ADDR']) && is_string($_SERVER['REMOTE_ADDR']) ? trim($_SERVER['REMOTE_ADDR']) : '';
+  return $ip !== '' && filter_var($ip, FILTER_VALIDATE_IP) !== false ? $ip : '';
+}
+
+/** Mapp för spärrfiler och tidsstämplar. cache/.htaccess stänger den utifrån. */
+function intrusion_state_dir(bool $create = false): string
+{
+  $dir = dirname(__DIR__) . '/cache/security';
+  if ($create && !is_dir($dir)) {
+    @mkdir($dir, 0755, true);
+  }
+  return $dir;
+}
+
+function intrusion_ban_path(string $ip): string
+{
+  return intrusion_state_dir() . '/' . sha1('ban|' . $ip) . '.ban';
+}
+
+/** Sekunder kvar av spärren, 0 om adressen inte är spärrad. */
+function intrusion_ban_remaining(string $ip): int
+{
+  $file = intrusion_ban_path($ip);
+  if (!is_file($file)) {
+    return 0;
+  }
+  $left = (int) @file_get_contents($file) - time();
+  if ($left <= 0) {
+    @unlink($file);
+    return 0;
+  }
+  return $left;
+}
+
+function intrusion_deny(int $retryAfterSeconds = 0): never
+{
+  http_response_code(403);
+  if ($retryAfterSeconds > 0) {
+    header('Retry-After: ' . $retryAfterSeconds);
+  }
+  header('Cache-Control: no-store');
+  header('X-Robots-Tag: noindex');
+  header('Content-Type: text/plain; charset=utf-8');
+  echo "403 Forbidden\n";
+  exit;
+}
+
+/** Först i varje sida och API-anrop: en spärrad adress får 403 och inget mer. */
+function intrusion_enforce_ban(): void
+{
+  if (PHP_SAPI === 'cli') {
+    return;
+  }
+  $ip = intrusion_client_ip();
+  if ($ip === '') {
+    return;
+  }
+  $left = intrusion_ban_remaining($ip);
+  if ($left > 0) {
+    intrusion_deny($left);
+  }
+}
+
+function intrusion_ensure_ban_schema(PDO $pdo): void
+{
+  $pdo->exec(
+    "CREATE TABLE IF NOT EXISTS security_ip_bans (
+      site VARCHAR(10) NOT NULL,
+      ip VARCHAR(64) NOT NULL,
+      country CHAR(2) NULL,
+      reason VARCHAR(255) NOT NULL DEFAULT '',
+      hits INT UNSIGNED NOT NULL DEFAULT 0,
+      times INT UNSIGNED NOT NULL DEFAULT 1,
+      banned_at DATETIME NOT NULL,
+      banned_until DATETIME NOT NULL,
+      PRIMARY KEY (site, ip),
+      KEY idx_until (banned_until)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
+  );
+}
+
+/** Kör $work och skapar spärrtabellen om den saknas. */
+function intrusion_with_ban_schema(PDO $pdo, callable $work)
+{
+  try {
+    return $work();
+  } catch (PDOException $error) {
+    if ($error->getCode() !== '42S02') {
+      throw $error;
+    }
+    intrusion_ensure_ban_schema($pdo);
+    return $work();
+  }
+}
+
+function intrusion_ban_write_file(string $ip, int $until): void
+{
+  intrusion_state_dir(true);
+  @file_put_contents(intrusion_ban_path($ip), (string) $until, LOCK_EX);
+}
+
+/** Googlebot, Bingbot m.fl. bekräftade med omvänd och framåtriktad DNS. */
+function intrusion_is_verified_crawler(string $ip): bool
+{
+  $host = @gethostbyaddr($ip);
+  if (!is_string($host) || $host === '' || $host === $ip) {
+    return false;
+  }
+  $host = strtolower($host);
+  if (preg_match('/\.(googlebot\.com|google\.com|search\.msn\.com|applebot\.apple\.com|yandex\.(ru|net|com))$/', $host) !== 1) {
+    return false;
+  }
+  $forward = @gethostbynamel($host);
+  if (is_array($forward) && in_array($ip, $forward, true)) {
+    return true;
+  }
+  $packed = @inet_pton($ip);
+  foreach ((array) @dns_get_record($host, DNS_AAAA) as $record) {
+    if (isset($record['ipv6']) && $packed !== false && @inet_pton((string) $record['ipv6']) === $packed) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** Har någon loggat in i Studio från adressen (inom loggens 90 dagar)? */
+function intrusion_login_address_known(PDO $pdo, string $ip): bool
+{
+  try {
+    $stmt = $pdo->prepare("SELECT 1 FROM security_events WHERE category = 'login_ok' AND ip = :ip LIMIT 1");
+    $stmt->execute([':ip' => $ip]);
+    return $stmt->fetchColumn() !== false;
+  } catch (PDOException $error) {
+    return false;
+  }
+}
+
+/** Adresser som aldrig spärras: de som har loggat in i Studio och bekräftade sökrobotar. */
+function intrusion_ip_exempt(PDO $pdo, string $ip): bool
+{
+  if (intrusion_login_address_known($pdo, $ip)) {
+    return true;
+  }
+  if (PHP_SAPI === 'cli' || intrusion_site() === 'local') {
+    return false; // inga DNS-uppslag i test
+  }
+  $marker = intrusion_state_dir() . '/' . sha1('crawler|' . $ip) . '.ok';
+  $mtime = @filemtime($marker);
+  if ($mtime !== false && time() - $mtime < 7 * 86400) {
+    return true;
+  }
+  if (intrusion_is_verified_crawler($ip)) {
+    intrusion_state_dir(true);
+    @touch($marker);
+    return true;
+  }
+  return false;
+}
+
+/** Spärrar adressen och returnerar tidpunkten (epoch) då spärren går ut. */
+function intrusion_ban(PDO $pdo, string $site, string $ip, ?string $country, string $reason, int $hits, ?int $seconds = null): int
+{
+  return intrusion_with_ban_schema($pdo, static function () use ($pdo, $site, $ip, $country, $reason, $hits, $seconds): int {
+    $stmt = $pdo->prepare('SELECT times FROM security_ip_bans WHERE site = :site AND ip = :ip');
+    $stmt->execute([':site' => $site, ':ip' => $ip]);
+    $previous = $stmt->fetchColumn();
+    $times = $previous === false ? 1 : (int) $previous + 1;
+    $length = $seconds ?? ($times > 1 ? INTRUSION_BAN_REPEAT_SECONDS : INTRUSION_BAN_SECONDS);
+    $now = time();
+    $until = $now + $length;
+    if ($country === null) {
+      $stmt = $pdo->prepare('SELECT MAX(country) FROM security_ip_counts WHERE ip = :ip');
+      $stmt->execute([':ip' => $ip]);
+      $found = $stmt->fetchColumn();
+      $country = is_string($found) && $found !== '' ? $found : null;
+    }
+    $pdo->prepare(
+      'INSERT INTO security_ip_bans (site, ip, country, reason, hits, times, banned_at, banned_until)
+       VALUES (:site, :ip, :country, :reason, :hits, 1, :at, :until)
+       ON DUPLICATE KEY UPDATE country = VALUES(country), reason = VALUES(reason), hits = VALUES(hits),
+         times = times + 1, banned_at = VALUES(banned_at), banned_until = VALUES(banned_until)'
+    )->execute([
+      ':site' => $site,
+      ':ip' => $ip,
+      ':country' => $country,
+      ':reason' => intrusion_clip($reason, 255),
+      ':hits' => max(0, $hits),
+      ':at' => gmdate('Y-m-d H:i:s', $now),
+      ':until' => gmdate('Y-m-d H:i:s', $until)
+    ]);
+    intrusion_ban_write_file($ip, $until);
+    return $until;
+  });
+}
+
+function intrusion_unban(PDO $pdo, string $site, string $ip): void
+{
+  @unlink(intrusion_ban_path($ip));
+  intrusion_with_ban_schema($pdo, static function () use ($pdo, $site, $ip): bool {
+    return $pdo->prepare('UPDATE security_ip_bans SET banned_until = :now WHERE site = :site AND ip = :ip AND banned_until > :now2')
+      ->execute([':now' => gmdate('Y-m-d H:i:s'), ':now2' => gmdate('Y-m-d H:i:s'), ':site' => $site, ':ip' => $ip]);
+  });
+}
+
+/** Efter en loggad händelse: spärra adressen om den har nått gränsen. */
+function intrusion_maybe_ban(PDO $pdo, string $site, string $ip, ?string $country, string $category, string $detail, string $createdAt): void
+{
+  if ($ip === '0.0.0.0' || !in_array($category, intrusion_ban_categories(), true) || intrusion_ban_remaining($ip) > 0) {
+    return;
+  }
+  $since = gmdate('Y-m-d H:i:s', (int) strtotime($createdAt . ' UTC') - INTRUSION_BAN_WINDOW_SECONDS);
+  $in = "'" . implode("','", intrusion_ban_categories()) . "'"; // fasta värden, inget utifrån
+  $stmt = $pdo->prepare("SELECT COUNT(*) FROM security_events WHERE created_at >= :since AND site = :site AND ip = :ip AND category IN ($in)");
+  $stmt->execute([':since' => $since, ':site' => $site, ':ip' => $ip]);
+  $hits = (int) $stmt->fetchColumn();
+  if ($hits < INTRUSION_BAN_THRESHOLD || intrusion_ip_exempt($pdo, $ip)) {
+    return;
+  }
+  $label = intrusion_categories()[$category] ?? $category;
+  intrusion_ban($pdo, $site, $ip, $country, $detail !== '' ? $label . ': ' . $detail : $label, $hits);
+}
+
+/**
+ * Larm till admin när någon loggar in i Studio från en adress som inte har
+ * använts förut. Anropas från api/auth/login.php före loggningen av inloggningen.
+ */
+function intrusion_notify_new_login(string $to, bool $usedRecovery): void
+{
+  try {
+    if (!function_exists('api_security_send_mail') || filter_var($to, FILTER_VALIDATE_EMAIL) === false || intrusion_site() === 'local') {
+      return;
+    }
+    $host = isset($_SERVER['HTTP_HOST']) && is_string($_SERVER['HTTP_HOST']) ? intrusion_clip($_SERVER['HTTP_HOST'], 80) : 'sajten';
+    $country = isset($_SERVER['GEOIP_COUNTRY_CODE']) && is_string($_SERVER['GEOIP_COUNTRY_CODE'])
+      && preg_match('/^[A-Za-z]{2}$/', $_SERVER['GEOIP_COUNTRY_CODE']) === 1 ? strtoupper($_SERVER['GEOIP_COUNTRY_CODE']) : 'okänt';
+    $when = (new DateTimeImmutable('now', new DateTimeZone('Europe/Stockholm')))->format('Y-m-d H:i');
+    $body = "Någon loggade just in i Studio på {$host} från en adress som inte har använts förut.\n\n"
+      . "Tid: {$when}\n"
+      . 'IP-adress: ' . (intrusion_client_ip() ?: 'okänd') . "\n"
+      . "Land: {$country}\n"
+      . 'Webbläsare: ' . intrusion_clip((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 200) . "\n"
+      . ($usedRecovery ? "Inloggningen gjordes med en återställningskod.\n" : '')
+      . "\nVar det du behöver du inte göra något.\n"
+      . "Var det inte du: byt lösenordet till Studio direkt och skapa en ny 2FA-nyckel.\n";
+    api_security_send_mail($to, 'Ny inloggning i Studio från en ny adress', $body);
+  } catch (Throwable $error) {
+    // Larmet får aldrig stoppa inloggningen.
+  }
+}
+
+/**
+ * Filkontrollen körs högst en gång per dygn, efter att sidan har skickats.
+ * Kostnad övriga sidvisningar: en filemtime. Se api/integrity_lib.php.
+ */
+function intrusion_daily_tick(): void
+{
+  try {
+    if (PHP_SAPI === 'cli' || intrusion_site() === 'local') {
+      return;
+    }
+    $stamp = intrusion_state_dir() . '/file-check.stamp';
+    $mtime = @filemtime($stamp);
+    if ($mtime !== false && time() - $mtime < INTRUSION_FILE_CHECK_INTERVAL_SECONDS) {
+      return;
+    }
+    intrusion_state_dir(true);
+    $previous = $mtime !== false ? trim((string) @file_get_contents($stamp)) : '';
+    if (@file_put_contents($stamp, $previous, LOCK_EX) === false) {
+      return; // går inte att skriva: försök inte igen vid varje sidvisning
+    }
+    require_once __DIR__ . '/bootstrap.php'; // mejlfunktionerna, laddas innan sidan skrivs
+    register_shutdown_function(static function () use ($stamp, $previous): void {
+      try {
+        if (function_exists('fastcgi_finish_request')) {
+          fastcgi_finish_request();
+        } elseif (function_exists('litespeed_finish_request')) {
+          litespeed_finish_request();
+        }
+        require_once __DIR__ . '/integrity_lib.php';
+        integrity_daily_check($stamp, $previous);
+      } catch (Throwable $error) {
+        // tyst
+      }
+    });
+  } catch (Throwable $error) {
+    // tyst
+  }
+}
+
 /**
  * Loggar en händelse. $options: status (int), path (string), pdo (PDO),
  * method (string), ip (string), userAgent (string), at (DateTimeImmutable, för test).
@@ -335,10 +645,16 @@ function intrusion_log(string $category, string $detail = '', array $options = [
       $write();
     }
 
+    if ($counts) {
+      intrusion_maybe_ban($pdo, $site, $ip, $country, $category, $detail, $createdAt);
+    }
+
     if (random_int(1, 200) === 1) {
       $cutoffDay = (new DateTimeImmutable($day))->modify('-' . INTRUSION_RETENTION_DAYS . ' days')->format('Y-m-d');
       $pdo->prepare('DELETE FROM security_events WHERE day < :day')->execute([':day' => $cutoffDay]);
       $pdo->prepare('DELETE FROM security_ip_counts WHERE day < :day')->execute([':day' => $cutoffDay]);
+      intrusion_with_ban_schema($pdo, static fn (): bool => $pdo->prepare('DELETE FROM security_ip_bans WHERE banned_until < :cutoff')
+        ->execute([':cutoff' => $cutoffDay . ' 00:00:00']));
     }
   } catch (Throwable $error) {
     // Loggningen får aldrig påverka svaret.
@@ -346,8 +662,8 @@ function intrusion_log(string $category, string $detail = '', array $options = [
 }
 
 /**
- * Riktiga sidor: logga (men släpp igenom) adresser med injektionsmönster
- * eller WordPress-uppräkning. Anropas från seo.php.
+ * Riktiga sidor och API-anrop: adresser med injektionsmönster eller
+ * WordPress-uppräkning loggas och får 403. Anropas från seo.php och bootstrap.php.
  */
 function intrusion_inspect_request(): void
 {
@@ -357,16 +673,19 @@ function intrusion_inspect_request(): void
       return; // vanligaste fallet: ren adress, inget att titta på
     }
     $injection = intrusion_match_injection($uri);
+    $query = strtolower((string) (parse_url($uri, PHP_URL_QUERY) ?? ''));
     if ($injection !== null) {
-      intrusion_log('injection', $injection, ['status' => 200]);
+      intrusion_log('injection', $injection, ['status' => 403]);
+    } elseif (strpos($query, 'rest_route=') !== false || preg_match('#(^|&)author=\d#', $query) === 1) {
+      intrusion_log('wordpress', 'Användaruppräkning', ['status' => 403]);
+    } else {
       return;
     }
-    $query = strtolower((string) (parse_url($uri, PHP_URL_QUERY) ?? ''));
-    if (strpos($query, 'rest_route=') !== false || preg_match('#(^|&)author=\d#', $query) === 1) {
-      intrusion_log('wordpress', 'Användaruppräkning', ['status' => 200]);
-    }
   } catch (Throwable $error) {
-    // tyst
+    return; // kunde inte bedöma adressen: släpp igenom
+  }
+  if (PHP_SAPI !== 'cli') {
+    intrusion_deny();
   }
 }
 
@@ -392,6 +711,8 @@ function intrusion_stats(PDO $pdo, string $site, int $days): array
     'topIps' => [],
     'recent' => [],
     'logins' => [],
+    'bans' => [],
+    'banRule' => ['attempts' => INTRUSION_BAN_THRESHOLD, 'hours' => (int) (INTRUSION_BAN_SECONDS / 3600), 'repeatDays' => (int) (INTRUSION_BAN_REPEAT_SECONDS / 86400)],
     'wrongSecondFactor' => 0
   ];
 
@@ -494,16 +815,48 @@ function intrusion_stats(PDO $pdo, string $site, int $days): array
   ], $stmt->fetchAll());
 
   $stmt = $pdo->prepare(
-    "SELECT created_at, ip, country, user_agent FROM security_events
-     WHERE site = :site AND category = 'login_ok' ORDER BY id DESC LIMIT 5"
+    "SELECT e.created_at, e.ip, e.country, e.user_agent,
+       (SELECT COUNT(*) FROM security_events p WHERE p.category = 'login_ok' AND p.ip = e.ip AND p.id < e.id) AS earlier
+     FROM security_events e
+     WHERE e.site = :site AND e.category = 'login_ok' ORDER BY e.id DESC LIMIT 5"
   );
   $stmt->execute([':site' => $site]);
   $logins = array_map(static fn (array $row): array => [
     'at' => str_replace(' ', 'T', (string) $row['created_at']) . 'Z',
     'ip' => (string) $row['ip'],
     'country' => $row['country'] !== null ? (string) $row['country'] : '',
-    'userAgent' => (string) $row['user_agent']
+    'userAgent' => (string) $row['user_agent'],
+    'firstFromAddress' => (int) $row['earlier'] === 0
   ], $stmt->fetchAll());
+
+  // Spärrade adresser. Saknas spärrfilen (t.ex. efter en utläggning) skrivs den om.
+  $bans = [];
+  try {
+    $stmt = $pdo->prepare(
+      'SELECT ip, country, reason, hits, times, banned_at, banned_until FROM security_ip_bans
+       WHERE site = :site AND banned_until > :now ORDER BY banned_at DESC LIMIT 30'
+    );
+    $stmt->execute([':site' => $site, ':now' => gmdate('Y-m-d H:i:s')]);
+    foreach ($stmt->fetchAll() as $row) {
+      $until = (int) strtotime((string) $row['banned_until'] . ' UTC');
+      if ($site === intrusion_site() && intrusion_ban_remaining((string) $row['ip']) === 0 && $until > time()) {
+        intrusion_ban_write_file((string) $row['ip'], $until);
+      }
+      $bans[] = [
+        'ip' => (string) $row['ip'],
+        'country' => $row['country'] !== null ? (string) $row['country'] : '',
+        'reason' => (string) $row['reason'],
+        'hits' => (int) $row['hits'],
+        'times' => (int) $row['times'],
+        'at' => str_replace(' ', 'T', (string) $row['banned_at']) . 'Z',
+        'until' => str_replace(' ', 'T', (string) $row['banned_until']) . 'Z'
+      ];
+    }
+  } catch (PDOException $error) {
+    if ($error->getCode() !== '42S02') {
+      throw $error;
+    }
+  }
 
   return [
     'days' => $days,
@@ -524,6 +877,8 @@ function intrusion_stats(PDO $pdo, string $site, int $days): array
     'topIps' => $topIps,
     'recent' => $recent,
     'logins' => $logins,
+    'bans' => $bans,
+    'banRule' => ['attempts' => INTRUSION_BAN_THRESHOLD, 'hours' => (int) (INTRUSION_BAN_SECONDS / 3600), 'repeatDays' => (int) (INTRUSION_BAN_REPEAT_SECONDS / 86400)],
     'wrongSecondFactor' => $wrongSecondFactor
   ];
 }

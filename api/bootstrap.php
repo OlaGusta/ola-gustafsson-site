@@ -322,3 +322,7 @@ function api_now_iso_utc(): string
 
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/intrusion_lib.php';
+
+// Spärrade adresser och anrop med injektionsmönster i adressen får 403.
+intrusion_enforce_ban();
+intrusion_inspect_request();

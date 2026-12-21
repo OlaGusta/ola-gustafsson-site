@@ -2544,6 +2544,75 @@ body[data-page='studio'] main {
   min-width: 2.2rem;
 }
 
+/* Rader med knapp (Spärra, Häv) och fillistan. */
+.studio-page .security-row-action {
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+}
+
+.studio-page .security-row-ban {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+
+.studio-page .security-row-file {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.studio-page .security-row-reason,
+.studio-page .security-file-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studio-page .security-file {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.studio-page .security-file-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--color-ink);
+}
+
+.studio-page .security-tag {
+  flex: none;
+  padding: 0 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--studio-gold) 45%, transparent);
+  border-radius: 999px;
+  color: var(--color-ink);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.studio-page .security-row-button {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--studio-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.studio-page .security-row-button:hover,
+.studio-page .security-row-button:focus-visible {
+  border-color: var(--studio-gold);
+  background: color-mix(in srgb, var(--studio-gold) 8%, transparent);
+}
+
+.studio-page .security-files-status {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-ink);
+}
+
 /* Loggen fyller blockets höjd (som styrs av grannkolumnen) och rullar inom den. */
 .studio-page .security-block-fill {
   display: flex;
@@ -2647,6 +2716,15 @@ body[data-page='studio'] main {
 
   .studio-page .security-row > :nth-child(2) {
     display: none;
+  }
+
+  .studio-page .security-row-action,
+  .studio-page .security-row-ban {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .studio-page .security-row-file > :nth-child(2) {
+    display: inline;
   }
 }
 

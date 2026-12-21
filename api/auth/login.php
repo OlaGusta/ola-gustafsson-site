@@ -70,7 +70,12 @@ if (!$passwordValid || !$factorValid) {
 api_security_rate_limit_clear($pdo, 'login', $ipKey);
 api_security_rate_limit_clear($pdo, 'login', $emailKey);
 api_security_login($pdo, $admin);
+// Ny adress: mejl till admin. Kontrollen görs före loggningen av den här inloggningen.
+$knownAddress = intrusion_login_address_known($pdo, api_security_client_ip());
 intrusion_log('login_ok', $usedRecovery ? 'Inloggad med återställningskod' : 'Inloggad', ['status' => 200, 'pdo' => $pdo]);
+if (!$knownAddress) {
+  intrusion_notify_new_login((string) ($admin['email'] ?? ''), $usedRecovery);
+}
 
 api_respond_json(200, [
   'ok' => true,

@@ -4,8 +4,11 @@ declare(strict_types=1);
 require_once __DIR__ . '/portfolio_core.php';
 require_once __DIR__ . '/api/intrusion_lib.php';
 
-// Injektionsmönster i adressen till en riktig sida loggas till Studio (släpps igenom).
+// Spärrade adresser och adresser med injektionsmönster får 403 (loggas till Studio).
+// Filkontrollen körs högst en gång per dygn, efter att sidan har skickats.
+intrusion_enforce_ban();
 intrusion_inspect_request();
+intrusion_daily_tick();
 
 function seo_normalize_lang(?string $lang): string
 {

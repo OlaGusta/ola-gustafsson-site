@@ -3491,6 +3491,13 @@ const securityNode = (tag, className, text, title) => {
   return node;
 };
 
+const securityButton = (label, title, onClick) => {
+  const button = securityNode('button', 'security-row-button', label, title);
+  button.type = 'button';
+  button.addEventListener('click', onClick);
+  return button;
+};
+
 const securityRegionNames = (() => {
   try {
     return new Intl.DisplayNames(['sv'], { type: 'region' });
@@ -3817,14 +3824,26 @@ const renderSecurityPanel = () => {
     }),
     'Inget loggat än.'
   );
+  const bans = Array.isArray(data.bans) ? data.bans : [];
+  const bannedIps = new Set(bans.map((row) => row.ip));
+  const loginIps = new Set(logins.map((row) => row.ip));
   fillSecurityList(
     'security-top-ips',
     (Array.isArray(data.topIps) ? data.topIps : []).map((row) => {
-      const item = securityNode('li', 'security-row');
+      const item = securityNode('li', 'security-row security-row-action');
+      // Adresser som du själv har loggat in från går inte att spärra.
+      const action = bannedIps.has(row.ip)
+        ? securityNode('span', 'security-muted', 'spärrad')
+        : loginIps.has(row.ip)
+          ? securityNode('span', 'security-muted', 'din adress')
+          : securityButton('Spärra', `Spärra ${row.ip} i en vecka`, () => {
+              runSecurityAction({ action: 'ban', ip: row.ip }, `${row.ip} är spärrad i en vecka.`);
+            });
       item.append(
         securityOrigin(row, true),
         securityNode('span', 'security-muted security-row-time', `senast ${formatSecurityTime(row.lastSeen)}`),
-        securityNode('span', 'security-row-count', formatNumber(row.hits))
+        securityNode('span', 'security-row-count', formatNumber(row.hits)),
+        action
       );
       return item;
     }),
@@ -3834,8 +3853,12 @@ const renderSecurityPanel = () => {
     'security-logins',
     logins.map((row) => {
       const item = securityNode('li', 'security-row');
+      const origin = securityOrigin(row, true);
+      if (row.firstFromAddress) {
+        origin.appendChild(securityNode('span', 'security-tag', 'ny adress', 'Första inloggningen från den här adressen'));
+      }
       item.append(
-        securityOrigin(row, true),
+        origin,
         securityNode('span', 'security-muted', securityBrowserName(row.userAgent), row.userAgent),
         securityNode('span', 'security-muted security-row-time', formatSecurityTime(row.at))
       );
@@ -3843,6 +3866,79 @@ const renderSecurityPanel = () => {
     }),
     'Ingen inloggning loggad än.'
   );
+
+  const rule = data.banRule || null;
+  setText('security-bans-note', rule ? `${rule.attempts} försök på ett dygn ger ${rule.hours} timmars spärr` : '');
+  fillSecurityList(
+    'security-bans',
+    bans.map((row) => {
+      const item = securityNode('li', 'security-row security-row-ban');
+      const reason = row.times > 1 ? `${row.reason} · spärrad ${row.times} gånger` : row.reason;
+      item.append(
+        securityOrigin(row, true),
+        securityNode('span', 'security-muted security-row-reason', reason, reason),
+        securityNode('span', 'security-muted security-row-time', `till ${formatSecurityTime(row.until)}`),
+        securityButton('Häv', `Häv spärren för ${row.ip}`, () => {
+          runSecurityAction({ action: 'unban', ip: row.ip }, `Spärren för ${row.ip} är hävd.`);
+        })
+      );
+      return item;
+    }),
+    'Inga adresser är spärrade just nu.'
+  );
+
+  const files = data.files || null;
+  const approve = document.getElementById('security-files-approve');
+  const kindLabels = { added: 'ny', changed: 'ändrad', removed: 'borttagen' };
+  let filesText = 'Filkontrollen kunde inte köras.';
+  if (files && !files.hasBaseline) {
+    filesText = `Inget godkänt läge än. ${formatNumber(files.fileCount)} kodfiler hittade.`;
+  } else if (files && files.changeCount === 0) {
+    filesText = `Alla ${formatNumber(files.fileCount)} kodfiler är oförändrade sedan ${formatSecurityTime(files.approvedAt)}.`;
+  } else if (files) {
+    filesText = `${formatNumber(files.changeCount)} av ${formatNumber(files.fileCount)} kodfiler skiljer sig från läget som godkändes ${formatSecurityTime(files.approvedAt)}.`;
+  }
+  setText('security-files-status', filesText);
+  if (approve) {
+    approve.hidden = !files || (files.hasBaseline && files.changeCount === 0);
+  }
+  const fileRows = files && Array.isArray(files.changes) ? files.changes : [];
+  const fileList = document.getElementById('security-files');
+  if (fileList) {
+    fileList.replaceChildren(
+      ...fileRows.map((row) => {
+        const item = securityNode('li', 'security-row security-row-file');
+        const file = securityNode('span', 'security-file', undefined, row.path);
+        file.append(
+          securityNode('span', 'security-tag', kindLabels[row.kind] || row.kind),
+          securityNode('span', 'security-file-path', row.path)
+        );
+        item.append(file, securityNode('span', 'security-muted security-row-time', row.modifiedAt ? formatSecurityTime(row.modifiedAt) : ''));
+        return item;
+      })
+    );
+    if (files && files.changeCount > fileRows.length) {
+      fileList.appendChild(securityNode('li', 'security-empty', `… och ${formatNumber(files.changeCount - fileRows.length)} till.`));
+    }
+  }
+};
+
+// Spärra, häv spärr och godkänn filer går samma väg som hämtningen och svarar med ny statistik.
+const runSecurityAction = async (body, doneText) => {
+  setSecurityPanelStatus('Sparar...', 'info');
+  try {
+    const response = await apiJson('api/security-log.php', {
+      method: 'POST',
+      withCsrf: isSecureAuthStudio(),
+      body: { days: securityPanel.days, ...body }
+    });
+    securityPanel.data = response;
+    renderSecurityPanel();
+    setSecurityPanelStatus(doneText, 'success');
+  } catch (error) {
+    const message = error instanceof Error && error.message ? error.message : 'Det gick inte att spara.';
+    setSecurityPanelStatus(message, 'error');
+  }
 };
 
 const fetchSecurityPanel = async () => {
@@ -3885,6 +3981,12 @@ const initSecurityPanel = () => {
   refresh.addEventListener('click', () => {
     fetchSecurityPanel();
   });
+  const approve = document.getElementById('security-files-approve');
+  if (approve) {
+    approve.addEventListener('click', () => {
+      runSecurityAction({ action: 'approve-files' }, 'Filernas nuläge är godkänt.');
+    });
+  }
   select.addEventListener('change', () => {
     securityPanel.days = numberOrFallback(select.value, 28);
     fetchSecurityPanel();
