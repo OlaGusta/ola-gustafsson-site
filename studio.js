@@ -3477,22 +3477,63 @@ const securityBrowserName = (userAgent) => {
   return system ? `${browser}, ${system}` : browser;
 };
 
-const securityListItem = (parts) => {
-  const item = document.createElement('li');
-  item.className = 'security-item';
-  parts.forEach(([className, text, title]) => {
-    if (text === '' || text === null || text === undefined) {
-      return;
-    }
-    const span = document.createElement('span');
-    span.className = className;
-    span.textContent = String(text);
-    if (title) {
-      span.title = String(title);
-    }
-    item.appendChild(span);
-  });
-  return item;
+const securityNode = (tag, className, text, title) => {
+  const node = document.createElement(tag);
+  if (className) {
+    node.className = className;
+  }
+  if (text !== undefined && text !== null) {
+    node.textContent = String(text);
+  }
+  if (title) {
+    node.title = String(title);
+  }
+  return node;
+};
+
+const securityRegionNames = (() => {
+  try {
+    return new Intl.DisplayNames(['sv'], { type: 'region' });
+  } catch (error) {
+    return null;
+  }
+})();
+
+const securityCountryName = (code) => {
+  const value = String(code || '').toUpperCase();
+  if (!/^[A-Z]{2}$/.test(value)) {
+    return 'Okänt land';
+  }
+  try {
+    return (securityRegionNames && securityRegionNames.of(value)) || value;
+  } catch (error) {
+    return value;
+  }
+};
+
+// Flaggan byggs av landskodens två bokstäver. System utan flaggor visar bokstäverna.
+const securityFlag = (code) => {
+  const value = String(code || '').toUpperCase();
+  if (!/^[A-Z]{2}$/.test(value)) {
+    return '';
+  }
+  return String.fromCodePoint(...[...value].map((letter) => 0x1f1e6 + letter.charCodeAt(0) - 65));
+};
+
+// Flagga + IP-adress. Landets namn ligger i title och kan visas intill.
+const securityOrigin = (row, withName = false) => {
+  const wrap = securityNode('span', 'security-origin', undefined, securityCountryName(row.country));
+  const flag = securityFlag(row.country);
+  if (flag) {
+    const flagNode = securityNode('span', 'security-flag', flag);
+    flagNode.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(flagNode);
+  }
+  wrap.appendChild(securityNode('span', 'security-ip', row.ip));
+  if (withName) {
+    wrap.appendChild(securityNode('span', 'security-muted', securityCountryName(row.country)));
+  }
+  return wrap;
 };
 
 const fillSecurityList = (id, rows, emptyText) => {
@@ -3502,17 +3543,46 @@ const fillSecurityList = (id, rows, emptyText) => {
   }
   list.replaceChildren();
   if (rows.length === 0) {
-    list.appendChild(securityListItem([['security-item-muted', emptyText]]));
+    list.appendChild(securityNode('li', 'security-empty', emptyText));
     return;
   }
   rows.forEach((row) => list.appendChild(row));
 };
 
+const securityBarRow = (labelNodes, hits, top, total, title) => {
+  const item = securityNode('li', 'security-bar-row', undefined, title);
+  const label = securityNode('span', 'security-bar-label');
+  labelNodes.forEach((node) => label.appendChild(node));
+  const value = securityNode('span', 'security-bar-value', formatNumber(hits));
+  const share = securityNode('span', 'security-bar-share', total > 0 ? `${Math.round((hits / total) * 100)} %` : '');
+  const track = securityNode('span', 'security-bar-track');
+  const fill = securityNode('span', 'security-bar-fill');
+  fill.style.width = `${Math.max(2, (hits / top) * 100).toFixed(1)}%`;
+  track.appendChild(fill);
+  item.append(label, share, value, track);
+  return item;
+};
+
+const securityTrendState = { trend: [], width: 0, observer: null };
+
 const renderSecurityTrend = (trend) => {
   const svg = document.getElementById('security-trend-chart');
-  if (!svg) {
+  const wrap = document.getElementById('security-trend');
+  const tip = document.getElementById('security-trend-tip');
+  if (!svg || !wrap) {
     return;
   }
+  securityTrendState.trend = trend;
+  if (!securityTrendState.observer && typeof ResizeObserver === 'function') {
+    securityTrendState.observer = new ResizeObserver(() => {
+      const width = Math.round(wrap.clientWidth);
+      if (width > 0 && width !== securityTrendState.width) {
+        renderSecurityTrend(securityTrendState.trend);
+      }
+    });
+    securityTrendState.observer.observe(wrap);
+  }
+
   const ns = 'http://www.w3.org/2000/svg';
   const make = (name, attrs, text) => {
     const node = document.createElementNS(ns, name);
@@ -3522,35 +3592,118 @@ const renderSecurityTrend = (trend) => {
     }
     return node;
   };
+
+  // Ritas i verkliga pixlar så att texten håller sin storlek oavsett bredd.
+  const width = Math.max(280, Math.round(wrap.clientWidth) || 640);
+  const height = 236;
+  securityTrendState.width = Math.round(wrap.clientWidth);
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  svg.setAttribute('width', width);
+  svg.setAttribute('height', height);
   svg.replaceChildren();
-  const left = 44;
-  const right = 628;
-  const top = 16;
-  const bottom = 184;
-  const max = Math.max(1, ...trend.map((point) => point.hits));
-  const niceMax = max <= 5 ? 5 : Math.ceil(max / 10 ** Math.floor(Math.log10(max))) * 10 ** Math.floor(Math.log10(max));
-  [0, 0.5, 1].forEach((share) => {
-    const y = bottom - (bottom - top) * share;
-    svg.appendChild(make('line', { x1: left, x2: right, y1: y, y2: y, class: 'security-trend-grid' }));
-    svg.appendChild(make('text', { x: left - 8, y: y + 4, 'text-anchor': 'end', class: 'security-trend-label' }, formatNumber(Math.round(niceMax * share))));
+  if (tip) {
+    tip.hidden = true;
+  }
+
+  const max = Math.max(0, ...trend.map((point) => point.hits));
+  // Skalsteg 1, 2 eller 5 gånger en tiopotens, högst tre steg upp till toppen.
+  let step = 1;
+  for (let power = 1; Math.ceil(max / step) > 3; power *= 10) {
+    step = [1, 2, 5, 10].map((unit) => unit * power).find((value) => Math.ceil(max / value) <= 3) || 10 * power;
+  }
+  const ticks = Math.max(1, Math.ceil(max / step));
+  const niceMax = step * ticks;
+  const left = 12 + String(formatNumber(niceMax)).length * 7;
+  const right = width - 6;
+  const top = 22;
+  const bottom = height - 28;
+
+  Array.from({ length: ticks + 1 }, (unused, tick) => tick).forEach((tick) => {
+    const y = bottom - ((bottom - top) * tick) / ticks;
+    svg.appendChild(make('line', { x1: left, x2: right, y1: y, y2: y, class: tick === 0 ? 'security-trend-base' : 'security-trend-grid' }));
+    svg.appendChild(make('text', { x: left - 8, y: y + 4, 'text-anchor': 'end', class: 'security-trend-label' }, formatNumber(step * tick)));
   });
+
+  const table = document.querySelector('#security-trend-table tbody');
+  if (table) {
+    table.replaceChildren(
+      ...trend.map((point) => {
+        const tr = document.createElement('tr');
+        tr.append(securityNode('td', '', formatSecurityDay(point.day)), securityNode('td', '', formatNumber(point.hits)));
+        return tr;
+      })
+    );
+  }
   if (trend.length === 0) {
     return;
   }
+
   const slot = (right - left) / trend.length;
-  const barWidth = Math.max(2, Math.min(26, slot - 2));
+  const barWidth = Math.max(3, Math.min(24, slot * 0.66));
+  const peakIndex = max > 0 ? trend.findIndex((point) => point.hits === max) : -1;
+  const bars = [];
   trend.forEach((point, index) => {
-    const height = point.hits > 0 ? Math.max(2, ((bottom - top) * point.hits) / niceMax) : 0;
-    const x = left + slot * index + (slot - barWidth) / 2;
-    const bar = make('rect', { x: x.toFixed(1), y: (bottom - height).toFixed(1), width: barWidth.toFixed(1), height: height.toFixed(1), rx: 1.5, class: 'security-trend-bar' });
-    bar.appendChild(make('title', {}, `${formatSecurityDay(point.day)}: ${formatNumber(point.hits)} försök`));
-    svg.appendChild(bar);
+    const center = left + slot * index + slot / 2;
+    const x = center - barWidth / 2;
+    if (point.hits > 0) {
+      const barHeight = Math.max(3, ((bottom - top) * point.hits) / niceMax);
+      const radius = Math.min(4, barWidth / 2, barHeight);
+      const y = bottom - barHeight;
+      // Rundad topp, rak mot baslinjen.
+      const path = `M${x.toFixed(1)},${bottom} V${(y + radius).toFixed(1)} Q${x.toFixed(1)},${y.toFixed(1)} ${(x + radius).toFixed(1)},${y.toFixed(1)} H${(x + barWidth - radius).toFixed(1)} Q${(x + barWidth).toFixed(1)},${y.toFixed(1)} ${(x + barWidth).toFixed(1)},${(y + radius).toFixed(1)} V${bottom} Z`;
+      const bar = make('path', { d: path, class: 'security-trend-bar' });
+      svg.appendChild(bar);
+      bars[index] = bar;
+      if (index === peakIndex) {
+        svg.appendChild(make('text', { x: center.toFixed(1), y: (y - 6).toFixed(1), 'text-anchor': 'middle', class: 'security-trend-peak' }, formatNumber(point.hits)));
+      }
+    }
   });
-  const ticks = trend.length <= 7 ? trend.map((point, index) => index) : [0, Math.floor((trend.length - 1) / 2), trend.length - 1];
-  ticks.forEach((index) => {
-    const anchor = trend.length > 7 && index === 0 ? 'start' : trend.length > 7 && index === trend.length - 1 ? 'end' : 'middle';
-    const x = anchor === 'start' ? left : anchor === 'end' ? right : left + slot * index + slot / 2;
-    svg.appendChild(make('text', { x: x.toFixed(1), y: bottom + 20, 'text-anchor': anchor, class: 'security-trend-label' }, formatSecurityDay(trend[index].day)));
+
+  // Datum under axeln: varje dag för en vecka, annars glesare och räknat bakåt från i dag.
+  const every = trend.length <= 7 ? 1 : trend.length <= 28 ? 7 : 30;
+  trend.forEach((point, index) => {
+    if ((trend.length - 1 - index) % every !== 0) {
+      return;
+    }
+    const center = left + slot * index + slot / 2;
+    const atEnd = center + 22 > right;
+    const atStart = center - 22 < left;
+    svg.appendChild(
+      make(
+        'text',
+        { x: (atEnd ? right : atStart ? left : center).toFixed(1), y: bottom + 18, 'text-anchor': atEnd ? 'end' : atStart ? 'start' : 'middle', class: 'security-trend-label' },
+        formatSecurityDay(point.day)
+      )
+    );
+  });
+
+  // Hovring: hela dagens kolumn är träffyta, inte bara stapeln.
+  trend.forEach((point, index) => {
+    const hit = make('rect', { x: (left + slot * index).toFixed(1), y: top - 10, width: slot.toFixed(1), height: bottom - top + 10, class: 'security-trend-hit' });
+    hit.addEventListener('pointerenter', () => {
+      bars.forEach((bar, barIndex) => bar && bar.classList.toggle('is-dim', barIndex !== index));
+      if (!tip) {
+        return;
+      }
+      tip.replaceChildren(
+        securityNode('strong', '', `${formatNumber(point.hits)} försök`),
+        securityNode('span', '', formatSecurityDay(point.day))
+      );
+      tip.hidden = false;
+      const center = left + slot * index + slot / 2;
+      const half = tip.offsetWidth / 2;
+      tip.style.left = `${Math.min(width - half - 4, Math.max(half + 4, center))}px`;
+      const barTop = point.hits > 0 ? bottom - Math.max(3, ((bottom - top) * point.hits) / niceMax) : bottom;
+      tip.style.top = `${Math.max(0, barTop - 10)}px`;
+    });
+    hit.addEventListener('pointerleave', () => {
+      bars.forEach((bar) => bar && bar.classList.remove('is-dim'));
+      if (tip) {
+        tip.hidden = true;
+      }
+    });
+    svg.appendChild(hit);
   });
 };
 
@@ -3563,7 +3716,10 @@ const renderSecurityPanel = () => {
       node.textContent = text;
     }
   };
-  setText('security-kpi-total', formatNumber(summary.total || 0));
+  const total = summary.total || 0;
+  const trend = Array.isArray(data.trend) ? data.trend : [];
+  const logins = Array.isArray(data.logins) ? data.logins : [];
+  setText('security-kpi-total', formatNumber(total));
   setText('security-kpi-ips', formatNumber(summary.uniqueIps || 0));
   setText('security-kpi-logins', formatNumber(summary.loginAttempts || 0));
   setText('security-kpi-today', formatNumber(summary.today || 0));
@@ -3580,76 +3736,111 @@ const renderSecurityPanel = () => {
   } else if (previousStart && firstDay > previousStart) {
     deltaText = `Loggas sedan ${formatSecurityDay(data.firstDay)}`;
   } else if ((summary.previousTotal || 0) > 0) {
-    const change = Math.round((((summary.total || 0) - summary.previousTotal) / summary.previousTotal) * 100);
+    const change = Math.round(((total - summary.previousTotal) / summary.previousTotal) * 100);
     deltaText = `${change > 0 ? '+' : ''}${change} % mot perioden före`;
   } else {
     deltaText = 'Inga försök perioden före';
   }
   setText('security-kpi-total-delta', deltaText);
 
-  renderSecurityTrend(Array.isArray(data.trend) ? data.trend : []);
+  const countryCount = summary.countries || 0;
+  setText('security-kpi-ips-sub', countryCount === 0 ? '' : countryCount === 1 ? 'från 1 land' : `från ${formatNumber(countryCount)} länder`);
+
+  const wrongSecondFactor = Number(data.wrongSecondFactor || 0);
+  setText(
+    'security-kpi-logins-sub',
+    wrongSecondFactor > 0
+      ? `${formatNumber(wrongSecondFactor)} med rätt lösenord, fel kod`
+      : logins.length > 0
+        ? `Senaste inloggning ${formatSecurityTime(logins[0].at)}`
+        : ''
+  );
+
+  // Snittet räknas på de dagar i perioden som loggen faktiskt täcker.
+  const loggedDays = data.firstDay ? trend.filter((point) => point.day >= data.firstDay).length : 0;
+  let averageText = '';
+  if (loggedDays > 1) {
+    const average = total / loggedDays;
+    averageText = `Snitt ${average >= 10 ? formatNumber(Math.round(average)) : average.toFixed(1).replace('.', ',')} per dag`;
+  }
+  setText('security-kpi-today-sub', averageText);
+
+  renderSecurityTrend(trend);
+  const peak = trend.reduce((best, point) => (point.hits > (best ? best.hits : 0) ? point : best), null);
+  setText('security-trend-note', peak && loggedDays > 1 ? `Flest: ${formatNumber(peak.hits)} den ${formatSecurityDay(peak.day)}` : '');
 
   const categories = Array.isArray(data.categories) ? data.categories : [];
-  const categoryList = document.getElementById('security-categories');
-  if (categoryList) {
-    categoryList.replaceChildren();
-    const top = Math.max(1, ...categories.map((row) => row.hits));
-    if (categories.length === 0) {
-      categoryList.appendChild(securityListItem([['security-item-muted', 'Inga försök under perioden.']]));
-    }
-    categories.forEach((row) => {
-      const item = document.createElement('li');
-      item.className = 'security-bar-row';
-      const label = document.createElement('span');
-      label.className = 'security-bar-label';
-      label.textContent = row.label;
-      const value = document.createElement('span');
-      value.className = 'security-bar-value';
-      value.textContent = formatNumber(row.hits);
-      const track = document.createElement('span');
-      track.className = 'security-bar-track';
-      const fill = document.createElement('span');
-      fill.className = 'security-bar-fill';
-      fill.style.width = `${Math.max(2, (row.hits / top) * 100).toFixed(1)}%`;
-      track.appendChild(fill);
-      item.append(label, value, track);
-      categoryList.appendChild(item);
-    });
-  }
+  const categoryTop = Math.max(1, ...categories.map((row) => row.hits));
+  fillSecurityList(
+    'security-categories',
+    categories.map((row) => securityBarRow([securityNode('span', '', row.label)], row.hits, categoryTop, total)),
+    'Inga försök under perioden.'
+  );
 
-  const place = (row) => (row.country ? `${row.ip} (${row.country})` : row.ip);
+  const countries = Array.isArray(data.countries) ? data.countries : [];
+  const countryTop = Math.max(1, ...countries.map((row) => row.hits));
+  fillSecurityList(
+    'security-countries',
+    countries.map((row) => {
+      const label = [];
+      const flag = securityFlag(row.country);
+      if (flag) {
+        const flagNode = securityNode('span', 'security-flag', flag);
+        flagNode.setAttribute('aria-hidden', 'true');
+        label.push(flagNode);
+      }
+      label.push(securityNode('span', '', securityCountryName(row.country)));
+      label.push(securityNode('span', 'security-muted', row.ips === 1 ? '1 adress' : `${formatNumber(row.ips)} adresser`));
+      return securityBarRow(label, row.hits, countryTop, total);
+    }),
+    'Inga försök under perioden.'
+  );
+
   fillSecurityList(
     'security-recent',
-    (Array.isArray(data.recent) ? data.recent : []).map((row) =>
-      securityListItem([
-        ['security-item-time', formatSecurityTime(row.at)],
-        ['security-item-main', row.detail ? `${row.label}: ${row.detail}` : row.label],
-        ['security-item-path', `${row.method} ${row.path}`.trim(), row.path],
-        ['security-item-muted', `${place(row)} · ${securityBrowserName(row.userAgent)}`, row.userAgent]
-      ])
-    ),
+    (Array.isArray(data.recent) ? data.recent : []).map((row) => {
+      const item = securityNode('li', 'security-log-row');
+      const what = securityNode('span', 'security-log-what', undefined, row.detail ? `${row.label}: ${row.detail}` : row.label);
+      what.appendChild(securityNode('span', 'security-log-label', row.label));
+      if (row.detail) {
+        what.appendChild(securityNode('span', 'security-muted', row.detail));
+      }
+      const from = securityNode('span', 'security-log-from', undefined, `${securityCountryName(row.country)} · ${row.userAgent || 'okänd klient'}`);
+      from.append(securityOrigin(row), securityNode('span', 'security-muted', securityBrowserName(row.userAgent), row.userAgent));
+      item.append(
+        securityNode('span', 'security-log-time', formatSecurityTime(row.at)),
+        what,
+        securityNode('span', 'security-log-path', `${row.method} ${row.path}`.trim(), row.path),
+        from
+      );
+      return item;
+    }),
     'Inget loggat än.'
   );
   fillSecurityList(
     'security-top-ips',
-    (Array.isArray(data.topIps) ? data.topIps : []).map((row) =>
-      securityListItem([
-        ['security-item-main', place(row)],
-        ['security-item-count', `${formatNumber(row.hits)} försök`],
-        ['security-item-muted', `senast ${formatSecurityTime(row.lastSeen)}`]
-      ])
-    ),
+    (Array.isArray(data.topIps) ? data.topIps : []).map((row) => {
+      const item = securityNode('li', 'security-row');
+      item.append(
+        securityOrigin(row, true),
+        securityNode('span', 'security-muted security-row-time', `senast ${formatSecurityTime(row.lastSeen)}`),
+        securityNode('span', 'security-row-count', formatNumber(row.hits))
+      );
+      return item;
+    }),
     'Inga försök under perioden.'
   );
   fillSecurityList(
     'security-logins',
-    (Array.isArray(data.logins) ? data.logins : []).map((row) =>
-      securityListItem([
-        ['security-item-time', formatSecurityTime(row.at)],
-        ['security-item-main', place(row)],
-        ['security-item-muted', securityBrowserName(row.userAgent), row.userAgent]
-      ])
-    ),
+    logins.map((row) => {
+      const item = securityNode('li', 'security-row');
+      item.append(
+        securityOrigin(row, true),
+        securityNode('span', 'security-muted', securityBrowserName(row.userAgent), row.userAgent),
+        securityNode('span', 'security-muted security-row-time', formatSecurityTime(row.at))
+      );
+      return item;
+    }),
     'Ingen inloggning loggad än.'
   );
 };

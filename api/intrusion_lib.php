@@ -385,9 +385,10 @@ function intrusion_stats(PDO $pdo, string $site, int $days): array
     'from' => $from->format('Y-m-d'),
     'to' => $today->format('Y-m-d'),
     'firstDay' => null,
-    'summary' => ['total' => 0, 'previousTotal' => 0, 'uniqueIps' => 0, 'loginAttempts' => 0, 'today' => 0],
+    'summary' => ['total' => 0, 'previousTotal' => 0, 'uniqueIps' => 0, 'countries' => 0, 'loginAttempts' => 0, 'today' => 0],
     'trend' => [],
     'categories' => [],
+    'countries' => [],
     'topIps' => [],
     'recent' => [],
     'logins' => [],
@@ -446,6 +447,21 @@ function intrusion_stats(PDO $pdo, string $site, int $days): array
   $stmt->execute($range);
   $uniqueIps = (int) $stmt->fetchColumn();
 
+  // Länder: landskoden kommer från serverns GeoIP. Adresser utan land räknas som okända ('').
+  $stmt = $pdo->prepare(
+    "SELECT COALESCE(country, '') AS code, SUM(hits) AS hits, COUNT(DISTINCT ip) AS ips
+     FROM security_ip_counts WHERE site = :site AND day BETWEEN :from AND :to
+     GROUP BY code ORDER BY hits DESC, code ASC"
+  );
+  $stmt->execute($range);
+  $countryRows = array_map(static fn (array $row): array => [
+    'country' => (string) $row['code'],
+    'hits' => (int) $row['hits'],
+    'ips' => (int) $row['ips']
+  ], $stmt->fetchAll());
+  $countryCount = count(array_filter($countryRows, static fn (array $row): bool => $row['country'] !== ''));
+  $countries = array_slice($countryRows, 0, 8);
+
   $stmt = $pdo->prepare(
     'SELECT ip, MAX(country) AS country, SUM(hits) AS hits, MAX(last_seen) AS last_seen
      FROM security_ip_counts WHERE site = :site AND day BETWEEN :from AND :to
@@ -498,11 +514,13 @@ function intrusion_stats(PDO $pdo, string $site, int $days): array
       'total' => $total,
       'previousTotal' => $previousTotal,
       'uniqueIps' => $uniqueIps,
+      'countries' => $countryCount,
       'loginAttempts' => $loginAttempts,
       'today' => $perDay[$today->format('Y-m-d')] ?? 0
     ],
     'trend' => $trend,
     'categories' => $categories,
+    'countries' => $countries,
     'topIps' => $topIps,
     'recent' => $recent,
     'logins' => $logins,
