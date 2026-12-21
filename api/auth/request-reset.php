@@ -49,6 +49,10 @@ if ($admin) {
 api_security_rate_limit_register_failure($pdo, 'reset', $ipKey, $maxRequests, $windowSeconds, $blockSeconds);
 api_security_rate_limit_register_failure($pdo, 'reset', $emailKey, $maxRequests, $windowSeconds, $blockSeconds);
 
+if (!$admin || $email === '' || !hash_equals(api_security_normalize_email((string) ($admin['email'] ?? '')), $email)) {
+  intrusion_log('login', 'Lösenordsåterställning för okänd adress', ['status' => 200, 'pdo' => $pdo]);
+}
+
 api_respond_json(200, [
   'ok' => true,
   'message' => 'Om e-postadressen finns skickas en återställningslänk.'

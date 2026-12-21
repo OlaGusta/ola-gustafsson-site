@@ -60,6 +60,7 @@ if (!api_security_contact_form_enabled()) {
 
 if ($honeypot !== '') {
   $registerAttempt();
+  intrusion_log('spam', 'Kontaktformulär: honungsfälla', ['status' => 400, 'pdo' => $pdo]);
   api_respond_json(400, [
     'ok' => false,
     'error' => 'spam_detected',
@@ -69,6 +70,7 @@ if ($honeypot !== '') {
 
 if ($elapsedMs > 0 && $elapsedMs < 3000) {
   $registerAttempt();
+  intrusion_log('spam', 'Kontaktformulär: för snabb', ['status' => 429, 'pdo' => $pdo]);
   api_respond_json(429, [
     'ok' => false,
     'error' => 'too_fast',
@@ -124,6 +126,7 @@ if ($leadKind === 'artwork') {
 
 if (!api_security_verify_turnstile($turnstileToken)) {
   $registerAttempt();
+  intrusion_log('spam', 'Kontaktformulär: captcha underkänd', ['status' => 422, 'pdo' => $pdo]);
   api_respond_json(422, [
     'ok' => false,
     'error' => 'captcha_failed',

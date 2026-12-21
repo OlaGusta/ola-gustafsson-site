@@ -2,7 +2,8 @@
 declare(strict_types=1);
 
 // Ateljébrevet.
-// Publikt: POST {action: subscribe|unsubscribe_request, email, language, source, website, elapsedMs}.
+// Publikt: POST {action: subscribe|unsubscribe_request, email, language, source, website, elapsedMs, turnstileToken}
+//          och {action: captcha_config} som ger Turnstile-nyckeln till anmälningsrutan.
 // Studio (inloggad): GET listar (CSV byggs i Studio), POST {action: delete, id} och {action: sync_all}.
 
 require __DIR__ . '/newsletter_lib.php';
@@ -26,6 +27,11 @@ if ($method === 'GET') {
 api_require_method('POST');
 $body = api_decode_request_json();
 $action = isset($body['action']) && is_string($body['action']) ? $body['action'] : 'subscribe';
+
+if ($action === 'captcha_config') {
+  $siteKey = api_security_contact_form_enabled() ? (string) (api_security_config()['turnstileSiteKey'] ?? '') : '';
+  api_respond_json(200, ['ok' => true, 'siteKey' => $siteKey]);
+}
 
 if ($action === 'delete') {
   api_require_authenticated_user();
@@ -59,8 +65,19 @@ api_security_rate_limit_register_hit($pdo, 'newsletter', $ipKey, 8, 600, 1800);
 $honeypot = isset($body['website']) && is_string($body['website']) ? trim($body['website']) : '';
 $elapsedMs = isset($body['elapsedMs']) ? (int) $body['elapsedMs'] : 0;
 if ($honeypot !== '' || $elapsedMs < 1500) {
+  intrusion_log('spam', $honeypot !== '' ? 'Ateljébrev: honungsfälla' : 'Ateljébrev: för snabb', ['status' => 422, 'pdo' => $pdo]);
   api_respond_json(422, ['ok' => false, 'error' => 'rejected', 'message' => $t('Anmälan kunde inte skickas. Försök igen.', 'The sign-up could not be sent. Please try again.')]);
 }
+// Captcha: utan den kunde en robot låta servern mejla bekräftelser till vilka
+// adresser som helst (hände i december 2026, ca 240 anmälningar från 180 IP-adresser).
+if (api_security_contact_form_enabled()) {
+  $turnstileToken = isset($body['turnstileToken']) && is_string($body['turnstileToken']) ? trim($body['turnstileToken']) : '';
+  if (!api_security_verify_turnstile($turnstileToken)) {
+    intrusion_log('spam', $turnstileToken === '' ? 'Ateljébrev: utan captcha' : 'Ateljébrev: captcha underkänd', ['status' => 422, 'pdo' => $pdo]);
+    api_respond_json(422, ['ok' => false, 'error' => 'captcha', 'message' => $t('Verifieringen misslyckades. Ladda om sidan och försök igen.', 'Verification failed. Reload the page and try again.')]);
+  }
+}
+
 $email = api_security_normalize_email(is_string($body['email'] ?? null) ? $body['email'] : '');
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
   api_respond_json(422, ['ok' => false, 'error' => 'invalid_email', 'message' => $t('Skriv en giltig e-postadress.', 'Enter a valid email address.')]);

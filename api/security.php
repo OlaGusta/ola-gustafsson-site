@@ -521,6 +521,10 @@ function api_security_require_not_rate_limited(
     return;
   }
 
+  if (function_exists('intrusion_log') && !in_array($scope, ['analytics_fetch', 'openai_translate'], true)) {
+    intrusion_log('blocked', 'Spärrad: ' . $scope, ['status' => 429, 'pdo' => $pdo]);
+  }
+
   header('Retry-After: ' . $retryAfterSeconds);
   api_respond_json(429, [
     'ok' => false,
@@ -998,7 +1002,9 @@ function api_security_verify_turnstile(string $token): bool
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_TIMEOUT, 8);
     $responseBody = (string) curl_exec($ch);
-    curl_close($ch);
+    if (PHP_VERSION_ID < 80000) {
+      curl_close($ch); // gör inget sedan PHP 8.0 och varnar i 8.5
+    }
   } else {
     $context = stream_context_create([
       'http' => [

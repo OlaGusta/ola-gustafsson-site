@@ -32,6 +32,7 @@ if ($passwordError !== null) {
 $tokenHash = api_security_hash('reset:' . $token);
 $row = api_security_find_reset_token($pdo, $tokenHash);
 if (!$row) {
+  intrusion_log('login', 'Ogiltig återställningslänk', ['status' => 400, 'pdo' => $pdo]);
   api_respond_json(400, [
     'ok' => false,
     'error' => 'invalid_token',

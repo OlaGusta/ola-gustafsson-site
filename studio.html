@@ -18,11 +18,11 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Lora:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261219-01" />
+    <link rel="stylesheet" href="styles.css?v=20261221-01" />
     <script src="overrides.js?v=20260323-04"></script>
     <script src="content.js?v=20260928-01" defer></script>
     <script src="vendor/qrcode.min.js?v=20260216-01" defer></script>
-    <script src="studio.js?v=20261207-02" defer></script>
+    <script src="studio.js?v=20261221-01" defer></script>
   </head>
   <body id="page-top" data-page="studio">
     <header class="site-header" id="top">
@@ -1011,6 +1011,69 @@
                 <p class="analytics-kpi-label">Händelser</p>
                 <p id="analytics-kpi-events" class="analytics-kpi-value">-</p>
                 <p id="analytics-kpi-events-delta" class="analytics-kpi-delta">-</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="studio-card surface-soft analytics-panel-card" data-studio-view="overview">
+            <div class="studio-row">
+              <h2>Intrångsförsök</h2>
+              <div class="analytics-toolbar">
+                <label>Period
+                  <select id="security-panel-days">
+                    <option value="7">Senaste 7 dagarna</option>
+                    <option value="28" selected>Senaste 28 dagarna</option>
+                    <option value="90">Senaste 90 dagarna</option>
+                  </select>
+                </label>
+                <button type="button" class="btn btn-ghost" id="security-panel-refresh">Uppdatera</button>
+              </div>
+            </div>
+            <div id="security-panel-status" class="analytics-panel-status" data-kind="info" aria-live="polite">
+              Väntar på uppdatering...
+            </div>
+
+            <div class="analytics-kpi-grid">
+              <article class="analytics-kpi">
+                <p class="analytics-kpi-label">Försök</p>
+                <p id="security-kpi-total" class="analytics-kpi-value">-</p>
+                <p id="security-kpi-total-delta" class="analytics-kpi-delta">-</p>
+              </article>
+              <article class="analytics-kpi">
+                <p class="analytics-kpi-label">Olika IP-adresser</p>
+                <p id="security-kpi-ips" class="analytics-kpi-value">-</p>
+              </article>
+              <article class="analytics-kpi">
+                <p class="analytics-kpi-label">Inloggningsförsök i Studio</p>
+                <p id="security-kpi-logins" class="analytics-kpi-value">-</p>
+              </article>
+              <article class="analytics-kpi">
+                <p class="analytics-kpi-label">I dag</p>
+                <p id="security-kpi-today" class="analytics-kpi-value">-</p>
+              </article>
+            </div>
+
+            <div class="analytics-top-grid">
+              <article class="analytics-block security-block">
+                <p class="analytics-label">Försök per dag</p>
+                <svg id="security-trend-chart" class="analytics-trend-chart security-trend-chart" viewBox="0 0 640 220" role="img" aria-label="Intrångsförsök per dag"></svg>
+              </article>
+              <article class="analytics-block security-block">
+                <p class="analytics-label">Vad de försöker</p>
+                <ul id="security-categories" class="security-bars"></ul>
+              </article>
+            </div>
+
+            <div class="analytics-top-grid">
+              <article class="analytics-block security-block">
+                <p class="analytics-label">Senaste försöken</p>
+                <ul id="security-recent" class="security-list security-list-scroll"></ul>
+              </article>
+              <article class="analytics-block security-block">
+                <p class="analytics-label">Flest försök från</p>
+                <ul id="security-top-ips" class="security-list"></ul>
+                <p class="analytics-label">Senaste inloggningarna i Studio</p>
+                <ul id="security-logins" class="security-list"></ul>
               </article>
             </div>
           </section>

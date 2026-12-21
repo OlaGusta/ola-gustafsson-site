@@ -13,6 +13,7 @@ require __DIR__ . '/newsletter_lib.php';
 $cfg = newsletter_mailchimp_config();
 $secret = isset($_GET['secret']) && is_string($_GET['secret']) ? $_GET['secret'] : '';
 if ($cfg['webhookSecret'] === '' || !hash_equals($cfg['webhookSecret'], $secret)) {
+  intrusion_log('api', 'Mailchimp-webhook med fel hemlighet', ['status' => 403, 'path' => '/api/mailchimp-webhook.php']);
   http_response_code(403);
   exit;
 }

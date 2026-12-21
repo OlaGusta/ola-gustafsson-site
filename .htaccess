@@ -2,6 +2,11 @@ DirectoryIndex index.php
 
 Options -Indexes
 
+# 403 och 404 går via fällan, som loggar sökningar efter sårbarheter
+# (Studio → Översikt → Intrångsförsök).
+ErrorDocument 403 /api/trap.php
+ErrorDocument 404 /api/trap.php
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} !=on

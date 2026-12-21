@@ -86,4 +86,7 @@ if ($requestPath !== '/' && is_file($fullPath)) {
   return false;
 }
 
-return false;
+// Som ErrorDocument 404 i .htaccess: okända adresser går via fällan.
+$_SERVER['REDIRECT_STATUS'] = '404';
+require __DIR__ . '/api/trap.php';
+return true;

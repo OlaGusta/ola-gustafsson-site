@@ -53,6 +53,13 @@ if (!$passwordValid || !$factorValid) {
   api_security_rate_limit_register_failure($pdo, 'login', $ipKey, $maxAttempts, $windowSeconds, $blockSeconds);
   api_security_rate_limit_register_failure($pdo, 'login', $emailKey, $maxAttempts, $windowSeconds, $blockSeconds);
 
+  if ($passwordValid) {
+    // Lösenordet stämde men inte andra faktorn: värt att se i Studio.
+    intrusion_log('login2fa', trim($recoveryCode) !== '' ? 'Fel återställningskod' : 'Fel 2FA-kod', ['status' => 401, 'pdo' => $pdo]);
+  } else {
+    intrusion_log('login', $email !== '' && hash_equals($adminEmail, $email) ? 'Fel lösenord' : 'Okänd e-postadress', ['status' => 401, 'pdo' => $pdo]);
+  }
+
   api_respond_json(401, [
     'ok' => false,
     'error' => 'invalid_credentials',
@@ -63,6 +70,7 @@ if (!$passwordValid || !$factorValid) {
 api_security_rate_limit_clear($pdo, 'login', $ipKey);
 api_security_rate_limit_clear($pdo, 'login', $emailKey);
 api_security_login($pdo, $admin);
+intrusion_log('login_ok', $usedRecovery ? 'Inloggad med återställningskod' : 'Inloggad', ['status' => 200, 'pdo' => $pdo]);
 
 api_respond_json(200, [
   'ok' => true,

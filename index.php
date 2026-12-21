@@ -493,12 +493,12 @@ if (!is_string($structuredJson)) {
       fetchpriority="high"
     />
     	    <script src="overrides.js?v=<?= htmlspecialchars($overridesRevParam, ENT_QUOTES) ?>" defer></script>
-	    <link rel="stylesheet" href="styles.css?v=20261219-01" />
+	    <link rel="stylesheet" href="styles.css?v=20261221-01" />
 	    <script src="content.js?v=20260928-01" defer></script>
 		    <?= seo_currency_rates_script() ?>
 		    <script type="application/json" id="hero-sources"><?= is_string($heroSourceMapJson) ? $heroSourceMapJson : '{}' ?></script>
 		    <script src="script.js?v=20261207-04" defer></script>
-    <script src="shop.js?v=20261202-01" defer></script>
+    <script src="shop.js?v=20261221-01" defer></script>
 	  </head>
   <body id="page-top" data-page="home">
     <header class="site-header" id="top">

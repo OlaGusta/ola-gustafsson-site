@@ -303,6 +303,11 @@ function api_require_authenticated_user(): void
     }
   }
 
+  if (!api_security_has_session_cookie()) {
+    // Ingen sessionskaka alls: någon utifrån provar ett skyddat anrop.
+    intrusion_log('api', '', ['status' => 401]);
+  }
+
   api_respond_json(401, [
     'ok' => false,
     'error' => 'auth_required',
@@ -316,3 +321,4 @@ function api_now_iso_utc(): string
 }
 
 require_once __DIR__ . '/security.php';
+require_once __DIR__ . '/intrusion_lib.php';

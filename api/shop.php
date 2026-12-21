@@ -29,6 +29,7 @@ $honeypot = isset($body['website']) && is_string($body['website']) ? trim($body[
 $elapsedMs = isset($body['elapsedMs']) ? (int) $body['elapsedMs'] : 0;
 if ($honeypot !== '' || $elapsedMs < 2500) {
   $registerAttempt();
+  intrusion_log('spam', $honeypot !== '' ? 'Kassa: honungsfälla' : 'Kassa: för snabb', ['status' => 422, 'pdo' => $pdo]);
   api_respond_json(422, ['ok' => false, 'error' => 'rejected', 'message' => $t('Beställningen kunde inte skickas. Försök igen.', 'The order could not be sent. Please try again.')]);
 }
 
@@ -36,6 +37,7 @@ if (api_security_contact_form_enabled()) {
   $turnstileToken = isset($body['turnstileToken']) && is_string($body['turnstileToken']) ? trim($body['turnstileToken']) : '';
   if (!api_security_verify_turnstile($turnstileToken)) {
     $registerAttempt();
+    intrusion_log('spam', 'Kassa: captcha underkänd', ['status' => 422, 'pdo' => $pdo]);
     api_respond_json(422, ['ok' => false, 'error' => 'captcha', 'message' => $t('Verifieringen misslyckades. Ladda om sidan och försök igen.', 'Verification failed. Reload the page and try again.')]);
   }
 }

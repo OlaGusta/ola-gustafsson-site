@@ -2300,6 +2300,127 @@ body[data-page='studio'] main {
   background: var(--studio-panel-soft);
 }
 
+/* Intrångsförsök (Studio, under analyspanelen) */
+.studio-page .security-block {
+  align-content: start;
+}
+
+.studio-page .security-trend-chart {
+  min-height: 9rem;
+}
+
+.studio-page .security-trend-bar {
+  fill: var(--studio-gold);
+}
+
+.studio-page .security-trend-bar:hover {
+  fill: var(--color-ink);
+}
+
+.studio-page .security-trend-grid {
+  stroke: color-mix(in srgb, var(--studio-line) 82%, transparent);
+  stroke-width: 1;
+}
+
+.studio-page .security-trend-label {
+  fill: var(--studio-muted);
+  font-size: 12px;
+}
+
+.studio-page .security-bars,
+.studio-page .security-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.studio-page .security-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 0.75rem;
+  font-size: 0.84rem;
+}
+
+.studio-page .security-bar-value,
+.studio-page .security-item-count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.studio-page .security-bar-track {
+  grid-column: 1 / -1;
+  height: 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--studio-line) 70%, transparent);
+  overflow: hidden;
+}
+
+.studio-page .security-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--studio-gold);
+}
+
+.studio-page .security-list-scroll {
+  max-height: 24rem;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+}
+
+.studio-page .security-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--studio-line) 60%, transparent);
+  font-size: 0.84rem;
+  min-width: 0;
+}
+
+.studio-page .security-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.studio-page .security-item-time,
+.studio-page .security-item-muted {
+  color: var(--studio-muted);
+  font-size: 0.78rem;
+}
+
+.studio-page .security-item-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.studio-page .security-item-main {
+  color: var(--color-ink);
+}
+
+.studio-page .security-item-path {
+  flex-basis: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: var(--studio-muted);
+}
+
+.studio-page .security-item-muted {
+  flex-basis: 100%;
+}
+
+.studio-page .security-list:not(.security-list-scroll) .security-item-muted {
+  flex-basis: auto;
+}
+
 .studio-page .artworks-compact {
   grid-template-columns: minmax(320px, 0.9fr) minmax(520px, 1.1fr);
   align-items: start;
@@ -8115,6 +8236,11 @@ body:not([data-page='studio']) .contact-social-links {
   color: var(--color-soft-ink);
   font-size: 0.95rem;
 }
+/* Captcha-rutan syns bara om Cloudflare kräver ett klick. */
+.newsletter-turnstile {
+  min-height: 0;
+}
+
 .newsletter-row {
   display: flex;
   gap: var(--space-2);

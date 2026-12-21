@@ -699,30 +699,85 @@
         <input type="email" name="email" required autocomplete="email" placeholder="${esc(T('Din e-postadress', 'Your email address'))}" aria-label="${esc(T('E-postadress', 'Email address'))}" />
         <button type="submit" class="btn btn-primary">${esc(unsubscribe ? T('Skicka länk', 'Send link') : T('Anmäl mig', 'Sign me up'))}</button>
       </div>
+      <div class="contact-turnstile newsletter-turnstile" hidden></div>
       <label class="contact-honeypot" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
       <p class="contact-form-status newsletter-status" data-kind="info" aria-live="polite"></p>
     </form>`;
   };
+
+  // Captcha (Cloudflare Turnstile) för anmälningsrutorna. Nyckeln och skriptet
+  // hämtas först när någon börjar fylla i, så att vanliga sidvisningar inte
+  // laddar något från Cloudflare.
+  let captchaKeyPromise = null;
+  const captchaSiteKey = () => {
+    if (!captchaKeyPromise) {
+      captchaKeyPromise = fetch('api/newsletter.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ action: 'captcha_config' })
+      })
+        .then((response) => response.json())
+        .then((payload) => (payload && typeof payload.siteKey === 'string' ? payload.siteKey : ''))
+        .catch(() => { captchaKeyPromise = null; return ''; });
+    }
+    return captchaKeyPromise;
+  };
+  const loadTurnstile = () => new Promise((resolve, reject) => {
+    const ready = () => window.turnstile && typeof window.turnstile.render === 'function';
+    if (ready()) { resolve(window.turnstile); return; }
+    if (!document.querySelector('script[data-turnstile-loader], #cf-turnstile-script')) {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.setAttribute('data-turnstile-loader', '1');
+      document.head.appendChild(script);
+    }
+    const started = Date.now();
+    const timer = window.setInterval(() => {
+      if (ready()) {
+        window.clearInterval(timer);
+        resolve(window.turnstile);
+      } else if (Date.now() - started > 12000) {
+        window.clearInterval(timer);
+        reject(new Error('turnstile'));
+      }
+    }, 120);
+  });
   const bindNewsletterForm = (form) => {
     const mountedAt = Date.now();
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const status = form.querySelector('.newsletter-status');
-      const setNote = (text, kind) => { if (status) { status.textContent = text; status.dataset.kind = kind; } };
-      const data = new FormData(form);
-      const email = String(data.get('email') || '').trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setNote(T('Skriv en giltig e-postadress.', 'Enter a valid email address.'), 'error');
-        return;
+    const status = form.querySelector('.newsletter-status');
+    const button = form.querySelector('button[type="submit"]');
+    const captchaHost = form.querySelector('.newsletter-turnstile');
+    const setNote = (text, kind) => { if (status) { status.textContent = text; status.dataset.kind = kind; } };
+    const captchaFailed = () => T('Verifieringen misslyckades. Ladda om sidan och försök igen.', 'Verification failed. Reload the page and try again.');
+    let captchaToken = '';
+    let widgetId = null;
+    let widgetPromise = null;
+    let waitingForCaptcha = false;
+    let waitTimer = 0;
+    let busy = false;
+
+    const release = () => {
+      busy = false;
+      waitingForCaptcha = false;
+      window.clearTimeout(waitTimer);
+      if (button) button.disabled = false;
+    };
+    const resetCaptcha = () => {
+      captchaToken = '';
+      if (widgetId !== null && window.turnstile && typeof window.turnstile.reset === 'function') {
+        try { window.turnstile.reset(widgetId); } catch (error) { /* ignorera */ }
       }
-      const button = form.querySelector('button[type="submit"]');
-      if (button) button.disabled = true;
+    };
+    const send = async () => {
+      const data = new FormData(form);
       try {
         const response = await fetch('api/newsletter.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'same-origin',
-          body: JSON.stringify({ action: form.dataset.action, email, language: lang, source: form.dataset.source || '', website: String(data.get('website') || ''), elapsedMs: Date.now() - mountedAt })
+          body: JSON.stringify({ action: form.dataset.action, email: String(data.get('email') || '').trim(), language: lang, source: form.dataset.source || '', website: String(data.get('website') || ''), elapsedMs: Date.now() - mountedAt, turnstileToken: captchaToken })
         });
         const payload = await response.json().catch(() => null);
         setNote(payload && payload.message ? payload.message : T('Något gick fel. Försök igen.', 'Something went wrong. Please try again.'), response.ok && payload && payload.ok ? 'success' : 'error');
@@ -730,7 +785,72 @@
       } catch (error) {
         setNote(T('Nätverksfel. Försök igen.', 'Network error. Please try again.'), 'error');
       }
-      if (button) button.disabled = false;
+      resetCaptcha(); // varje verifiering gäller en gång
+      release();
+    };
+    // Ger true när captcha används (rutan är då monterad), annars false.
+    const mountCaptcha = () => {
+      if (!widgetPromise) {
+        widgetPromise = (async () => {
+          const siteKey = await captchaSiteKey();
+          if (!siteKey || !captchaHost) return false;
+          const turnstile = await loadTurnstile();
+          captchaHost.hidden = false;
+          widgetId = turnstile.render(captchaHost, {
+            sitekey: siteKey,
+            appearance: 'interaction-only',
+            size: 'flexible',
+            language: lang,
+            callback: (token) => {
+              captchaToken = typeof token === 'string' ? token : '';
+              if (waitingForCaptcha && captchaToken) {
+                waitingForCaptcha = false;
+                window.clearTimeout(waitTimer);
+                send();
+              }
+            },
+            'expired-callback': () => { captchaToken = ''; },
+            'error-callback': () => {
+              captchaToken = '';
+              if (waitingForCaptcha) { setNote(captchaFailed(), 'error'); release(); }
+            }
+          });
+          return true;
+        })().catch((error) => { widgetPromise = null; throw error; });
+      }
+      return widgetPromise;
+    };
+
+    // Börja verifiera redan när någon ställer sig i fältet, så är den klar vid klick.
+    form.addEventListener('focusin', () => { mountCaptcha().catch(() => {}); }, { once: true });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      const email = String(new FormData(form).get('email') || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setNote(T('Skriv en giltig e-postadress.', 'Enter a valid email address.'), 'error');
+        return;
+      }
+      busy = true;
+      if (button) button.disabled = true;
+      let captchaUsed = false;
+      try {
+        captchaUsed = await mountCaptcha();
+      } catch (error) {
+        setNote(captchaFailed(), 'error');
+        release();
+        return;
+      }
+      if (captchaUsed && !captchaToken) {
+        waitingForCaptcha = true;
+        setNote(T('Verifierar …', 'Verifying …'), 'info');
+        waitTimer = window.setTimeout(() => {
+          if (waitingForCaptcha) { setNote(captchaFailed(), 'error'); release(); }
+        }, 30000);
+        return;
+      }
+      send();
     });
   };
   const initNewsletter = () => {

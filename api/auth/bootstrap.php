@@ -10,6 +10,8 @@ api_ensure_schema($pdo);
 api_security_start_session();
 
 if (api_security_admin_exists($pdo)) {
+  // Studio anropar bara det här innan admin finns: annars är det någon som provar.
+  intrusion_log('api', 'Försök att skapa admin', ['status' => 409, 'pdo' => $pdo]);
   api_respond_json(409, [
     'ok' => false,
     'error' => 'already_initialized',
@@ -39,6 +41,7 @@ if (!($action === 'start' && $bootstrapKeyValid)) {
 
 if ($action === 'start' && $bootstrapKeyRequired && !$bootstrapKeyValid) {
   api_security_rate_limit_register_failure($pdo, 'bootstrap', $ipKey, $maxAttempts, $windowSeconds, $blockSeconds);
+  intrusion_log('api', 'Försök att skapa admin (fel nyckel)', ['status' => 403, 'pdo' => $pdo]);
   api_respond_json(403, [
     'ok' => false,
     'error' => 'bootstrap_key_invalid',

@@ -1,0 +1,6 @@
+# Här ska bara bilder ligga. Skript körs aldrig härifrån, även om något
+# skulle laddas upp med fel filtyp.
+<FilesMatch "\.([Pp][Hh][Pp][0-9]?|[Pp][Hh][Tt][Mm][Ll]|[Pp][Hh][Aa][Rr]|pl|py|cgi|sh|asp|aspx|jsp)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>

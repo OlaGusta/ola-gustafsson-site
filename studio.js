@@ -3435,6 +3435,272 @@ const initAnalyticsDashboard = () => {
   fetchAnalyticsDashboard();
 };
 
+// Intrångsförsök (kortet under analyspanelen). All text som kommer utifrån
+// (adresser, webbläsarnamn) sätts med textContent, aldrig som HTML.
+const securityPanel = {
+  days: 28,
+  data: null
+};
+
+const setSecurityPanelStatus = (text, kind = 'info') => {
+  const node = document.getElementById('security-panel-status');
+  if (!node) {
+    return;
+  }
+  node.textContent = text;
+  node.dataset.kind = kind;
+};
+
+const formatSecurityTime = (iso) => {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+  return date.toLocaleString('sv-SE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+};
+
+const formatSecurityDay = (day) => {
+  const date = new Date(`${day}T12:00:00`);
+  return Number.isNaN(date.getTime()) ? day : date.toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' });
+};
+
+const securityBrowserName = (userAgent) => {
+  const ua = String(userAgent || '');
+  if (ua === '') return 'okänd klient';
+  const bot = ua.match(/([A-Za-z][\w-]*(?:bot|crawler|spider|scan(?:ner)?))/i);
+  if (bot) return bot[1];
+  if (/curl|wget|python|go-http|java\/|libwww|okhttp|axios|node-fetch|httpclient|zgrab|masscan|nuclei/i.test(ua)) {
+    return ua.split(/[\s/]/)[0] || 'skript';
+  }
+  const system = /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : '';
+  const browser = /Edg\//.test(ua) ? 'Edge' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'webbläsare';
+  return system ? `${browser}, ${system}` : browser;
+};
+
+const securityListItem = (parts) => {
+  const item = document.createElement('li');
+  item.className = 'security-item';
+  parts.forEach(([className, text, title]) => {
+    if (text === '' || text === null || text === undefined) {
+      return;
+    }
+    const span = document.createElement('span');
+    span.className = className;
+    span.textContent = String(text);
+    if (title) {
+      span.title = String(title);
+    }
+    item.appendChild(span);
+  });
+  return item;
+};
+
+const fillSecurityList = (id, rows, emptyText) => {
+  const list = document.getElementById(id);
+  if (!list) {
+    return;
+  }
+  list.replaceChildren();
+  if (rows.length === 0) {
+    list.appendChild(securityListItem([['security-item-muted', emptyText]]));
+    return;
+  }
+  rows.forEach((row) => list.appendChild(row));
+};
+
+const renderSecurityTrend = (trend) => {
+  const svg = document.getElementById('security-trend-chart');
+  if (!svg) {
+    return;
+  }
+  const ns = 'http://www.w3.org/2000/svg';
+  const make = (name, attrs, text) => {
+    const node = document.createElementNS(ns, name);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+    if (text !== undefined) {
+      node.textContent = text;
+    }
+    return node;
+  };
+  svg.replaceChildren();
+  const left = 44;
+  const right = 628;
+  const top = 16;
+  const bottom = 184;
+  const max = Math.max(1, ...trend.map((point) => point.hits));
+  const niceMax = max <= 5 ? 5 : Math.ceil(max / 10 ** Math.floor(Math.log10(max))) * 10 ** Math.floor(Math.log10(max));
+  [0, 0.5, 1].forEach((share) => {
+    const y = bottom - (bottom - top) * share;
+    svg.appendChild(make('line', { x1: left, x2: right, y1: y, y2: y, class: 'security-trend-grid' }));
+    svg.appendChild(make('text', { x: left - 8, y: y + 4, 'text-anchor': 'end', class: 'security-trend-label' }, formatNumber(Math.round(niceMax * share))));
+  });
+  if (trend.length === 0) {
+    return;
+  }
+  const slot = (right - left) / trend.length;
+  const barWidth = Math.max(2, Math.min(26, slot - 2));
+  trend.forEach((point, index) => {
+    const height = point.hits > 0 ? Math.max(2, ((bottom - top) * point.hits) / niceMax) : 0;
+    const x = left + slot * index + (slot - barWidth) / 2;
+    const bar = make('rect', { x: x.toFixed(1), y: (bottom - height).toFixed(1), width: barWidth.toFixed(1), height: height.toFixed(1), rx: 1.5, class: 'security-trend-bar' });
+    bar.appendChild(make('title', {}, `${formatSecurityDay(point.day)}: ${formatNumber(point.hits)} försök`));
+    svg.appendChild(bar);
+  });
+  const ticks = trend.length <= 7 ? trend.map((point, index) => index) : [0, Math.floor((trend.length - 1) / 2), trend.length - 1];
+  ticks.forEach((index) => {
+    const anchor = trend.length > 7 && index === 0 ? 'start' : trend.length > 7 && index === trend.length - 1 ? 'end' : 'middle';
+    const x = anchor === 'start' ? left : anchor === 'end' ? right : left + slot * index + slot / 2;
+    svg.appendChild(make('text', { x: x.toFixed(1), y: bottom + 20, 'text-anchor': anchor, class: 'security-trend-label' }, formatSecurityDay(trend[index].day)));
+  });
+};
+
+const renderSecurityPanel = () => {
+  const data = securityPanel.data || {};
+  const summary = data.summary || {};
+  const setText = (id, text) => {
+    const node = document.getElementById(id);
+    if (node) {
+      node.textContent = text;
+    }
+  };
+  setText('security-kpi-total', formatNumber(summary.total || 0));
+  setText('security-kpi-ips', formatNumber(summary.uniqueIps || 0));
+  setText('security-kpi-logins', formatNumber(summary.loginAttempts || 0));
+  setText('security-kpi-today', formatNumber(summary.today || 0));
+
+  // Jämförelsen gäller bara om loggen täcker hela föregående period.
+  const previousStart = data.from ? new Date(`${data.from}T12:00:00`) : null;
+  if (previousStart) {
+    previousStart.setDate(previousStart.getDate() - (data.days || 28));
+  }
+  const firstDay = data.firstDay ? new Date(`${data.firstDay}T12:00:00`) : null;
+  let deltaText = '';
+  if (!firstDay) {
+    deltaText = 'Inget loggat än';
+  } else if (previousStart && firstDay > previousStart) {
+    deltaText = `Loggas sedan ${formatSecurityDay(data.firstDay)}`;
+  } else if ((summary.previousTotal || 0) > 0) {
+    const change = Math.round((((summary.total || 0) - summary.previousTotal) / summary.previousTotal) * 100);
+    deltaText = `${change > 0 ? '+' : ''}${change} % mot perioden före`;
+  } else {
+    deltaText = 'Inga försök perioden före';
+  }
+  setText('security-kpi-total-delta', deltaText);
+
+  renderSecurityTrend(Array.isArray(data.trend) ? data.trend : []);
+
+  const categories = Array.isArray(data.categories) ? data.categories : [];
+  const categoryList = document.getElementById('security-categories');
+  if (categoryList) {
+    categoryList.replaceChildren();
+    const top = Math.max(1, ...categories.map((row) => row.hits));
+    if (categories.length === 0) {
+      categoryList.appendChild(securityListItem([['security-item-muted', 'Inga försök under perioden.']]));
+    }
+    categories.forEach((row) => {
+      const item = document.createElement('li');
+      item.className = 'security-bar-row';
+      const label = document.createElement('span');
+      label.className = 'security-bar-label';
+      label.textContent = row.label;
+      const value = document.createElement('span');
+      value.className = 'security-bar-value';
+      value.textContent = formatNumber(row.hits);
+      const track = document.createElement('span');
+      track.className = 'security-bar-track';
+      const fill = document.createElement('span');
+      fill.className = 'security-bar-fill';
+      fill.style.width = `${Math.max(2, (row.hits / top) * 100).toFixed(1)}%`;
+      track.appendChild(fill);
+      item.append(label, value, track);
+      categoryList.appendChild(item);
+    });
+  }
+
+  const place = (row) => (row.country ? `${row.ip} (${row.country})` : row.ip);
+  fillSecurityList(
+    'security-recent',
+    (Array.isArray(data.recent) ? data.recent : []).map((row) =>
+      securityListItem([
+        ['security-item-time', formatSecurityTime(row.at)],
+        ['security-item-main', row.detail ? `${row.label}: ${row.detail}` : row.label],
+        ['security-item-path', `${row.method} ${row.path}`.trim(), row.path],
+        ['security-item-muted', `${place(row)} · ${securityBrowserName(row.userAgent)}`, row.userAgent]
+      ])
+    ),
+    'Inget loggat än.'
+  );
+  fillSecurityList(
+    'security-top-ips',
+    (Array.isArray(data.topIps) ? data.topIps : []).map((row) =>
+      securityListItem([
+        ['security-item-main', place(row)],
+        ['security-item-count', `${formatNumber(row.hits)} försök`],
+        ['security-item-muted', `senast ${formatSecurityTime(row.lastSeen)}`]
+      ])
+    ),
+    'Inga försök under perioden.'
+  );
+  fillSecurityList(
+    'security-logins',
+    (Array.isArray(data.logins) ? data.logins : []).map((row) =>
+      securityListItem([
+        ['security-item-time', formatSecurityTime(row.at)],
+        ['security-item-main', place(row)],
+        ['security-item-muted', securityBrowserName(row.userAgent), row.userAgent]
+      ])
+    ),
+    'Ingen inloggning loggad än.'
+  );
+};
+
+const fetchSecurityPanel = async () => {
+  setSecurityPanelStatus('Hämtar loggen...', 'info');
+  try {
+    const response = await apiJson('api/security-log.php', {
+      method: 'POST',
+      withCsrf: isSecureAuthStudio(),
+      body: { days: securityPanel.days }
+    });
+    securityPanel.data = response;
+    renderSecurityPanel();
+    const wrongSecondFactor = Number(response.wrongSecondFactor || 0);
+    if (wrongSecondFactor > 0) {
+      setSecurityPanelStatus(
+        `${formatNumber(wrongSecondFactor)} inloggningsförsök hade rätt lösenord men fel 2FA-kod. Var det inte du: byt lösenord.`,
+        'error'
+      );
+    } else if (!response.firstDay) {
+      setSecurityPanelStatus('Inga försök loggade än.', 'info');
+    } else {
+      setSecurityPanelStatus(
+        `Uppdaterad: ${new Date().toLocaleString('sv-SE')} · loggas sedan ${formatSecurityDay(response.firstDay)} · detaljer sparas i ${response.retentionDays || 90} dagar`,
+        'success'
+      );
+    }
+  } catch (error) {
+    const message = error instanceof Error && error.message ? error.message : 'Okänt fel vid hämtning av loggen.';
+    setSecurityPanelStatus(message, 'error');
+  }
+};
+
+const initSecurityPanel = () => {
+  const select = document.getElementById('security-panel-days');
+  const refresh = document.getElementById('security-panel-refresh');
+  if (!select || !refresh) {
+    return;
+  }
+  select.value = String(securityPanel.days);
+  refresh.addEventListener('click', () => {
+    fetchSecurityPanel();
+  });
+  select.addEventListener('change', () => {
+    securityPanel.days = numberOrFallback(select.value, 28);
+    fetchSecurityPanel();
+  });
+  fetchSecurityPanel();
+};
+
 const setInquiriesPanelStatus = (text, kind = 'info') => {
   if (!el.inquiriesPanelStatus) {
     return;
@@ -10440,12 +10706,16 @@ const init = async () => {
   await loadServerImageCandidates();
   if (!isLocalStaticStudioPreview()) {
     initAnalyticsDashboard();
+    initSecurityPanel();
     initInquiriesPanel();
     initOrdersPanel();
     initNewsletterPanel();
   } else {
     if (typeof setAnalyticsPanelStatus === 'function') {
       setAnalyticsPanelStatus('Lokalt previewläge: analytics kräver PHP-backend.', 'info');
+    }
+    if (typeof setSecurityPanelStatus === 'function') {
+      setSecurityPanelStatus('Lokalt previewläge: loggen kräver PHP-backend.', 'info');
     }
     if (typeof setInquiriesPanelStatus === 'function') {
       setInquiriesPanelStatus('Lokalt previewläge: inbox kräver PHP-backend.', 'info');

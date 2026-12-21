@@ -12,7 +12,14 @@ if [ -f "$RELEASE_ENV_FILE" ]; then
   set +a
 fi
 
-FTP_HOST="${FTP_HOST:-ftp.magicspaceillustration.com}"
+FTP_HOST="${FTP_HOST:-miro.oderland.com}"
+# All FTP körs krypterat (--ssl-reqd), annars går lösenordet i klartext.
+# TLS 1.2 som högst: med TLS 1.3 avbryter Oderlands FTP-server uppladdningar från macOS curl (451).
+# Certifikatet gäller serverns eget namn, så det gamla aliaset byts mot det
+# (samma maskin).
+if [[ "$FTP_HOST" == "ftp.magicspaceillustration.com" ]]; then
+  FTP_HOST="miro.oderland.com"
+fi
 FTP_USER="${FTP_USER:-magicspa}"
 FTP_PASS="${FTP_PASS:-}"
 
@@ -57,7 +64,7 @@ Usage:
 Environment:
   FTP_USER   FTP username (defaults to magicspa)
   FTP_PASS   FTP password (prompts if missing)
-  FTP_HOST   Defaults to ftp.magicspaceillustration.com
+  FTP_HOST   Defaults to miro.oderland.com (FTPS)
   RELEASE_ENV_FILE  Optional path to env file (default: .release.env)
   FORCE_IMAGES=1    Ladda upp alla bilder, även oförändrade (standard: bara nya/ändrade)
 USAGE
@@ -160,7 +167,7 @@ remote_get() {
   local base
   base="$(target_remote_base "$target")"
 
-  curl -sS --ftp-method nocwd --user "$FTP_USER:$FTP_PASS" \
+  curl -sS --ftp-method nocwd --ssl-reqd --tls-max 1.2 --user "$FTP_USER:$FTP_PASS" \
     "ftp://${FTP_HOST}${base}/${rel}" -o "$output"
 }
 
@@ -192,7 +199,7 @@ run_preflight() {
   require_env
 
   log "Testing FTP login"
-  curl -sS --ftp-method nocwd --user "$FTP_USER:$FTP_PASS" "ftp://${FTP_HOST}/" >/dev/null
+  curl -sS --ftp-method nocwd --ssl-reqd --tls-max 1.2 --user "$FTP_USER:$FTP_PASS" "ftp://${FTP_HOST}/" >/dev/null
 
   log "Validating required local files"
   local required=(
@@ -292,7 +299,7 @@ skip_unchanged_images() {
   listing="$(mktemp)"
   while IFS= read -r dir; do
     printf '#DIR %s\n' "$dir" >> "$listing"
-    curl -sS --connect-timeout 20 --max-time 60 --ftp-method nocwd --user "$FTP_USER:$FTP_PASS" -X MLSD \
+    curl -sS --connect-timeout 20 --max-time 60 --ftp-method nocwd --ssl-reqd --tls-max 1.2 --user "$FTP_USER:$FTP_PASS" -X MLSD \
       "ftp://${FTP_HOST}${remote_base}/${dir}/" >> "$listing" 2>/dev/null || true
   done < <(grep '^images/' "$file_list" | sed 's|/[^/]*$||' | LC_ALL=C sort -u)
 
@@ -376,7 +383,7 @@ run_deploy() {
   if [ "${#mkd_args[@]}" -gt 0 ]; then
     log "Ensuring $(( ${#mkd_args[@]} / 2 )) remote directories exist"
     # Mapparna finns nästan alltid redan; ett timeout här ska inte stoppa deployen.
-    curl -sS --connect-timeout 20 --max-time 120 --user "$FTP_USER:$FTP_PASS" "${mkd_args[@]}" "ftp://${FTP_HOST}/" -o /dev/null \
+    curl -sS --connect-timeout 20 --max-time 120 --ssl-reqd --tls-max 1.2 --user "$FTP_USER:$FTP_PASS" "${mkd_args[@]}" "ftp://${FTP_HOST}/" -o /dev/null \
       || warn "Kunde inte verifiera mapparna (fortsätter ändå)"
   fi
 
@@ -391,7 +398,7 @@ run_deploy() {
     local attempt=1
     # Tidsgränser: utan dem kan en uppladdning hänga i det oändliga när servern slutar
     # svara (hände 2026-10-03, deployen stod still i över 40 minuter).
-    until curl -sS --connect-timeout 20 --max-time 180 --ftp-method nocwd --ftp-create-dirs --user "$FTP_USER:$FTP_PASS" -T "$src" "$url"; do
+    until curl -sS --connect-timeout 20 --max-time 180 --ftp-method nocwd --ftp-create-dirs --ssl-reqd --tls-max 1.2 --user "$FTP_USER:$FTP_PASS" -T "$src" "$url"; do
       [ "$attempt" -lt 5 ] || die "Upload failed after ${attempt} attempts: ${rel}"
       warn "Upload failed (attempt ${attempt}), retrying in $((attempt * 10))s: ${rel}"
       sleep $((attempt * 10))
